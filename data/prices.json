@@ -73,6 +73,11 @@
     {"id": "RENTAL_Dark&scan", "name": "Darkroom + scanners", "note": "min. 2h", "price": 130, "unit": "/ 1h"},
     {"id": "RENTAL_Dark_all", "name": "Darkroom + scanners with assist", "note": "min. 3h", "price": 200, "unit": "/ 1h"}
   ],
+  "store": [
+    {"id": "1SHOT_AHU36", "name": "C-41 colour, 36 exp.", "price": 85, "unit": ""},
+    {"id": "1SHOT_AHU24", "name": "C-41 colour, 24 exp.", "price": 70, "unit": ""},
+    {"id": "1SHOT_BW36", "name": "B&W, 36 exp.", "price": 80, "unit": ""}
+  ],
   "lbnl": [
     {"id": "LBNL_assistant", "name": "Assistant (darkroom / scanners)", "price": 80, "unit": "/ 1h"},
     {"id": "LBNL_quick_KH_scan", "name": "Quick know-how (scanners)", "price": 100, "unit": "/ 1h"},
