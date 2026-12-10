@@ -12,3 +12,7 @@ Strona A10 DARKROOM. Statyczna, bez builda: `index.html` + `assets/` + `data/pri
 Aktualizacja: Claude czyta zakładkę przez Google Sheets i podmienia `data/prices.json`, potem push na `main`.
 
 Podgląd lokalny: `python3 -m http.server 8710` w tym folderze → http://127.0.0.1:8710
+
+## Oferta PDF
+`offer/A10_DARKROOM_offer_EN.pdf` i `_PL.pdf` — jedna ciągła strona (bez podziału na kartki), generowana z `data/prices.json`:
+`python3 tools/make_offer.py` (wymaga Google Chrome). Po każdej zmianie cen: zaktualizuj `data/prices.json`, uruchom skrypt, commit.
