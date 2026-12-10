@@ -2,7 +2,7 @@
 
 Strona A10 DARKROOM. Statyczna, bez builda: `index.html` + `assets/` + `data/prices.json`.
 
-- `index.html` — aktualna wersja: 3 układy prowadzone tekstem (A · KINO, B · HELLO, C · PAPIER), przełącznik LAYOUT na dole (tylko na czas wyboru).
+- `index.html` — aktualna wersja: układ PAPIER (wybrany 2026-12-10): złamana biel, czarne wypełnienia, znaczniki sekcji w stylu brzegu kliszy (▸ 06A OTHERS).
 - `filmstrip.html` — pierwsza wersja (FILM STRIP), archiwum.
 - `inspiracje/` — zestawienie stron-inspiracji.
 - Języki: EN (American English, domyślny) i PL.
