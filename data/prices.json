@@ -1,0 +1,83 @@
+{
+  "source": "Google Sheets: A10 DARKROOM SYSTEM / 🛑 CENNIK (only ID, service and gross price are copied here; never costs or margins)",
+  "updated": "2026-12-10",
+  "dev": [
+    {"id": "DEV_C41_35", "name": "C-41 (35mm / 120)", "price": 18, "unit": "/ roll"},
+    {"id": "DEV_BW_35", "name": "B&W (35mm / 120)", "price": 22, "unit": "/ roll"},
+    {"id": "DEV_E6_35", "name": "E-6", "price": 39, "unit": "/ roll"},
+    {"id": "DEV_ECN2_35", "name": "ECN-2", "price": 28, "unit": "/ roll"},
+    {"id": "DEV_ECN2e_35", "name": "ECN-2 express", "price": 60, "unit": "/ roll"},
+    {"id": "DEV_4x5_BW", "name": "4x5\" B&W", "price": 30, "unit": "/ sheet"},
+    {"id": "DEV_4x5_C41", "name": "4x5\" C-41", "price": 40, "unit": "/ sheet"},
+    {"id": "DEV_4x5_E6", "name": "4x5\" E-6", "price": 50, "unit": "/ sheet"},
+    {"id": "DEV_Push/Pull", "name": "Push / pull", "price": 5, "unit": "/ 1 stop +/-"}
+  ],
+  "scan": [
+    {"name": "35mm (1 roll)", "std": 20, "med": 26, "max": 35, "ids": ["STD_35_roll", "MED_35_roll", "MAX_35_roll"]},
+    {"name": "35mm (6-frame strip)", "std": 5, "med": 15, "max": 20, "ids": ["STD_35_strip", "MED_35_strip", "MAX_35_strip"]},
+    {"name": "35mm (1 frame)", "std": null, "med": null, "max": 5, "ids": ["", "", "MAX_35_frame"]},
+    {"name": "35mm halfframe", "std": 35, "med": 45, "max": 55, "ids": ["STD_35_half", "MED_35_half", "MAX_35_half"]},
+    {"name": "35mm Xpan / horizontal", "std": 30, "med": 43, "max": 55, "ids": ["STD_xpan", "MED_xpan", "MAX_xpan"]},
+    {"name": "35mm full perforation", "std": 55, "med": 61, "max": 70, "ids": ["STD_35_fullperf", "MED_35_fullperf", "MAX_35_fullperf"]},
+    {"name": "120 (1 roll)", "std": 25, "med": 30, "max": 45, "ids": ["STD_120_roll", "MED_120_roll", "MAX_120_roll"]},
+    {"name": "120 (1 frame)", "std": null, "med": 5, "max": 8, "ids": ["", "MED_120_frame", "MAX_120_frame"]},
+    {"name": "4x5\" (1 sheet)", "std": 20, "med": 30, "max": 45, "ids": ["STD_4x5", "MED_4x5", "MAX_4x5"]},
+    {"name": "A4 print", "std": 10, "med": 15, "max": 25, "ids": ["STD_A4", "MED_A4", "MAX_A4"]},
+    {"name": "A3 print", "std": 20, "med": 25, "max": 35, "ids": ["STD_A3", "MED_A3", "MAX_A3"]},
+    {"name": "Digital contact sheet", "std": 20, "med": 30, "max": 40, "ids": ["STD_DCS", "MED_DCS", "MAX_DCS"]},
+    {"name": "Polaroid", "std": 5, "med": 10, "max": 15, "ids": ["STD_Pola", "MED_Pola", "MAX_Pola"]}
+  ],
+  "scanx": [
+    {"id": "LBNL_no-crop", "name": "No-crop scans", "price": "+3", "unit": "/ roll"},
+    {"id": "SCAN_strips", "name": "Whole film cut into strips", "price": "+10", "unit": "/ roll"},
+    {"id": "SCAN_fullperf", "name": "Full perforation scan", "price": "+35", "unit": "/ roll"},
+    {"id": "LBNL_tif+jpg", "name": ".tif + .jpg export", "price": "+10", "unit": "/ roll"}
+  ],
+  "print1": [
+    {"id": "PRINT_A4", "name": "Handprint A4", "price": 90, "unit": ""},
+    {"id": "PRINT_A4+scan", "name": "Handprint A4 + scan", "price": 100, "unit": ""},
+    {"id": "PRINT_A3", "name": "Handprint A3", "price": 130, "unit": ""},
+    {"id": "PRINT_A3+scan", "name": "Handprint A3 + scan", "price": 150, "unit": ""},
+    {"id": "PRINT_CS", "name": "Contact sheet", "price": 80, "unit": ""},
+    {"id": "PRINT_CS+scan", "name": "Contact sheet + scan", "price": 90, "unit": ""},
+    {"id": "PRINT_sheet_A4", "name": "A4 sheet", "price": 2, "unit": ""},
+    {"id": "PRINT_sheet_A3", "name": "A3 sheet", "price": 4, "unit": ""}
+  ],
+  "print2": [
+    {"id": "DigiPRINT_9x13", "name": "9 x 13", "price": 2, "unit": ""},
+    {"id": "DigiPRINT_10x15", "name": "10 x 15", "price": 4, "unit": ""},
+    {"id": "DigiPRINT_13x18", "name": "13 x 18", "price": 5, "unit": ""},
+    {"id": "DigiPRINT_15x21", "name": "15 x 21", "price": 7, "unit": ""},
+    {"id": "DigiPRINT_20x30", "name": "20 x 30", "price": 25, "unit": ""},
+    {"id": "DigiPRINT_30x40", "name": "30 x 40", "price": 40, "unit": ""},
+    {"id": "DigiPRINT_paper+scan", "name": "15 x 21 + scan", "price": 20, "unit": ""}
+  ],
+  "work": [
+    {"id": "WRK_C_base", "name": "Individual (color, basics)", "price": 500, "unit": "/ 5h"},
+    {"id": "WRK_C_adv", "name": "Individual (color, advanced)", "price": 900, "unit": "/ 9h"},
+    {"id": "WRK_C_gr", "name": "Groups* (color, basics, 2 ppl. max)", "price": 400, "unit": "/ 8h"},
+    {"id": "WRK_BW_i", "name": "Individual (B&W)", "price": 500, "unit": "/ 5h"},
+    {"id": "WRK_BW_gr", "name": "Groups* (B&W, 2 ppl. max)", "price": 300, "unit": "/ 6h"}
+  ],
+  "bundles": [
+    {"id": "Bundle_1", "name": "First Things First", "what": "5h · 1 visit · darkroom / scanners", "price": 220},
+    {"id": "Bundle_2", "name": "The Best For The Bests!", "what": "15h · 3 visits · darkroom / scanners", "price": 600},
+    {"id": "Bundle_3", "name": "The Decisive Moment", "what": "25h · 5 visits · darkroom & scanners", "price": 900},
+    {"id": "Bundle_4", "name": "As much as you want!", "what": "40h · 10 visits · darkroom & scanners + 1h of assistant’s work", "price": 1300},
+    {"id": "Bundle_5", "name": "Do more like that!", "what": "111h · 15 visits · whole darkroom for you + 5h of assistant’s work", "price": 2500}
+  ],
+  "rental": [
+    {"id": "RENTAL_Epson", "name": "Epson 10000XL + Silverfast", "note": "all formats, film & paper", "price": 75, "unit": "/ 1h"},
+    {"id": "RENTAL_Filmomat", "name": "Filmomat 35mm / Valoi 120 + Mac mini M4", "note": "", "price": 85, "unit": "/ 1h"},
+    {"id": "RENTAL_Dark", "name": "Darkroom", "note": "min. 2h", "price": 50, "unit": "/ 1h"},
+    {"id": "RENTAL_Dark&scan", "name": "Darkroom + scanners", "note": "min. 2h", "price": 130, "unit": "/ 1h"},
+    {"id": "RENTAL_Dark_all", "name": "Darkroom + scanners with assist", "note": "min. 3h", "price": 200, "unit": "/ 1h"}
+  ],
+  "lbnl": [
+    {"id": "LBNL_assistant", "name": "Assistant (darkroom / scanners)", "price": 80, "unit": "/ 1h"},
+    {"id": "LBNL_quick_KH_scan", "name": "Quick know-how (scanners)", "price": 100, "unit": "/ 1h"},
+    {"id": "LBNL_quick_KH_dark", "name": "Quick know-how (darkroom)", "price": 100, "unit": "/ 1h"},
+    {"id": "LBNL_tif+jpg", "name": ".tif + .jpg scan export", "price": "+10", "unit": "/ roll"},
+    {"id": "LBNL_backup_restore", "name": "Restoring files from backup**", "price": "65%", "unit": "of service"}
+  ]
+}

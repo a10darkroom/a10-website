@@ -1,11 +1,14 @@
-# A10DARKROOM.COM — wersja testowa
+# A10DARKROOM.COM
 
-Strona A10 DARKROOM w układzie **A · FILM STRIP** (wybrany 2026-12-10). Statyczna: `index.html` + `assets/` (logo z księgi znaku v3), bez builda.
+Strona A10 DARKROOM. Statyczna, bez builda: `index.html` + `assets/` + `data/prices.json`.
 
-- Języki: EN (American English, domyślny) i PL — przełącznik w nagłówku, wybór zapamiętany w przeglądarce.
-- Zakładki: PRICELIST (DEV / SCAN / PRINT), COMMUNITY, BUNDLES, STORE, RENTAL, OTHERS, INFO. Każda zakładka to osobny widok, który kończy się stopką (adresy `#dev`, `#scan`, `#print`, `#community`, …).
-- Kolory i typografia: #181717 / #FFFFFF / #E3FF01, Outfit (Google Fonts). BD Orange VF nie jest użyty (brak licencji webowej).
-- Ceny: z cennika IG z 6.12.2026 (`0_Wrzutki_IG/PRICELIST_NEW/261206_A10_CENNIK_WRZUTKA_IG`), dane w tablicy `D` w `index.html`.
-- Treści zastępcze (do uzupełnienia): COMMUNITY (zapis do newslettera niepodłączony), STORE (produkty i ceny).
+- `index.html` — aktualna wersja: 3 układy prowadzone tekstem (A · KINO, B · HELLO, C · PAPIER), przełącznik LAYOUT na dole (tylko na czas wyboru).
+- `filmstrip.html` — pierwsza wersja (FILM STRIP), archiwum.
+- `inspiracje/` — zestawienie stron-inspiracji.
+- Języki: EN (American English, domyślny) i PL.
 
-Podgląd lokalny: `python3 -m http.server 8710` w tym folderze, potem http://127.0.0.1:8710
+## Ceny
+Źródło prawdy: arkusz Google **A10 DARKROOM SYSTEM**, zakładka **🛑 CENNIK**. Do `data/prices.json` kopiujemy wyłącznie ID, nazwę usługi i cenę brutto — **nigdy kosztów, cen netto, zysków ani marż**. Godziny i wejścia w pakietach (bundles) nie są w arkuszu — pochodzą z grafiki IG.
+Aktualizacja: Claude czyta zakładkę przez Google Sheets i podmienia `data/prices.json`, potem push na `main`.
+
+Podgląd lokalny: `python3 -m http.server 8710` w tym folderze → http://127.0.0.1:8710

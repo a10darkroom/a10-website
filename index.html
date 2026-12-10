@@ -1,114 +1,174 @@
 <!DOCTYPE html>
-<html lang="en-US">
+<html lang="en-US" data-l="a">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A10 DARKROOM</title>
-<meta name="claude:search" content="Test version of a bilingual website for an analogue film photo lab in Warsaw. Visitors switch between tabs for the price list (develop, scan, print), community, bundles, store, rental, other services and contact info, in English or Polish. Dark design with white type, lime accents and film-perforation details.">
-<meta name="description" content="A10 DARKROOM — colour film darkroom in Warsaw. Dev, scan & print.">
+<title>A10 DARKROOM — layouts</title>
+<meta name="claude:search" content="Test website for an analogue film photo lab in Warsaw, shown in three switchable text-led layouts: a dark cinematic one with huge capitals, a dark conversational one with a lime band, and an inverted light paper one with black fills. Readers move tab by tab through the price list, community, bundles, store, rental, other services and contact info, in English or Polish.">
 <link rel="icon" href="assets/a10-symbol-white.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: short, high-contrast, with a smile — as the A10 brand book says
-   IDEA: the site behaves like the lab's Instagram price list: a strip of film
-   PICTURE: XXL graphite symbol cropped by the edge + perforation rows
-   COLOUR/TYPE: Darkroom Black #181717, Paper White, Developer Lime #E3FF01; Outfit
-   LAYOUT: sticky top nav, one view per tab, every view ends with the footer */
-:root{--bk:#181717;--gr:#232222;--ln:#2E2D2D;--fd:#525151;--mu:#898787;--tx:#D9D7D7;--wh:#FFFFFF;--li:#E3FF01;color-scheme:dark}
+/* VOICE: a friend at the lab counter: short sentences, one idea at a time
+   IDEA: the page reads like an instruction sheet from a film box, step by step
+   PICTURE: type itself is the picture: huge headline, big lead, calm body
+   COLOUR/TYPE: graphite #1C1B1B, broken white #ECE9E2, lime #E3FF01; Outfit 300–800
+   LAYOUT: one idea per chapter, lots of air, every tab ends with the footer */
+:root{--ink:#ECE9E2;--bg:#1C1B1B;--bg2:#252424;--ln:#333131;--mu:#9A9792;--acc:#E3FF01;--on:#1C1B1B;color-scheme:dark}
+[data-l=c]{--ink:#1C1B1B;--bg:#ECE9E2;--bg2:#E2DFD7;--ln:#CFCBC2;--mu:#6E6B66;--acc:#1C1B1B;--on:#ECE9E2;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px}
-body{margin:0;background:var(--bk);color:var(--wh);font:17px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
-a{color:inherit;text-decoration:none}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--li);outline-offset:3px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,20px)}
-header{position:sticky;top:0;z-index:10;background:var(--bk);border-bottom:1px solid var(--ln)}
-.bar{display:flex;align-items:center;gap:24px;padding-block:14px}
-.logo img{height:32px;display:block}
-nav.main{display:flex;gap:4px 22px;flex-wrap:wrap;flex:1;justify-content:center;font-weight:500;font-size:14px;letter-spacing:.08em}
-nav.main a{padding:10px 2px}
-nav.main a:hover,nav.main a[aria-current]{color:var(--li)}
-.lang{display:flex;gap:6px}
-.lang button,.menu{font:600 13px Outfit,sans-serif;min-width:44px;height:40px;border-radius:3px;cursor:pointer;background:transparent;color:var(--mu);border:1px solid var(--ln)}
-.lang button[aria-pressed=true]{background:var(--li);color:var(--bk);border-color:var(--li)}
-.menu{display:none;color:var(--wh);border-color:var(--fd);width:44px;height:44px}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 19px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+[data-l=c] a:focus-visible,[data-l=c] button:focus-visible{outline-color:#1C1B1B}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,20px)}
+/* header */
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--ln)}
+[data-l=c] header{background:#1C1B1B;color:#ECE9E2;border:0}
+.bar{display:flex;align-items:center;gap:24px;height:72px}
+.logo img{height:30px;display:block}
+nav.main{display:flex;gap:4px 24px;flex:1;justify-content:center;flex-wrap:wrap;font-weight:500;font-size:14px;letter-spacing:.06em}
+nav.main a{text-decoration:none;padding:10px 0;opacity:.75}
+nav.main a:hover,nav.main a[aria-current]{opacity:1}
+nav.main a[aria-current]{box-shadow:inset 0 -2px 0 var(--acc)}
+[data-l=c] nav.main a[aria-current]{box-shadow:inset 0 -2px 0 #E3FF01}
+.lang{display:flex;gap:4px}
+.lang button,.menu{font:600 13px Outfit,sans-serif;min-width:44px;height:40px;border-radius:999px;cursor:pointer;background:none;color:inherit;border:1px solid currentColor;opacity:.55}
+.lang button[aria-pressed=true]{opacity:1;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+[data-l=c] .lang button[aria-pressed=true]{background:#ECE9E2;color:#1C1B1B}
+.menu{display:none;opacity:1;width:44px;height:44px}
 .menu span{display:block;width:18px;height:2px;background:currentColor;margin:4px auto}
-main{min-height:60vh}
+/* chapters: label + body */
 .view{display:none}.view.on{display:block}
-.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--ln)}
-.hero .sym{position:absolute;right:-8vw;top:-40px;width:min(640px,70vw);opacity:.07;pointer-events:none}
-.hero .wrap{position:relative;padding-block:clamp(64px,10vw,120px) clamp(56px,8vw,100px)}
-.kick{margin:0 0 18px;color:var(--li);font-weight:600;letter-spacing:.16em;font-size:14px}
-h1{margin:0;font-size:clamp(54px,9vw,104px);line-height:.92;font-weight:700}
-h1 .r{font-weight:400}h1 .l{color:var(--li)}
-.lead{margin:28px 0 0;max-width:540px;font-size:19px;color:#C9C7C7;font-weight:300}
-.cta{margin-top:36px;display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:3px;font-weight:700;letter-spacing:.06em;border:1px solid var(--wh)}
-.btn.p{background:var(--li);color:var(--bk);border-color:var(--li)}
-.btn:hover{filter:brightness(.92)}
-.perf{display:flex;gap:14px;padding-bottom:22px;overflow:hidden}
-.perf i{flex:none;width:22px;height:13px;background:var(--ln);border-radius:2px}
-.band{padding-block:clamp(56px,8vw,96px)}
-.ttl{display:flex;align-items:center;gap:24px;margin:0 0 36px}
-.ttl::before,.ttl::after{content:"";height:1px;background:var(--wh);flex:1}
-.ttl h2{margin:0;font-size:clamp(32px,5vw,56px);font-weight:400;letter-spacing:.02em;text-align:center}
-.sub{display:flex;justify-content:center;gap:10px;margin:0 0 44px;flex-wrap:wrap}
-.sub a{min-width:110px;min-height:46px;display:inline-flex;align-items:center;justify-content:center;font-weight:600;letter-spacing:.1em;font-size:15px;border:1px solid var(--fd);border-radius:3px}
-.sub a[aria-current]{background:var(--li);color:var(--bk);border-color:var(--li);font-weight:700}
-.list{max-width:900px;margin:0 auto}
-.row{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:18px 0;border-bottom:1px solid var(--ln);font-size:clamp(17px,2vw,21px)}
-.row b{color:var(--li);font-weight:600}
-.row span{color:var(--tx);text-align:right;white-space:nowrap}
-.row small{display:block;color:var(--mu);font-size:14px;font-weight:400}
-.grid{max-width:980px;margin:0 auto;font-size:clamp(15px,2vw,21px)}
-.grid .g{display:grid;grid-template-columns:2fr repeat(3,minmax(0,1fr));gap:10px;padding:15px 0;border-top:1px solid var(--ln);align-items:center;text-align:center}
-.grid .g.h{border:0;font-weight:600;font-size:14px;letter-spacing:.08em}
-.grid .g b{text-align:left;color:var(--li);font-weight:600}
-.grid .g span{color:var(--tx);white-space:nowrap}
+.ch{padding-block:clamp(72px,12vw,150px);border-bottom:1px solid var(--ln)}
+.ch:last-child{border-bottom:0}
+.lbl{margin:0 0 20px;font-size:14px;font-weight:600;letter-spacing:.14em;color:var(--mu)}
+h1,h2{overflow-wrap:break-word;hyphens:manual;margin:0;font-weight:700;line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(52px,9vw,124px)}
+h2{font-size:clamp(38px,5.6vw,76px)}
+.ld{margin:28px 0 0;font-size:clamp(22px,2.4vw,30px);line-height:1.4;font-weight:400;max-width:30ch;text-wrap:pretty}
+.tx{margin:20px 0 0;max-width:56ch;color:var(--mu)}
+.tx b{color:var(--ink);font-weight:600}
+.cta{margin-top:40px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:54px;padding:0 30px;border-radius:999px;font-weight:700;font-size:16px;letter-spacing:.04em;text-decoration:none;border:1.5px solid var(--ink)}
+.btn.p{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.btn:hover{filter:brightness(.93)}
+/* steps */
+.steps{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.steps li{border-top:2px solid var(--ink);padding-top:22px}
+.steps b{display:block;font-size:clamp(24px,2.4vw,32px);font-weight:700;line-height:1.15;margin-bottom:10px}
+.steps span{color:var(--mu)}
+.steps em{font-style:normal;display:block;font-size:14px;font-weight:600;letter-spacing:.14em;color:var(--mu);margin-bottom:12px}
+/* price lists */
+.sub{display:flex;gap:10px;margin:40px 0 0;flex-wrap:wrap}
+.sub a{min-width:120px;min-height:52px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;letter-spacing:.08em;text-decoration:none;border:1.5px solid var(--ln);border-radius:999px}
+.sub a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.list{margin-top:48px;max-width:860px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:20px 0;border-bottom:1px solid var(--ln);font-size:clamp(19px,2vw,24px)}
+.row b{font-weight:600}
+.row small{display:block;color:var(--mu);font-size:15px;font-weight:300}
+.row span{white-space:nowrap;font-weight:400}
+.row span i{font-style:normal;color:var(--mu);font-size:.75em}
+h3{margin:72px 0 0;font-size:clamp(26px,3vw,36px);font-weight:700;line-height:1.1}
+h3+.tx{margin-top:10px}
+.grid{margin-top:40px;font-size:clamp(15px,1.8vw,21px)}
+.grid .g{display:grid;grid-template-columns:2.2fr repeat(3,minmax(0,1fr));gap:10px;padding:16px 0;border-bottom:1px solid var(--ln);align-items:baseline}
+.grid .g.h{font-size:13px;font-weight:600;letter-spacing:.1em;color:var(--mu)}
+.grid .g b{font-weight:600}
+.grid .g span{white-space:nowrap;text-align:right;font-weight:400}
 .grid .g em{display:block;font-style:normal;font-size:12px;color:var(--mu)}
-.note{max-width:980px;margin:22px auto 0;color:var(--mu);font-size:15px;text-align:right}
-.note.c{text-align:center}
-h3.st{max-width:900px;margin:48px auto 8px;font-size:15px;letter-spacing:.14em;color:var(--mu);font-weight:600}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-.card{border:1px solid var(--ln);border-radius:4px;padding:28px;display:flex;flex-direction:column;gap:12px;background:var(--gr)}
-.card h3{margin:0;font-size:26px;letter-spacing:.04em}
-.card p{margin:0;color:var(--tx)}
-.card .more{margin-top:auto;color:var(--li);font-weight:600;font-size:14px;letter-spacing:.08em}
-.ell{display:inline-block;border:5px solid var(--li);border-radius:50%;padding:16px 46px;color:var(--li);font-size:clamp(34px,5vw,56px);font-weight:700}
-.split{display:flex;gap:48px;align-items:center;flex-wrap:wrap}
-.split>div{flex:1 1 380px}
-.copy{max-width:680px;color:var(--tx);font-size:18px}
-.copy p{margin:0 0 16px}
-.tag{display:inline-block;background:var(--li);color:var(--bk);font-size:12px;font-weight:700;letter-spacing:.1em;padding:5px 10px;border-radius:999px}
-.test{color:var(--mu);font-size:13px;margin-top:10px}
-form.nl{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;max-width:560px}
-form.nl input{flex:1 1 240px;height:50px;border-radius:3px;border:1px solid var(--fd);background:var(--gr);color:var(--wh);font:16px Outfit,sans-serif;padding:0 16px}
-.msg{min-height:24px;margin-top:10px;color:var(--li)}
-.contact{display:grid;gap:10px;font-size:19px}
-.contact a:hover{color:var(--li)}
-footer{border-top:1px solid var(--ln)}
-footer .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap;padding-block:48px}
+.note{margin:24px 0 0;max-width:62ch;color:var(--mu);font-size:16px}
+form.nl{display:flex;gap:10px;flex-wrap:wrap;margin-top:40px;max-width:600px}
+form.nl input{flex:1 1 260px;height:56px;border-radius:999px;border:1.5px solid var(--ln);background:var(--bg2);color:var(--ink);font:400 17px Outfit,sans-serif;padding:0 22px}
+.msg{min-height:28px;margin-top:12px;font-weight:500}
+.tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.1em;padding:6px 12px;border-radius:999px;border:1.5px solid currentColor;margin-bottom:18px}
+.items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:56px}
+.items b{display:block;font-size:26px;font-weight:700;line-height:1.15;margin-bottom:8px}
+.items span{color:var(--mu)}
+.contact{margin-top:40px;display:grid;gap:6px;font-size:clamp(22px,2.6vw,32px);font-weight:600}
+.contact a{text-decoration:none}.contact a:hover{text-decoration:underline}
+.contact small{display:block;font-size:15px;font-weight:300;color:var(--mu);margin-top:18px}
+footer{background:var(--bg2);border-top:1px solid var(--ln)}
+[data-l=c] footer{background:#1C1B1B;color:#ECE9E2;border:0}
+footer .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;padding-block:64px}
 footer img{width:110px}
-footer .ad{color:var(--tx);line-height:1.9;font-size:16px}
-footer .see{margin:0;color:var(--li);font-weight:600;font-size:20px}
-footer .cr{width:100%;color:var(--fd);font-size:13px}
-@media(max-width:960px){
+footer .ad{line-height:1.9;font-size:16px;opacity:.8}
+footer .see{margin:0;font-size:clamp(28px,4vw,44px);font-weight:700;line-height:1.05}
+footer .see b{color:#E3FF01;font-weight:700}
+footer .next{display:block;font-size:15px;font-weight:600;letter-spacing:.08em;margin-bottom:10px;opacity:.6}
+footer .cr{width:100%;font-size:13px;opacity:.5;margin:0}
+/* switcher (test only) */
+.sw{position:fixed;left:16px;bottom:16px;z-index:20;display:flex;gap:4px;align-items:center;background:#0F0F0F;color:#ECE9E2;padding:6px 6px 6px 14px;border-radius:999px;font:600 12px Outfit,sans-serif;letter-spacing:.08em;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.sw button{font:700 12px Outfit,sans-serif;height:36px;padding:0 14px;border-radius:999px;border:0;background:none;color:#ECE9E2;cursor:pointer;letter-spacing:.06em}
+.sw button[aria-pressed=true]{background:#E3FF01;color:#1C1B1B}
+
+/* ===== A · KINO (MUBI): centred, capitals, cinematic air ===== */
+[data-l=a] h1,[data-l=a] h2{text-transform:uppercase;text-align:center;letter-spacing:0;font-weight:800}
+[data-l=a] h1{font-size:clamp(46px,7.4vw,118px);line-height:.92}
+[data-l=a] .lbl{text-align:center;color:var(--acc)}
+[data-l=a] .ld{margin-inline:auto;text-align:center;max-width:32ch}
+[data-l=a] .tx,[data-l=a] .note{margin-inline:auto;text-align:center}
+[data-l=a] .cta,[data-l=a] .sub{justify-content:center}
+[data-l=a] .list{margin-inline:auto}
+[data-l=a] .steps,[data-l=a] .items{text-align:center}
+[data-l=a] .steps li{border-top-color:var(--ln)}
+[data-l=a] h3{text-align:center;text-transform:uppercase}
+[data-l=a] h3+.tx{margin-inline:auto}
+[data-l=a] .contact{text-align:center}
+[data-l=a] form.nl{margin-inline:auto}
+[data-l=a] .hero{min-height:calc(100svh - 72px);display:flex;flex-direction:column;justify-content:center}
+[data-l=a] .tag{display:table;margin-inline:auto}
+
+/* ===== B · HELLO (Playdate): conversational, left, lime field ===== */
+[data-l=b] h1{font-size:clamp(54px,8.6vw,130px);line-height:.95;letter-spacing:-.03em}
+[data-l=b] h2{letter-spacing:-.02em}
+[data-l=b] .lbl{color:var(--acc);letter-spacing:.04em;font-size:17px;font-weight:500}
+[data-l=b] .ld{max-width:26ch;font-size:clamp(24px,2.8vw,36px);font-weight:500}
+[data-l=b] .field{background:var(--acc);color:#1C1B1B;border:0}
+[data-l=b] .field .lbl,[data-l=b] .field .tx,[data-l=b] .field .steps span,[data-l=b] .field .steps em{color:#1C1B1B;opacity:.75}
+[data-l=b] .field .steps li{border-top-color:#1C1B1B}
+[data-l=b] .field .btn{border-color:#1C1B1B}
+[data-l=b] .field .btn.p{background:#1C1B1B;color:#E3FF01}
+[data-l=b] .sub a[aria-current]{background:var(--acc);color:#1C1B1B;border-color:var(--acc)}
+
+/* ===== C · PAPIER (TE, inverted): broken white, black fills, labels in a margin column ===== */
+[data-l=c] .ch .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:0 48px}
+[data-l=c] .ch .wrap>.lbl{grid-row:1 / span 20;padding-top:14px;font-size:13px;color:var(--ink)}
+[data-l=c] .ch .wrap>.lbl::before{content:"";display:inline-block;width:8px;height:8px;background:#E3FF01;border:1.5px solid #1C1B1B;border-radius:50%;margin-right:10px;vertical-align:1px}
+[data-l=c] .ch .wrap>*:not(.lbl){grid-column:2}
+[data-l=c] h1{font-size:clamp(52px,8.5vw,124px);letter-spacing:-.03em}
+[data-l=c] .btn.p{background:#1C1B1B;color:#ECE9E2;border-color:#1C1B1B}
+[data-l=c] .fill{background:#1C1B1B;color:#ECE9E2;--ink:#ECE9E2;--mu:#A19E98;--ln:#3A3838;border:0}
+[data-l=c] .fill .lbl{color:#ECE9E2!important}
+[data-l=c] .fill .btn.p{background:#ECE9E2;color:#1C1B1B;border-color:#ECE9E2}
+[data-l=c] .steps li{border-top-width:3px}
+[data-l=c] .row span{font-weight:600}
+
+@media(max-width:980px){
   .menu{display:block}
-  nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bk);border-bottom:1px solid var(--ln);flex-direction:column;padding:8px max(4vw,20px) 20px;font-size:20px;font-weight:600}
+  nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:inherit;flex-direction:column;padding:8px max(5vw,20px) 24px;font-size:26px;font-weight:700;letter-spacing:0;border-bottom:1px solid var(--ln)}
+  [data-l=c] nav.main{background:#1C1B1B}
   nav.main.open{display:flex}
+  nav.main a{opacity:1}
   .bar{justify-content:space-between}
+  .steps,.items{grid-template-columns:minmax(0,1fr);gap:32px}
+  [data-l=c] .ch .wrap{grid-template-columns:minmax(0,1fr)}
+  [data-l=c] .ch .wrap>.lbl{grid-row:auto;padding-top:0}
+  [data-l=c] .ch .wrap>*:not(.lbl){grid-column:1}
 }
 @media(max-width:600px){
-  .grid .g{grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:6px}
+  body{font-size:18px}
+  .grid .g{grid-template-columns:1.5fr repeat(3,minmax(0,1fr));gap:6px}
   .grid .g em{display:none}
-  .grid .g.h{font-size:11px;letter-spacing:0}
+  .grid .g.h{font-size:10px;letter-spacing:0}
+  .sub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.sub a{min-width:0}
   .row{gap:12px}
-  .sub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sub a{min-width:0}
-  .ttl{gap:14px}
-  footer .wrap{flex-direction:column;align-items:center;text-align:center}
+  footer .wrap{flex-direction:column;align-items:flex-start}
+  .sw{left:50%;transform:translateX(-50%);bottom:10px;padding-left:6px}.sw span{display:none}.sw button{white-space:nowrap;padding:0 10px}
+  h1,[data-l=a] h1,[data-l=b] h1,[data-l=c] h1{font-size:clamp(34px,10.4vw,56px)}
+  h2{font-size:clamp(30px,9vw,44px)}
+  [data-l=a] h1{font-size:clamp(30px,9.6vw,52px)}
 }
-@media(prefers-reduced-motion:no-preference){.btn,.card{transition:filter .2s,border-color .2s}.card:hover{border-color:var(--li)}}
 </style>
 </head>
 <body>
@@ -116,255 +176,228 @@ footer .cr{width:100%;color:var(--fd);font-size:13px}
   <div class="wrap bar">
     <a class="logo" href="#home" aria-label="A10 DARKROOM — home"><img src="assets/a10-wordmark-white.svg" alt="A10 DARKROOM"></a>
     <nav class="main" id="nav" aria-label="Main">
-      <a href="#dev" data-v="pricelist">PRICELIST</a>
-      <a href="#community" data-v="community">COMMUNITY</a>
-      <a href="#bundles" data-v="bundles">BUNDLES</a>
-      <a href="#store" data-v="store">STORE</a>
-      <a href="#rental" data-v="rental">RENTAL</a>
-      <a href="#others" data-v="others">OTHERS</a>
-      <a href="#info" data-v="info">INFO</a>
+      <a href="#dev" data-v="pricelist">PRICELIST</a><a href="#community" data-v="community">COMMUNITY</a><a href="#bundles" data-v="bundles">BUNDLES</a><a href="#store" data-v="store">STORE</a><a href="#rental" data-v="rental">RENTAL</a><a href="#others" data-v="others">OTHERS</a><a href="#info" data-v="info">INFO</a>
     </nav>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-lang="en" aria-pressed="true">EN</button>
-      <button type="button" data-lang="pl" aria-pressed="false">PL</button>
-    </div>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pl" aria-pressed="false">PL</button></div>
     <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
   </div>
 </header>
 
 <main>
-  <!-- HOME -->
-  <section class="view" id="v-home">
-    <div class="hero">
-      <img class="sym" src="assets/a10-symbol-white.svg" alt="" aria-hidden="true">
-      <div class="wrap">
-        <p class="kick" data-t="kick">COLOR FILM DARKROOM · WARSAW</p>
-        <h1>DEV, SCAN<br><span class="r">&amp;</span> <span class="l">PRINT</span></h1>
-        <p class="lead" data-t="lead">Analogue photo lab at Chmielna 10A/21B. Colour and B&amp;W film, scans from STANDARD to MAX, RA-4 prints, darkroom rental and workshops.</p>
-        <div class="cta"><a class="btn p" href="#dev" data-t="seePrices">SEE PRICELIST</a><a class="btn" href="#info" data-t="findUs">FIND US</a></div>
-      </div>
-      <div class="wrap perf" aria-hidden="true" id="perf"></div>
-    </div>
-    <div class="wrap band">
-      <div class="cards">
-        <a class="card" href="#dev"><h3>DEV</h3><p data-t="cDev">C-41, B&amp;W, E-6 and ECN-2. 35mm, 120 and 4x5". From 18 pln a roll.</p><span class="more" data-t="more">PRICES →</span></a>
-        <a class="card" href="#scan"><h3>SCAN</h3><p data-t="cScan">Three sizes — STANDARD, MEDIUM and MAX — in .tif or .jpg. From 20 pln a roll.</p><span class="more" data-t="more">PRICES →</span></a>
-        <a class="card" href="#print"><h3>PRINT</h3><p data-t="cPrint">RA-4 handprints from the darkroom and digital prints on glossy or matte paper.</p><span class="more" data-t="more">PRICES →</span></a>
-      </div>
-    </div>
-    <div class="wrap band" style="padding-top:0">
-      <div class="split">
-        <div style="flex:0 0 auto"><span class="ell">BUNDLES</span></div>
-        <div><p style="margin:0;font-size:24px;font-weight:600;color:var(--li)" data-t="bTry">Wanna try something new?</p><p style="margin:8px 0 0;color:var(--tx)" data-t="bShort">Darkroom and scanner time in packs — from 5 hours for 220 pln.</p></div>
-        <a class="btn p" href="#bundles" data-t="seeBundles">SEE BUNDLES</a>
-      </div>
-    </div>
-  </section>
+<!-- HOME -->
+<section class="view" id="v-home">
+  <div class="ch hero"><div class="wrap">
+    <p class="lbl" data-t="h0">Colour film darkroom · Warsaw</p>
+    <h1 data-t="h1">Your film. Developed, scanned, printed.</h1>
+    <p class="ld" data-t="h2">Bring us a roll. We’ll give it back as scans or prints — done by hand, in the middle of Warsaw.</p>
+    <div class="cta"><a class="btn p" href="#dev" data-t="h3">See prices</a><a class="btn" href="#info" data-t="h4">Find us</a></div>
+  </div></div>
+  <div class="ch field fill"><div class="wrap">
+    <p class="lbl" data-t="s0">How it works</p>
+    <h2 data-t="s1">Three steps. That’s it.</h2>
+    <ol class="steps">
+      <li><em data-t="s2">Step one</em><b data-t="s3">Drop off your film</b><span data-t="s4">Come to Chmielna 10A/21B. 35mm, 120 or 4x5" — colour, B&amp;W, slide or cinema film.</span></li>
+      <li><em data-t="s5">Step two</em><b data-t="s6">We develop it</b><span data-t="s7">C-41, B&amp;W, E-6 and ECN-2, from 18 pln a roll. Push or pull if you need it.</span></li>
+      <li><em data-t="s8">Step three</em><b data-t="s9">You get scans or prints</b><span data-t="s10">Three scan sizes, from STANDARD to MAX. Or real RA-4 prints from our darkroom.</span></li>
+    </ol>
+  </div></div>
+  <div class="ch"><div class="wrap">
+    <p class="lbl" data-t="d0">Do it yourself</p>
+    <h2 data-t="d1">Rather do it with your own hands?</h2>
+    <p class="ld" data-t="d2">Rent the darkroom or the scanners by the hour. Or buy a bundle and come back whenever you like.</p>
+    <div class="cta"><a class="btn p" href="#bundles" data-t="d3">See bundles</a><a class="btn" href="#rental" data-t="d4">Rental prices</a></div>
+  </div></div>
+  <div class="ch"><div class="wrap">
+    <p class="lbl" data-t="c0">Community</p>
+    <h2 data-t="c1">Shoot film with us.</h2>
+    <p class="ld" data-t="c2">Workshops, darkroom evenings and new film stock. Hear about them first.</p>
+    <div class="cta"><a class="btn" href="#community" data-t="c3">Join the community</a></div>
+  </div></div>
+</section>
 
-  <!-- PRICELIST -->
-  <section class="view" id="v-pricelist">
-    <div class="wrap band">
-      <div class="ttl"><h2>PRICELIST</h2></div>
-      <nav class="sub" aria-label="Pricelist">
-        <a href="#dev" data-s="dev">DEV</a><a href="#scan" data-s="scan">SCAN</a><a href="#print" data-s="print">PRINT</a>
-      </nav>
-      <div data-p="dev"><div class="list" id="l-dev"></div></div>
-      <div data-p="scan">
-        <div class="grid" id="l-scan"></div>
-        <h3 class="st" data-t="extras">EXTRAS</h3>
-        <div class="list" id="l-scanx"></div>
-        <p class="note" data-t="scanNote">Scans are available in .tif or .jpg · dimensions for 120 are examples for 6x7, for Xpan — for a standard panorama</p>
-      </div>
-      <div data-p="print">
-        <h3 class="st" style="margin-top:0" data-t="handprint">DARKROOM (RA-4)</h3>
-        <div class="list" id="l-print1"></div>
-        <p class="note" data-t="pNote1">Paper glossy or matte — others on demand · for prints with a scan glossy is better · standard scan 720 dpi</p>
-        <h3 class="st" data-t="digital">DIGITAL PRINTS</h3>
-        <div class="list" id="l-print2"></div>
-        <p class="note" data-t="pNote2">Sizes in cm · glossy or matte only · 15x21 print + scan is the best · the price is per piece</p>
-      </div>
-      <p class="note c" style="margin-top:56px" data-t="vat">Prices include VAT · invoice possible · discounts for larger quantities · services not listed are priced individually</p>
+<!-- PRICELIST -->
+<section class="view" id="v-pricelist">
+  <div class="ch"><div class="wrap">
+    <p class="lbl">Pricelist</p>
+    <h2 data-t="p1">What does it cost?</h2>
+    <p class="ld" data-t="p2">Pick a service. Prices are per roll or sheet, VAT included.</p>
+    <nav class="sub" aria-label="Pricelist"><a href="#dev" data-s="dev">DEV</a><a href="#scan" data-s="scan">SCAN</a><a href="#print" data-s="print">PRINT</a></nav>
+    <div data-p="dev">
+      <h3 data-t="pd">Developing</h3><p class="tx" data-t="pdt">Every format we develop, and what it costs.</p>
+      <div class="list" id="l-dev"></div>
     </div>
-  </section>
+    <div data-p="scan">
+      <h3 data-t="ps">Scanning</h3><p class="tx" data-t="pst">Three sizes. <b>STANDARD</b> for sharing, <b>MEDIUM</b> for small prints, <b>MAX</b> for big prints.</p>
+      <div class="grid" id="l-scan"></div>
+      <h3 data-t="px">Extras</h3>
+      <div class="list" id="l-scanx"></div>
+      <p class="note" data-t="pxn">Scans come as .tif or .jpg.</p>
+    </div>
+    <div data-p="print">
+      <h3 data-t="pp1">Darkroom prints (RA-4)</h3><p class="tx" data-t="pp1t">Printed by hand from your negative. Glossy or matte paper.</p>
+      <div class="list" id="l-print1"></div>
+      <h3 data-t="pp2">Digital prints</h3><p class="tx" data-t="pp2t">Sizes in cm, price per piece. Our tip: 15x21 with a scan.</p>
+      <div class="list" id="l-print2"></div>
+    </div>
+    <p class="note" data-t="vat">Need more? Bigger orders get a discount, invoices are no problem, and anything not listed we price individually.</p>
+  </div></div>
+</section>
 
-  <!-- COMMUNITY -->
-  <section class="view" id="v-community">
-    <div class="wrap band">
-      <div class="ttl"><h2>COMMUNITY</h2></div>
-      <div class="copy">
-        <p data-t="comm1">A10 COMMUNITY is everyone who shoots film with us — and our newsletter. Be the first to hear about workshops, new film stock, bundles and darkroom evenings.</p>
-        <form class="nl" id="nl" novalidate>
-          <label for="nlm" class="sr" style="position:absolute;left:-9999px" data-t="email">E-mail</label>
-          <input id="nlm" type="email" autocomplete="email" placeholder="your@email.com" required>
-          <button class="btn p" type="submit" data-t="join">JOIN</button>
-        </form>
-        <div class="msg" id="nlmsg" role="status"></div>
-        <p class="test" data-t="testForm">Test version: sign-up is not connected yet. Until then write to a10darkroom@gmail.com or DM @a10_darkroom.</p>
-      </div>
-    </div>
-  </section>
+<!-- COMMUNITY -->
+<section class="view" id="v-community">
+  <div class="ch"><div class="wrap">
+    <p class="lbl">Community</p>
+    <h2 data-t="m1">Film is better together.</h2>
+    <p class="ld" data-t="m2">A10 COMMUNITY is everyone who shoots film with us. Leave your e-mail and we’ll tell you first about workshops, darkroom evenings and new bundles.</p>
+    <form class="nl" id="nl" novalidate>
+      <label for="nlm" style="position:absolute;left:-9999px">E-mail</label>
+      <input id="nlm" type="email" autocomplete="email" placeholder="your@email.com" required>
+      <button class="btn p" type="submit" data-t="m3">Join</button>
+    </form>
+    <div class="msg" id="nlmsg" role="status"></div>
+    <p class="note" data-t="m4">Test version: sign-up isn’t connected yet. Until then, write to a10darkroom@gmail.com or DM @a10_darkroom.</p>
+  </div></div>
+</section>
 
-  <!-- BUNDLES -->
-  <section class="view" id="v-bundles">
-    <div class="wrap band">
-      <div class="split" style="margin-bottom:48px">
-        <div style="flex:0 0 auto"><span class="ell">BUNDLES</span></div>
-        <div class="copy">
-          <p style="color:var(--li);font-weight:600;font-size:22px" data-t="bTry2">Wanna try something new? Check out our Darkroom Bundles!</p>
-          <p data-t="b1">Every bundle is defined by entrances and working hours you can spend in A10. Be here as much as your bundle provides — the clock is ticking in your favour :). Stay longer, or come back any time later and finish the rest. You are always our guest!</p>
-        </div>
-      </div>
-      <div class="grid" id="l-bundles"></div>
-    </div>
-  </section>
+<!-- BUNDLES -->
+<section class="view" id="v-bundles">
+  <div class="ch"><div class="wrap">
+    <p class="lbl">Bundles</p>
+    <h2 data-t="b1">Wanna try something new?</h2>
+    <p class="ld" data-t="b2">A bundle is a pack of hours and visits in our darkroom. Use them at your own pace — the clock is on your side.</p>
+    <p class="tx" data-t="b3">Stay longer, or come back any time later and finish the rest. <b>You are always our guest.</b></p>
+    <div class="list" id="l-bundles"></div>
+  </div></div>
+</section>
 
-  <!-- STORE -->
-  <section class="view" id="v-store">
-    <div class="wrap band">
-      <div class="ttl"><h2>STORE</h2></div>
-      <div class="cards">
-        <article class="card"><span class="tag" data-t="soon">COMING SOON</span><h3>NOT 1-SHOT CAMERAS</h3><p data-t="s1">Our own reusable “disposable” cameras — C-41 36 and 24 exposures, B&amp;W 36 exposures.</p></article>
-        <article class="card"><span class="tag" data-t="soon">COMING SOON</span><h3 data-t="s2t">35MM FILM</h3><p data-t="s2">Hand-rolled cassettes of cinema and B&amp;W film — Kodak Vision3 and Fomapan.</p></article>
-        <article class="card"><span class="tag" data-t="soon">COMING SOON</span><h3>COFFEE &amp; FILM</h3><p data-t="s3">Film packs to take away with a coffee.</p></article>
-      </div>
-      <p class="test" data-t="testStore">Test version: products and prices will be added. Ask about availability on Instagram @a10_darkroom.</p>
+<!-- STORE -->
+<section class="view" id="v-store">
+  <div class="ch"><div class="wrap">
+    <p class="lbl">Store</p>
+    <span class="tag" data-t="t0">COMING SOON</span>
+    <h2 data-t="t1">Things we make for film people.</h2>
+    <p class="ld" data-t="t2">We’re preparing a small shop. Here’s what’s coming.</p>
+    <div class="items">
+      <div><b>NOT 1-SHOT CAMERAS</b><span data-t="t3">Our own reusable “disposable” cameras. C-41 in 36 or 24 shots, B&amp;W in 36.</span></div>
+      <div><b data-t="t4">35mm film</b><span data-t="t5">Hand-rolled cassettes of cinema and B&amp;W film: Kodak Vision3 and Fomapan.</span></div>
+      <div><b>COFFEE &amp; FILM</b><span data-t="t6">Film packs to take away, with a coffee.</span></div>
     </div>
-  </section>
+    <p class="note" data-t="t7">Test version: products and prices will be added. Ask about them on Instagram @a10_darkroom.</p>
+  </div></div>
+</section>
 
-  <!-- RENTAL -->
-  <section class="view" id="v-rental">
-    <div class="wrap band">
-      <div class="ttl"><h2>RENTAL</h2></div>
-      <div class="list" id="l-rental"></div>
-      <p class="note" data-t="rNote">*Minimum 2 hours of rental</p>
-    </div>
-  </section>
+<!-- RENTAL -->
+<section class="view" id="v-rental">
+  <div class="ch"><div class="wrap">
+    <p class="lbl">Rental</p>
+    <h2 data-t="r1">Work in our darkroom.</h2>
+    <p class="ld" data-t="r2">Everything is set up. Bring your film and your ideas, pay by the hour.</p>
+    <div class="list" id="l-rental"></div>
+    
+  </div></div>
+</section>
 
-  <!-- OTHERS -->
-  <section class="view" id="v-others">
-    <div class="wrap band">
-      <div class="ttl"><h2>OTHERS</h2></div>
-      <h3 class="st" style="margin-top:0">WORKSHOPS</h3>
-      <div class="list" id="l-work"></div>
-      <p class="note" data-t="wNote">*price per person</p>
-      <h3 class="st">LAST BUT NOT LEAST</h3>
-      <div class="list" id="l-lbnl"></div>
-      <p class="note" data-t="lNote">*Depends on the scale of the service — bigger means lower price · **we back up all of your digital work indefinitely, hit us up if you need a restore :)</p>
-    </div>
-  </section>
+<!-- OTHERS -->
+<section class="view" id="v-others">
+  <div class="ch"><div class="wrap">
+    <p class="lbl">Others</p>
+    <h2 data-t="o1">Learn it. Then do it alone.</h2>
+    <p class="ld" data-t="o2">Workshops for beginners and for people who want to go deeper — alone or in pairs.</p>
+    <h3>Workshops</h3>
+    <div class="list" id="l-work"></div>
+    <p class="note" data-t="o3">*Price per person.</p>
+    <h3>Last but not least</h3>
+    <div class="list" id="l-lbnl"></div>
+    <p class="note" data-t="o4">**We back up all your digital files indefinitely — hit us up if you need them back :)</p>
+  </div></div>
+</section>
 
-  <!-- INFO -->
-  <section class="view" id="v-info">
-    <div class="wrap band">
-      <div class="ttl"><h2>INFO</h2></div>
-      <div class="split" style="align-items:flex-start">
-        <div class="copy">
-          <p style="font-size:26px;font-weight:600;color:var(--wh)" data-t="about0">A darkroom in the heart of Warsaw.</p>
-          <p data-t="about1">A10 DARKROOM is an analogue photo lab at Chmielna 10A/21B. We develop colour and black-and-white film, scan negatives and make RA-4 prints — from a single roll to larger orders.</p>
-          <p data-t="about2">For visiting, bookings etc. — let us know before you come.</p>
-        </div>
-        <div class="contact">
-          <a href="https://www.instagram.com/a10_darkroom/">Instagram · @a10_darkroom</a>
-          <a href="tel:+48698791455">+48 698-791-455</a>
-          <a href="mailto:a10darkroom@gmail.com">a10darkroom@gmail.com</a>
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=Chmielna+10A+Warszawa" data-t="map">Chmielna 10A/21B, Warsaw — map →</a>
-        </div>
-      </div>
-      <h3 class="st" data-t="addT">ADDITIONAL INFO</h3>
-      <div class="copy" style="max-width:900px;margin:0 auto">
-        <p data-t="add1">Ask about other types of paper, colour or B&amp;W. Services not listed in the price list are priced individually. Prices include VAT, invoice possible. Discounts possible for larger quantities.</p>
-      </div>
+<!-- INFO -->
+<section class="view" id="v-info">
+  <div class="ch"><div class="wrap">
+    <p class="lbl">Info</p>
+    <h2 data-t="i1">Come and see us.</h2>
+    <p class="ld" data-t="i2">We’re on Chmielna, a few minutes’ walk from Warsaw Central. Let us know before you come.</p>
+    <div class="contact">
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Chmielna+10A+Warszawa">Chmielna 10A/21B, <span data-t="city">Warsaw</span> →</a>
+      <a href="tel:+48698791455">+48 698-791-455</a>
+      <a href="mailto:a10darkroom@gmail.com">a10darkroom@gmail.com</a>
+      <a href="https://www.instagram.com/a10_darkroom/">@a10_darkroom</a>
+      <small data-t="i3">Opening hours: posted daily on our Instagram stories.</small>
     </div>
-  </section>
+  </div></div>
+</section>
 </main>
 
 <footer>
   <div class="wrap">
+    <div><span class="next" id="next"></span><p class="see">See you there <b>:))</b></p></div>
+    <div class="ad">Chmielna 10A/21B, <span data-t="city">Warsaw</span><br>+48 698-791-455<br>a10darkroom@gmail.com</div>
     <img src="assets/a10-logo-vertical-white.svg" alt="A10 DARKROOM">
-    <div class="ad">Chmielna 10A/21B, <span data-t="city">Warsaw</span><br>@a10_darkroom · +48 698-791-455<br>a10darkroom@gmail.com</div>
-    <p class="see">See you there :))!</p>
     <p class="cr" data-t="ver">Test version · logo design: Inka Iwańska</p>
   </div>
 </footer>
 
+<div class="sw" role="group" aria-label="Layout"><span>LAYOUT</span><button type="button" data-sw="a">A · KINO</button><button type="button" data-sw="b">B · HELLO</button><button type="button" data-sw="c">C · PAPIER</button></div>
+
 <script>
 {
-const D = {
-  dev: [['C-41 (35mm / 120)','18 pln','/ roll'],['B&W (35mm / 120)','22 pln','/ roll'],['E-6','39 pln','/ roll'],['ECN-2','28 pln','/ roll'],['ECN-2 express','60 pln','/ roll'],['4x5" B&W','30 pln','/ sheet'],['4x5" C-41','40 pln','/ sheet'],['4x5" E-6','50 pln','/ sheet'],['Push / pull','5 pln','/ 1 stop +/-']],
-  scan: [['35mm',' (1 roll)',['20 pln','4600x3050'],['26 pln','6080x4050'],['35 pln','7250x4850']],
-         ['35mm',' (6-frame strip)',['5 pln','4600x3050'],['15 pln','6080x4050'],['20 pln','7250x4850']],
-         ['35mm',' (1 frame)',['—',''],['—',''],['5 pln','7250x4850']],
-         ['35mm halfframe','',['35 pln','3050x2030'],['45 pln','4080x2720'],['55 pln','4850x3230']],
-         ['35mm Xpan / horizontal','',['30 pln','5000x1850'],['43 pln','6000x2220'],['55 pln','7000x2600']],
-         ['120',' (1 roll)',['25 pln','2550x2040'],['30 pln','5050x4040'],['45 pln','6700x5350']],
-         ['120',' (1 frame)',['—',''],['5 pln','5050x4040'],['8 pln','6700x5350']],
-         ['4x5"',' (1 sheet)',['20 pln','4600x3050'],['30 pln','6080x4050'],['45 pln','7250x4850']],
-         ['A4 print','',['10 pln','8750x6500'],['15 pln','12600x8950'],['25 pln','16500x11700']],
-         ['A3 print','',['20 pln','11700x8700'],['25 pln','15600x11600'],['35 pln','20000x14600']],
-         ['Digital contact sheet','',['20 pln','3600x3000'],['30 pln','7200x6000'],['40 pln','10800x9000']],
-         ['Polaroid','',['5 pln','1500x1800'],['10 pln','2500x3000'],['15 pln','3750x4500']]],
-  scanx: [['No-crop','+3 pln','/ roll'],['Cut negative scan','+10 pln','/ roll'],['Full perforation (35mm)','+35 pln','/ roll'],['.tif + .jpg','+10 pln','/ roll']],
-  print1: [['Handprint A4 / +scan','90 / 100 pln',''],['Handprint A3 / +scan','130 / 150 pln',''],['Contact sheet / +scan','80 / 90 pln',''],['A4 sheet','2 pln',''],['A3 sheet','4 pln','']],
-  print2: [['9 x 13','2 pln',''],['10 x 15','4 pln',''],['13 x 18','5 pln',''],['15 x 21','7 pln',''],['20 x 30','25 pln',''],['30 x 40','40 pln',''],['Digital to paper + scan','20 pln','']],
-  rental: [['Epson 10000XL + Silverfast','75 pln','/ 1h','all formats, film & paper'],['Filmomat 35mm / Valoi 120 + Mac mini M4','85 pln','/ 1h',''],['Darkroom*','50 pln','/ 1h',''],['Darkroom + scanners*','130 pln','/ 1h',''],['Darkroom + scanners with assist','200 pln','/ 1h','']],
-  work: [['Individual (color, basic)','500 pln','/ 5h'],['Individual (color, advanced)','900 pln','/ 9h'],['Groups* (color, basic, 2 ppl. max)','400 pln','/ 8h'],['Individual (B&W)','500 pln','/ 4h'],['Groups* (B&W, 2 ppl. max)','300 pln','/ 6h']],
-  lbnl: [['Assistant (darkroom / scanners)','80 pln','/ 1h'],['Quick know-how (scanners)','100 pln','/ 1h'],['Quick know-how (darkroom)','100 pln','/ 1h'],['.tif + .jpg scan export','+10 pln','/ roll'],['Order corrections','50%','of service'],['Backup files restoring**','65% / 50%*','of service']],
-  bundles: [['First things first.','Darkroom / scanners','5','1','220 pln'],['The best for the bests!','Darkroom / scanners','15','3','600 pln'],['The Decisive Moment','Darkroom & scanners','25','5','900 pln'],['And now we’re talkin’!','Darkroom & scanners + 1h of assistant’s work','40','10','1300 pln'],['Do more like that!','Whole darkroom for your needs + 5h of assistant’s work','111','15','2500 pln']]
-};
+let D = null;
+const fp = v => v == null ? '—' : (typeof v === 'number' ? v.toLocaleString('pl-PL').replace(/\u00a0/g, ' ') + ' pln' : (/%$/.test(v) ? v : v + ' pln'));
+function adapt(j) {
+  const L = k => j[k].map(r => [r.name, fp(r.price), r.unit || '', r.note || '']);
+  return {dev: L('dev'), scanx: L('scanx'), print1: L('print1'), print2: L('print2'), work: L('work'), lbnl: L('lbnl'), rental: L('rental'),
+    bundles: j.bundles.map(r => [r.name, '', r.what, fp(r.price)]),
+    scan: j.scan.map(r => [r.name, [fp(r.std), ''], [fp(r.med), ''], [fp(r.max), '']])};
+}
 const PL = {
-  kick:'CIEMNIA FILMOWA · WARSZAWA', lead:'Analogowe laboratorium fotograficzne przy Chmielnej 10A/21B. Wywołanie filmów kolorowych i cz-b, skany od STANDARD do MAX, odbitki RA-4, wynajem ciemni i warsztaty.',
-  seePrices:'ZOBACZ CENNIK', findUs:'JAK DO NAS TRAFIĆ', more:'CENY →', cDev:'C-41, cz-b, E-6 i ECN-2. 35mm, 120 i 4x5". Od 18 zł za rolkę.', cScan:'Trzy rozmiary — STANDARD, MEDIUM i MAX — w .tif lub .jpg. Od 20 zł za rolkę.', cPrint:'Ręczne odbitki RA-4 z ciemni i wydruki cyfrowe na papierze błyszczącym lub matowym.',
-  bTry:'Chcesz spróbować czegoś nowego?', bShort:'Czas w ciemni i przy skanerach w pakietach — od 5 godzin za 220 zł.', seeBundles:'ZOBACZ PAKIETY',
-  extras:'DODATKI', scanNote:'Skany w .tif lub .jpg · wymiary dla 120 to przykład dla 6x7, dla Xpan — standardowej panoramy', handprint:'CIEMNIA (RA-4)', digital:'WYDRUKI CYFROWE',
-  pNote1:'Papier błyszczący lub matowy — inne na życzenie · do odbitki ze skanem lepszy błyszczący · standardowy skan 720 dpi', pNote2:'Wymiary w cm · tylko papier błyszczący lub matowy · najlepiej sprawdza się 15x21 + skan · cena za sztukę',
-  vat:'Ceny zawierają VAT · możliwa faktura · rabaty przy większych ilościach · usługi spoza cennika wyceniamy indywidualnie',
-  comm1:'A10 COMMUNITY to wszyscy, którzy fotografują z nami na filmie — i nasz newsletter. Dowiesz się pierwszy o warsztatach, nowych filmach, pakietach i wieczorach w ciemni.', email:'E-mail', join:'DOŁĄCZ',
-  testForm:'Wersja testowa: zapisy nie są jeszcze podłączone. Do tego czasu napisz na a10darkroom@gmail.com albo na @a10_darkroom.',
-  bTry2:'Chcesz spróbować czegoś nowego? Sprawdź nasze pakiety ciemni!', b1:'Każdy pakiet to liczba wejść i godzin pracy, które możesz spędzić w A10. Bądź u nas tyle, ile daje Twój pakiet — czas działa na Twoją korzyść :). Zostań dłużej albo wróć kiedy chcesz i dokończ resztę. Zawsze jesteś naszym gościem!',
-  soon:'WKRÓTCE', s1:'Nasze aparaty wielokrotnego użytku w stylu „jednorazówek” — C-41 na 36 i 24 klatki, cz-b na 36 klatek.', s2t:'FILM 35MM', s2:'Ręcznie nawijane kasetki z filmem kinowym i cz-b — Kodak Vision3 i Fomapan.', s3:'Pakiety filmów na wynos, do kawy.',
-  testStore:'Wersja testowa: produkty i ceny zostaną dodane. O dostępność zapytaj na Instagramie @a10_darkroom.',
-  rNote:'*Minimalny czas wynajmu to 2 godziny', wNote:'*cena za osobę', lNote:'*Zależy od skali usługi — im większa, tym niższa cena · **przechowujemy kopie wszystkich Twoich plików bezterminowo, daj znać, jeśli potrzebujesz je odzyskać :)',
-  about0:'Ciemnia w sercu Warszawy.', about1:'A10 DARKROOM to analogowe laboratorium fotograficzne przy Chmielnej 10A/21B. Wywołujemy filmy kolorowe i czarno-białe, skanujemy negatywy i robimy odbitki RA-4 — od jednej rolki po większe zlecenia.',
-  about2:'Wizyty, rezerwacje itp. — daj nam znać, zanim przyjdziesz.', map:'Chmielna 10A/21B, Warszawa — mapa →', addT:'DODATKOWE INFORMACJE',
-  add1:'Zapytaj o inne rodzaje papieru, kolor lub cz-b. Usługi spoza cennika wyceniamy indywidualnie. Ceny zawierają VAT, możliwa faktura. Przy większych ilościach możliwe rabaty.',
-  city:'Warszawa', ver:'Wersja testowa · projekt logo: Inka Iwańska',
-  thanks:'Dzięki! W wersji testowej zapis nie jest jeszcze wysyłany.', bad:'Wpisz poprawny adres e-mail.',
-  hHours:'GODZINY', hEntr:'WEJŚCIA', hPrice:'CENA'
+  h0:'Ciemnia filmowa · Warszawa', h1:'Twój film. Wywołany, zeskanowany, wydrukowany.', h2:'Przynieś nam rolkę. Oddamy ją jako skany albo odbitki — zrobione ręcznie, w centrum Warszawy.', h3:'Zobacz ceny', h4:'Jak dojść',
+  s0:'Jak to działa', s1:'Trzy kroki. Tylko tyle.', s2:'Krok pierwszy', s3:'Zostaw film', s4:'Przyjdź na Chmielną 10A/21B. 35mm, 120 albo 4x5" — kolor, cz-b, slajd lub film kinowy.', s5:'Krok drugi', s6:'Wywołujemy go', s7:'C-41, cz-b, E-6 i ECN-2, od 18 zł za rolkę. Push albo pull, jeśli trzeba.', s8:'Krok trzeci', s9:'Dostajesz skany lub odbitki', s10:'Trzy rozmiary skanów, od STANDARD do MAX. Albo prawdziwe odbitki RA-4 z naszej ciemni.',
+  d0:'Zrób to sam', d1:'Wolisz zrobić to własnymi rękami?', d2:'Wynajmij ciemnię albo skanery na godziny. Albo kup pakiet i wracaj, kiedy chcesz.', d3:'Zobacz pakiety', d4:'Ceny wynajmu',
+  c0:'Społeczność', c1:'Fotografuj z nami na filmie.', c2:'Warsztaty, wieczory w ciemni i nowe filmy. Dowiedz się o nich pierwszy.', c3:'Dołącz do społeczności',
+  p1:'Ile to kosztuje?', p2:'Wybierz usługę. Ceny za rolkę lub arkusz, z VAT.', pd:'Wywołanie', pdt:'Wszystkie formaty, które wywołujemy, i ich ceny.', ps:'Skanowanie', pst:'Trzy rozmiary. <b>STANDARD</b> do udostępniania, <b>MEDIUM</b> do małych odbitek, <b>MAX</b> do dużych wydruków.', px:'Dodatki', pxn:'Skany w .tif lub .jpg.',
+  pp1:'Odbitki z ciemni (RA-4)', pp1t:'Robione ręcznie z Twojego negatywu. Papier błyszczący lub matowy.', pp2:'Wydruki cyfrowe', pp2t:'Wymiary w cm, cena za sztukę. Nasza rada: 15x21 ze skanem.', vat:'Potrzebujesz więcej? Przy większych zleceniach jest rabat, faktura to żaden problem, a usługi spoza cennika wyceniamy indywidualnie.',
+  m1:'Z filmem raźniej.', m2:'A10 COMMUNITY to wszyscy, którzy fotografują z nami na filmie. Zostaw e-mail, a pierwszy dowiesz się o warsztatach, wieczorach w ciemni i nowych pakietach.', m3:'Dołącz', m4:'Wersja testowa: zapisy nie są jeszcze podłączone. Do tego czasu napisz na a10darkroom@gmail.com albo na @a10_darkroom.',
+  b1:'Chcesz spróbować czegoś nowego?', b2:'Pakiet to godziny i wejścia do naszej ciemni. Wykorzystujesz je we własnym tempie — czas gra na Twoją korzyść.', b3:'Zostań dłużej albo wróć kiedy chcesz i dokończ resztę. <b>Zawsze jesteś naszym gościem.</b>',
+  t0:'WKRÓTCE', t1:'Rzeczy, które robimy dla ludzi od filmu.', t2:'Przygotowujemy mały sklep. Oto, co się w nim pojawi.', t3:'Nasze aparaty wielokrotnego użytku w stylu „jednorazówek”. C-41 na 36 lub 24 klatki, cz-b na 36.', t4:'Film 35mm', t5:'Ręcznie nawijane kasetki z filmem kinowym i cz-b: Kodak Vision3 i Fomapan.', t6:'Pakiety filmów na wynos, do kawy.', t7:'Wersja testowa: produkty i ceny zostaną dodane. Zapytaj o nie na Instagramie @a10_darkroom.',
+  r1:'Pracuj w naszej ciemni.', r2:'Wszystko jest przygotowane. Przynieś film i pomysły, płacisz za godzinę.', 
+  o1:'Naucz się. Potem rób to sam.', o2:'Warsztaty dla początkujących i dla tych, którzy chcą wejść głębiej — indywidualnie lub w parach.', o3:'*Cena za osobę.', o4:'**Przechowujemy kopie Twoich plików bezterminowo — daj znać, jeśli ich potrzebujesz :)',
+  i1:'Wpadnij do nas.', i2:'Jesteśmy na Chmielnej, kilka minut pieszo od Dworca Centralnego. Daj znać, zanim przyjdziesz.', i3:'Godziny otwarcia: codziennie w relacjach na Instagramie.', city:'Warszawa', ver:'Wersja testowa · projekt logo: Inka Iwańska'
 };
-const EN_X = {thanks:'Thanks! In the test version the sign-up is not sent yet.', bad:'Please enter a valid e-mail address.', hHours:'HOURS', hEntr:'ENTRANCES', hPrice:'PRICE'};
-const PLD = {'/ roll':'/ rolka','/ sheet':'/ arkusz','/ 1 stop +/-':'/ 1 przysłona +/-','/ 1h':'/ 1 h','/ 5h':'/ 5 h','/ 9h':'/ 9 h','/ 8h':'/ 8 h','/ 4h':'/ 4 h','/ 6h':'/ 6 h','of service':'usługi',
-  ' (1 roll)':' (1 rolka)',' (6-frame strip)':' (pasek 6 klatek)',' (1 frame)':' (1 klatka)',' (1 sheet)':' (1 arkusz)','A4 print':'Odbitka A4','A3 print':'Odbitka A3','Digital contact sheet':'Cyfrowa stykówka','35mm Xpan / horizontal':'35mm Xpan / panorama',
-  'Cut negative scan':'Skan ciętego negatywu','Full perforation (35mm)':'Pełna perforacja (35mm)','Handprint A4 / +scan':'Odbitka ręczna A4 / +skan','Handprint A3 / +scan':'Odbitka ręczna A3 / +skan','Contact sheet / +scan':'Stykówka / +skan','A4 sheet':'Arkusz A4','A3 sheet':'Arkusz A3','Digital to paper + scan':'Plik cyfrowy na papier + skan',
-  'all formats, film & paper':'wszystkie formaty, film i papier','Darkroom*':'Ciemnia*','Darkroom + scanners*':'Ciemnia + skanery*','Darkroom + scanners with assist':'Ciemnia + skanery z asystą',
-  'Individual (color, basic)':'Indywidualne (kolor, podstawy)','Individual (color, advanced)':'Indywidualne (kolor, zaawansowane)','Groups* (color, basic, 2 ppl. max)':'Grupowe* (kolor, podstawy, maks. 2 os.)','Individual (B&W)':'Indywidualne (cz-b)','Groups* (B&W, 2 ppl. max)':'Grupowe* (cz-b, maks. 2 os.)',
-  'Assistant (darkroom / scanners)':'Asystent (ciemnia / skanery)','Quick know-how (scanners)':'Szybkie szkolenie (skanery)','Quick know-how (darkroom)':'Szybkie szkolenie (ciemnia)','.tif + .jpg scan export':'Eksport skanów .tif + .jpg','Order corrections':'Poprawki zlecenia','Backup files restoring**':'Odzyskanie plików z kopii**',
-  'Darkroom / scanners':'Ciemnia / skanery','Darkroom & scanners':'Ciemnia i skanery','Darkroom & scanners + 1h of assistant’s work':'Ciemnia i skanery + 1 h pracy asystenta','Whole darkroom for your needs + 5h of assistant’s work':'Cała ciemnia dla Ciebie + 5 h pracy asystenta','B&W (35mm / 120)':'Cz-b (35mm / 120)','4x5" B&W':'4x5" cz-b'};
+const PLD = {'35mm full perforation':'35mm pełna perforacja','No-crop scans':'Skany bez kadrowania','Whole film cut into strips':'Cały film pocięty na paski','Full perforation scan':'Skan z pełną perforacją','.tif + .jpg export':'Eksport .tif + .jpg','Handprint A4':'Odbitka ręczna A4','Handprint A4 + scan':'Odbitka ręczna A4 + skan','Handprint A3':'Odbitka ręczna A3','Handprint A3 + scan':'Odbitka ręczna A3 + skan','Contact sheet':'Stykówka','Contact sheet + scan':'Stykówka + skan','15 x 21 + scan':'15 x 21 + skan','Individual (color, basics)':'Indywidualne (kolor, podstawy)','Groups* (color, basics, 2 ppl. max)':'Grupowe* (kolor, podstawy, maks. 2 os.)','Darkroom':'Ciemnia','Darkroom + scanners':'Ciemnia + skanery','min. 2h':'min. 2 h','min. 3h':'min. 3 h','Restoring files from backup**':'Odzyskanie plików z kopii**','/ roll':'/ rolka','/ sheet':'/ arkusz','/ 1 stop +/-':'/ 1 przysłona','of service':'usługi','35mm (1 roll)':'35mm (1 rolka)','35mm (6-frame strip)':'35mm (pasek 6 klatek)','35mm (1 frame)':'35mm (1 klatka)','35mm Xpan / horizontal':'35mm Xpan / panorama','120 (1 roll)':'120 (1 rolka)','120 (1 frame)':'120 (1 klatka)','4x5" (1 sheet)':'4x5" (1 arkusz)','A4 print':'Odbitka A4','A3 print':'Odbitka A3','Digital contact sheet':'Cyfrowa stykówka','Cut negative scan':'Skan ciętego negatywu','Full perforation (35mm)':'Pełna perforacja (35mm)','Handprint A4 / +scan':'Odbitka ręczna A4 / +skan','Handprint A3 / +scan':'Odbitka ręczna A3 / +skan','Contact sheet / +scan':'Stykówka / +skan','A4 sheet':'Arkusz A4','A3 sheet':'Arkusz A3','Digital to paper + scan':'Plik na papier + skan','all formats, film & paper':'wszystkie formaty, film i papier','Darkroom*':'Ciemnia*','Darkroom + scanners*':'Ciemnia + skanery*','Darkroom + scanners with assist':'Ciemnia + skanery z asystą','Individual (color, basic)':'Indywidualne (kolor, podstawy)','Individual (color, advanced)':'Indywidualne (kolor, zaawansowane)','Groups* (color, basic, 2 ppl. max)':'Grupowe* (kolor, podstawy, maks. 2 os.)','Individual (B&W)':'Indywidualne (cz-b)','Groups* (B&W, 2 ppl. max)':'Grupowe* (cz-b, maks. 2 os.)','Assistant (darkroom / scanners)':'Asystent (ciemnia / skanery)','Quick know-how (scanners)':'Szybkie szkolenie (skanery)','Quick know-how (darkroom)':'Szybkie szkolenie (ciemnia)','.tif + .jpg scan export':'Eksport skanów .tif + .jpg','Order corrections':'Poprawki zlecenia','Backup files restoring**':'Odzyskanie plików z kopii**','B&W (35mm / 120)':'Cz-b (35mm / 120)','4x5" B&W':'4x5" cz-b',
+  '5h · 1 visit · darkroom / scanners':'5 h · 1 wejście · ciemnia / skanery','15h · 3 visits · darkroom / scanners':'15 h · 3 wejścia · ciemnia / skanery','25h · 5 visits · darkroom & scanners':'25 h · 5 wejść · ciemnia i skanery','40h · 10 visits · darkroom & scanners + 1h of assistant’s work':'40 h · 10 wejść · ciemnia i skanery + 1 h pracy asystenta','111h · 15 visits · whole darkroom for you + 5h of assistant’s work':'111 h · 15 wejść · cała ciemnia dla Ciebie + 5 h pracy asystenta'};
+const NEXT = {home:['pricelist','#dev','Next: what it costs','Dalej: ile to kosztuje'],pricelist:['community','#community','Next: community','Dalej: społeczność'],community:['bundles','#bundles','Next: bundles','Dalej: pakiety'],bundles:['store','#store','Next: store','Dalej: sklep'],store:['rental','#rental','Next: rental','Dalej: wynajem'],rental:['others','#others','Next: workshops & more','Dalej: warsztaty i reszta'],others:['info','#info','Next: how to find us','Dalej: jak nas znaleźć'],info:['home','#home','Back to start','Wróć na początek']};
 const EN = {};
 document.querySelectorAll('[data-t]').forEach(e => { EN[e.dataset.t] = e.innerHTML; });
-let lang = 'en';
-try { lang = localStorage.getItem('a10lang') || 'en'; } catch (e) {}
+let lang = 'en', lay = 'a', cur = 'home';
+try { lang = localStorage.getItem('a10lang') || 'en'; lay = localStorage.getItem('a10layout') || 'a'; } catch (e) {}
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tr = s => lang === 'pl' && PLD[s] ? PLD[s] : s;
 const pz = s => lang === 'pl' ? String(s).replace(/pln/g, 'zł') : s;
-const T = k => lang === 'pl' ? PL[k] : (EN_X[k] || EN[k]);
-const rows = (id, list) => { document.getElementById(id).innerHTML = list.map(r => `<div class="row"><b>${esc(tr(r[0]))}${r[3] ? `<small>${esc(tr(r[3]))}</small>` : ''}</b><span>${esc(pz(r[1]))} ${esc(tr(r[2]))}</span></div>`).join(''); };
+const rows = (id, list) => { document.getElementById(id).innerHTML = list.map(r => `<div class="row"><b>${esc(tr(r[0]))}${r[3] ? `<small>${esc(tr(r[3]))}</small>` : ''}</b><span>${esc(pz(r[1]))} <i>${esc(tr(r[2]))}</i></span></div>`).join(''); };
 function render() {
   document.documentElement.lang = lang === 'pl' ? 'pl' : 'en-US';
+  document.documentElement.dataset.l = lay;
   document.querySelectorAll('[data-t]').forEach(e => { const v = lang === 'pl' ? PL[e.dataset.t] : EN[e.dataset.t]; if (v != null) e.innerHTML = v; });
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  document.querySelectorAll('.sw button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sw === lay)));
+  if (D) {
   ['dev','scanx','print1','print2','rental','work','lbnl'].forEach(k => rows('l-' + k, D[k]));
+  document.getElementById('l-bundles').innerHTML = D.bundles.map(r => `<div class="row"><b>${esc(r[0])}<small>${esc(tr(r[2]))}</small></b><span>${esc(pz(r[3]))}</span></div>`).join('');
   document.getElementById('l-scan').innerHTML = '<div class="g h"><span></span><span>STANDARD</span><span>MEDIUM</span><span>MAX</span></div>' +
-    D.scan.map(r => `<div class="g"><b>${esc(tr(r[0]))}${esc(tr(r[1]))}</b>${[r[2], r[3], r[4]].map(c => `<span>${esc(pz(c[0]))}${c[1] ? `<em>${esc(c[1])}</em>` : ''}</span>`).join('')}</div>`).join('');
-  document.getElementById('l-bundles').innerHTML = `<div class="g h"><span></span><span>${T('hHours')}</span><span>${T('hEntr')}</span><span>${T('hPrice')}</span></div>` +
-    D.bundles.map(r => `<div class="g"><b>${esc(r[0])}<em style="text-align:left">${esc(tr(r[1]))}</em></b><span>${r[2]}</span><span>${r[3]}</span><span>${esc(pz(r[4]))}</span></div>`).join('');
+    D.scan.map(r => `<div class="g"><b>${esc(tr(r[0]))}</b>${r.slice(1).map(c => `<span>${esc(pz(c[0]))}${c[1] ? `<em>${esc(c[1])}</em>` : ''}</span>`).join('')}</div>`).join('');
+  }
+  const n = NEXT[cur]; const nx = document.getElementById('next');
+  nx.innerHTML = `<a href="${n[1]}" style="text-decoration:none">${esc(lang === 'pl' ? n[3] : n[2])} →</a>`;
 }
 const VIEWS = ['home','pricelist','community','bundles','store','rental','others','info'];
+const nav = document.getElementById('nav'), menu = document.querySelector('.menu');
 function route() {
-  let h = (location.hash || '#home').slice(1);
+  const h = (location.hash || '#home').slice(1);
   let v = h, s = null;
-  if (h === 'pricelist') { v = 'pricelist'; s = 'dev'; }
-  if (['dev','scan','print'].includes(h)) { v = 'pricelist'; s = h; }
+  if (h === 'pricelist' || ['dev','scan','print'].includes(h)) { v = 'pricelist'; s = h === 'pricelist' ? 'dev' : h; }
   if (!VIEWS.includes(v)) v = 'home';
+  cur = v;
   document.querySelectorAll('.view').forEach(x => x.classList.toggle('on', x.id === 'v-' + v));
   document.querySelectorAll('nav.main a').forEach(a => a.toggleAttribute('aria-current', a.dataset.v === v));
   if (s) {
@@ -372,19 +405,19 @@ function route() {
     document.querySelectorAll('.sub a').forEach(a => a.toggleAttribute('aria-current', a.dataset.s === s));
   }
   nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false');
-  window.scrollTo(0, 0);
+  render(); window.scrollTo(0, 0);
 }
-const nav = document.getElementById('nav'), menu = document.querySelector('.menu');
 menu.addEventListener('click', () => { const o = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', String(o)); });
 document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { lang = b.dataset.lang; try { localStorage.setItem('a10lang', lang); } catch (e) {} render(); }));
-document.getElementById('perf').innerHTML = '<i></i>'.repeat(48);
+document.querySelectorAll('.sw button').forEach(b => b.addEventListener('click', () => { lay = b.dataset.sw; try { localStorage.setItem('a10layout', lay); } catch (e) {} render(); }));
 document.getElementById('nl').addEventListener('submit', ev => {
   ev.preventDefault();
-  const m = document.getElementById('nlm');
-  document.getElementById('nlmsg').textContent = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m.value) ? T('thanks') : T('bad');
+  const ok = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(document.getElementById('nlm').value);
+  document.getElementById('nlmsg').textContent = ok ? (lang === 'pl' ? 'Dzięki! W wersji testowej zapis nie jest jeszcze wysyłany.' : 'Thanks! In the test version the sign-up isn’t sent yet.') : (lang === 'pl' ? 'Wpisz poprawny adres e-mail.' : 'Please enter a valid e-mail address.');
 });
 window.addEventListener('hashchange', route);
-render(); route();
+route();
+fetch('data/prices.json').then(r => r.json()).then(j => { D = adapt(j); render(); }).catch(() => { document.querySelectorAll('.list,.grid').forEach(e => { e.textContent = lang === 'pl' ? 'Nie udało się wczytać cennika. Zobacz nasz Instagram @a10_darkroom.' : 'Could not load the price list. See our Instagram @a10_darkroom.'; }); });
 }
 </script>
 </body>
