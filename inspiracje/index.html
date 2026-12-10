@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A10 — inspiracje stron</title>
+<meta name="claude:search" content="Zestawienie piętnastu stron internetowych znanych marek o bardzo prostym układzie, jako inspiracja dla strony laboratorium fotograficznego. Każda pozycja ma link, opis tego, co jest w niej proste, i co można z niej wziąć. Ciemna strona z limonkowym akcentem, karty w siatce z filtrem kategorii.">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: krótko, konkretnie, po polsku
+   IDEA: stykówka — każda strona to jedna klatka z numerem
+   PICTURE: siatka kart-klatek z perforacją
+   COLOUR/TYPE: #181717, biel, limonka #E3FF01; Outfit
+   LAYOUT: wniosek na górze, filtr, siatka 15 klatek */
+:root{--bk:#181717;--gr:#232222;--ln:#2E2D2D;--mu:#898787;--tx:#D9D7D7;--li:#E3FF01;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bk);color:#fff;font:17px/1.55 Outfit,system-ui,sans-serif}
+.w{max-width:1240px;margin:0 auto;padding:clamp(28px,5vw,64px) max(4vw,18px)}
+h1{font-size:clamp(36px,6vw,64px);line-height:1;margin:0 0 18px;font-weight:700}
+.lead{max-width:760px;color:var(--tx);margin:0}
+.take{margin:36px 0;border:1px solid var(--li);border-radius:4px;padding:24px 28px}
+.take h2{margin:0 0 10px;color:var(--li);font-size:20px}
+.take ol{margin:0;padding-left:20px;color:var(--tx)}.take li{margin:6px 0}
+.f{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 24px}
+.f button{font:600 14px Outfit,sans-serif;min-height:44px;padding:0 18px;border-radius:3px;border:1px solid #525151;background:none;color:#fff;cursor:pointer}
+.f button[aria-pressed=true]{background:var(--li);color:var(--bk);border-color:var(--li)}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.c{background:var(--gr);border:1px solid var(--ln);border-radius:4px;padding:0 22px 22px;display:flex;flex-direction:column}
+.c::before{content:"";display:block;height:20px;margin:0 -22px 16px;background:repeating-linear-gradient(90deg,transparent 0 10px,var(--ln) 10px 26px) 0 5px/100% 9px no-repeat}
+.c .n{color:var(--mu);font-size:13px;font-weight:600}
+.c h3{margin:2px 0 4px;font-size:24px}
+.c .k{color:var(--mu);font-size:14px;margin:0 0 12px}
+.c p{margin:0 0 10px;color:var(--tx);font-size:16px}
+.c p b{color:#fff}
+.c .a{color:var(--li);font-weight:700;font-size:14px;margin-top:auto;padding-top:8px}
+.c .a:hover{text-decoration:underline}
+.c.top{border-color:var(--li)}
+.c .star{display:inline-block;background:var(--li);color:var(--bk);font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;margin-left:8px;vertical-align:middle}
+footer{color:var(--mu);font-size:14px;margin-top:40px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--li);outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="w">
+  <h1>15 prostych stron, z których A10 może brać</h1>
+  <p class="lead">Wszystkie są proste w budowie: mało elementów, mocne zdjęcie lub produkt, jedna barwa akcentu, krótkie teksty. Linki otwierają strony marek. Trzy oznaczone gwiazdką najlepiej pasują do A10.</p>
+
+  <div class="take">
+    <h2>Co z tego proponuję dla A10</h2>
+    <ol>
+      <li><b>Zdjęcie zamiast grafiki.</b> Na start pełnoekranowy skan z Waszego negatywu (jak MUBI i Analogue), a nie tekst i symbol.</li>
+      <li><b>Mały, techniczny krój w nawigacji i etykietach</b> (jak Teenage Engineering i Nothing). Duże litery tylko w jednym haśle.</li>
+      <li><b>Limonka tylko w jednej, dwóch rzeczach na ekranie</b> (przycisk, aktywna zakładka), reszta czarno-biała.</li>
+      <li><b>Cennik jak zwykła lista</b> (Vitsœ, A.P.C.): nazwa, cena, nic więcej. Mniej ramek i kart.</li>
+      <li><b>Jeden żart lub ciepłe zdanie na stronę</b> (Playdate), w tonie „See you there :)”.</li>
+    </ol>
+  </div>
+
+  <div class="f" role="group" aria-label="Filtr">
+    <button type="button" data-k="all" aria-pressed="true">Wszystkie</button>
+    <button type="button" data-k="tech">Sprzęt i technika</button>
+    <button type="button" data-k="film">Film i kultura</button>
+    <button type="button" data-k="fashion">Moda</button>
+    <button type="button" data-k="design">Design i wydawnictwa</button>
+  </div>
+  <div class="g" id="g"></div>
+  <footer>Zestawienie z 10.12.2026. Strony sprawdzone tego dnia, wygląd może się zmieniać (np. świąteczne kampanie).</footer>
+</div>
+<script>
+{
+const S = [
+ ['Teenage Engineering','teenage.engineering','tech',1,'Sprzęt audio, szwedzka marka kultowa wśród twórców.','Szare tło, produkty jak obiekty w muzeum, nawigacja z małych ikon i drobnego, technicznego tekstu.','Nawigacja „ikona + krótki podpis”, drobne etykiety, produkty na neutralnym tle.'],
+ ['Nothing','nothing.tech','tech',0,'Telefony i słuchawki, Londyn.','Czerń i biel, krój w stylu kropkowego wyświetlacza, jeden czerwony akcent.','Jedna barwa akcentu użyta oszczędnie, techniczne podpisy. U nas limonka zamiast czerwieni.'],
+ ['Playdate','play.date','tech',1,'Mała konsola z korbką od Panic.','Cała marka to jeden żółty kolor i jeden produkt na środku. Teksty z humorem.','Kolor marki jako duża plama, krótkie żarty w tekstach. Wasza limonka może zagrać jak ich żółty.'],
+ ['Analogue','analogue.co','tech',0,'Konsole retro, Seattle.','Czarne tło, pełnoekranowe zdjęcie produktu, mały wyśrodkowany napis pod spodem.','Hero = jedno duże zdjęcie, tekst minimalny. Idealne pod skan z negatywu.'],
+ ['MUBI','mubi.com','film',1,'Streaming kina autorskiego.','Pełnoekranowe kadry z filmów, jedno hasło wersalikami, prawie nic więcej.','Kadr z filmu jako pierwszy ekran i jedno hasło. Najbliżej klimatu ciemni.'],
+ ['Kinfolk','kinfolk.com','film',0,'Magazyn o życiu i kulturze.','Duże zdjęcia, spokojny układ, dużo powietrza.','Sekcja COMMUNITY jak magazyn: zdjęcie, tytuł, dwa zdania.'],
+ ['Cereal','readcereal.com','film',0,'Magazyn podróży i designu.','Bardzo oszczędna typografia, zdjęcia w równej siatce.','Galeria prac klientów lub z warsztatów w prostej siatce.'],
+ ['A.P.C.','apc.fr','fashion',0,'Paryska marka odzieżowa.','Nawigacja tylko tekstem, zdjęcia w dwóch kolumnach, zero ozdobników.','Tekstowe menu bez ramek, sklep jako proste zdjęcie + nazwa + cena.'],
+ ['Acne Studios','acnestudios.com','fashion',0,'Sztokholmska marka modowa.','Drobny krój, siatka zdjęć, bardzo mało kolorów.','STORE jako czysta siatka produktów.'],
+ ['Balenciaga','balenciaga.com','fashion',0,'Dom mody.','Brutalnie prosta: czerń, biel, małe wersaliki, zdjęcia na białym tle.','Odwaga w pomijaniu wszystkiego, co zbędne.'],
+ ['Our Legacy','ourlegacy.com','fashion',0,'Szwedzka marka odzieżowa.','Mały tekst, równa siatka, spokojne zdjęcia.','Lekkość i drobna typografia w listach.'],
+ ['Stüssy','stussy.com','fashion',0,'Marka streetwear.','Goła siatka produktów, prosty nagłówek.','Sklep bez dekoracji, nastawiony na zdjęcia.'],
+ ['Vitsœ','vitsoe.com','design',0,'Meble Dietera Ramsa.','Biel, klasyczny grotesk, bloki „tytuł + dwa zdania + więcej →”.','Taki sam blok dla każdej usługi: DEV, SCAN, PRINT, RENTAL.'],
+ ['Aesop','aesop.com','design',0,'Kosmetyki, Australia.','Spokojny, redakcyjny układ, dużo miejsca, ciepłe zdjęcia.','Strona INFO: adres, godziny i opis jak w eleganckim folderze.'],
+ ['Linear','linear.app','design',0,'Narzędzie dla zespołów programistów.','Ciemne tło, cienkie linie, ostra typografia, delikatne przejścia.','Ciemne powierzchnie i cienkie linie podziału, jak w naszym cenniku, ale bez kart.']
+];
+const L = {tech:'Sprzęt i technika',film:'Film i kultura',fashion:'Moda',design:'Design i wydawnictwa'};
+const g = document.getElementById('g');
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function draw(k) {
+  g.innerHTML = S.map((s, i) => k !== 'all' && s[2] !== k ? '' :
+    `<article class="c${s[3] ? ' top' : ''}"><span class="n">${String(i + 1).padStart(2, '0')} · ${L[s[2]]}</span><h3>${esc(s[0])}${s[3] ? '<span class="star">★ dla A10</span>' : ''}</h3><p class="k">${esc(s[4])}</p><p><b>Co jest proste:</b> ${esc(s[5])}</p><p><b>Co bierzemy:</b> ${esc(s[6])}</p><a class="a" href="https://${s[1]}">${s[1]} →</a></article>`).join('');
+}
+document.querySelectorAll('.f button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.f button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  draw(b.dataset.k);
+}));
+draw('all');
+}
+</script>
+</body>
+</html>
