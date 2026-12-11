@@ -16,3 +16,6 @@ Podgląd lokalny: `python3 -m http.server 8710` w tym folderze → http://127.0.
 ## Oferta PDF
 `offer/A10_DARKROOM_offer_EN.pdf` i `_PL.pdf` — jedna ciągła strona (bez podziału na kartki), generowana z `data/prices.json`:
 `python3 tools/make_offer.py` (wymaga Google Chrome). Po każdej zmianie cen: zaktualizuj `data/prices.json`, uruchom skrypt, commit.
+
+## Agenci AI
+Zasady pracy agentów: `AGENTS.md` (ta strona) i `docs/agenci/ZASADY.md` (wspólne dla wszystkich projektów A10). Pliki te nie są publikowane na stronie (`_config.yml`).
