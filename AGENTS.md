@@ -27,13 +27,19 @@ python3 tools/make_offer.py                            # po zmianie cen: PDF ofe
   ścieżek z komputera właściciela.
 - Ceny: źródło prawdy to arkusz „A10 DARKROOM SYSTEM”, zakładka „🛑 CENNIK”. Do `data/prices.json` trafia wyłącznie
   ID, nazwa usługi i cena brutto. Godziny i wejścia w pakietach pochodzą z grafiki IG cennika.
-- `_config.yml` wyklucza pliki agentów i narzędzia z publikacji na stronie — dopisuj tam nowe pliki wewnętrzne.
+- Pliki wewnętrzne wyklucza z publikacji `.github/workflows/strona.yml` (i zapasowo `_config.yml`) — dopisuj tam nowe.
 
-## 5. Wydania (publikacja strony)
-- Brak gałęzi `development`: zmiany na gałęzi `agent/<agent>/<opis>` → PR do `main`. **Scalenie do `main` = publikacja
-  strony** (ZASADY §8: wydanie dla ludzi — scala właściciel albo agent prowadzący po jego zgodzie w rozmowie).
+## 5. Wydania: DEV i publikacja
+- **`development` = podgląd** pod adresem **a10darkroom.com/dev/** (pasek „DEV · development · <commit>”, zakaz indeksowania).
+  **`main` = publiczna strona** a10darkroom.com. Obie składa i publikuje workflow `.github/workflows/strona.yml`
+  (źródło GitHub Pages: „GitHub Actions”) przy każdym pushu na `main` albo `development`.
+- Przepływ: gałąź `agent/<agent>/<opis>` od `development` → PR do `development` (agent prowadzący scala bez pytania,
+  zmiana widoczna na /dev/ po ~1 min) → właściciel sprawdza /dev/ → PR `development → main` = **publikacja**
+  (ZASADY §8: scala właściciel albo agent prowadzący po jego zgodzie w rozmowie).
 - Po zmianie cen: `data/prices.json` + `python3 tools/make_offer.py` + PDF-y w `offer/` w tym samym PR.
+- Na stronę nie trafiają: `AGENTS.md`, `CLAUDE.md`, `README.md`, `docs/`, `tools/`, `.github/` (wyklucza je workflow).
+  Linki w stronie muszą być względne (`assets/…`, `data/…`), inaczej /dev/ pobierze pliki z wersji głównej.
 
 ## 6. Odstępstwa i stałe zgody
-- Publiczne repozytorium (§4) i PR-y bezpośrednio do `main` bez `development` (§5).
+- Publiczne repozytorium (§4). Workflow strony działa na serwerach GitHuba (`ubuntu-latest`), nie na Macu właściciela.
 - Stałych zgód brak.
