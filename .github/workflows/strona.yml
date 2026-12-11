@@ -1,0 +1,69 @@
+# Publikacja a10darkroom.com przez GitHub Pages (źródło Pages: „GitHub Actions”).
+# Strona główna = gałąź main. Podgląd = gałąź development pod adresem /dev/ (pasek „DEV”, bez indeksowania).
+# Pliki wewnętrzne (zasady agentów, narzędzia, README) nie trafiają na stronę.
+name: Strona (main + /dev/)
+
+on:
+  push:
+    branches: [main, development]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pobierz main
+        uses: actions/checkout@v4
+        with: { ref: main, path: src-main }
+      - name: Pobierz development (jeśli istnieje)
+        id: dev
+        run: |
+          if git ls-remote --exit-code --heads "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" development >/dev/null; then
+            echo "is=1" >> "$GITHUB_OUTPUT"; else echo "is=0" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.dev.outputs.is == '1'
+        with: { ref: development, path: src-dev }
+      - name: Złóż stronę
+        run: |
+          kopiuj() {  # $1 źródło, $2 cel — bez plików wewnętrznych
+            mkdir -p "$2"
+            tar -C "$1" --exclude='./.git' --exclude='./.github' --exclude='./AGENTS.md' --exclude='./CLAUDE.md' \
+              --exclude='./README.md' --exclude='./docs' --exclude='./tools' --exclude='./_config.yml' -cf - . | tar -C "$2" -xf -
+          }
+          kopiuj src-main _site
+          touch _site/.nojekyll
+          if [ -d src-dev ]; then
+            kopiuj src-dev _site/dev
+            rm -f _site/dev/CNAME
+            # pasek DEV + zakaz indeksowania na każdej stronie podglądu
+            SHA=$(git -C src-dev rev-parse --short HEAD)
+            for f in $(find _site/dev -name '*.html'); do
+              sed -i "s#<head>#<head><meta name=\"robots\" content=\"noindex,nofollow\">#" "$f"
+              sed -i "s#</body>#<div style=\"position:fixed;left:12px;bottom:12px;z-index:99999;background:\#E3FF01;color:\#181717;font:700 12px/1 Outfit,system-ui,sans-serif;padding:8px 12px;border-radius:6px;letter-spacing:.08em\">DEV · development · ${SHA}</div></body>#" "$f"
+            done
+          fi
+          printf 'User-agent: *\nDisallow: /dev/\n' > _site/robots.txt.dev
+          [ -f _site/robots.txt ] && cat _site/robots.txt.dev >> _site/robots.txt || mv _site/robots.txt.dev _site/robots.txt
+          rm -f _site/robots.txt.dev
+          echo "### Strona złożona: main$( [ -d src-dev ] && echo ' + /dev/ (development)')" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: _site }
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

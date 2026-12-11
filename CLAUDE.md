@@ -6,5 +6,5 @@ Wspólne zasady wszystkich projektów A10 DARKROOM i zasady strony — obowiązu
 @AGENTS.md
 
 - Aktualizacja cen: odczyt zakładki „🛑 CENNIK” konektorem Google Sheets (tylko odczyt), podmiana `data/prices.json`
-  (ID, nazwa, cena brutto), oferta PDF, PR do `main`. Scalenie (publikacja) — po zgodzie właściciela.
+  (ID, nazwa, cena brutto), oferta PDF, PR do `development` (podgląd a10darkroom.com/dev/), potem PR `development → main`. Publikacja — po zgodzie właściciela.
 - Repozytorium jest publiczne: w commitach, PR-ach i plikach nie podawaj ID arkuszy, kosztów ani danych klientów.
