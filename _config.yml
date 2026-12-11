@@ -1,0 +1,7 @@
+# GitHub Pages (Jekyll): pliki wewnętrzne — zasady agentów i narzędzia — nie są publikowane na a10darkroom.com.
+exclude:
+  - AGENTS.md
+  - CLAUDE.md
+  - README.md
+  - docs/
+  - tools/
