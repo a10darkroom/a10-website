@@ -34,8 +34,9 @@ const P = PropertiesService.getScriptProperties();
 function doGet(e) {
   const q = (e && e.parameter) || {};
   if (q.action === 'busy') return json_(busy_(q.from, Number(q.days) || 31));
-  if (q.action === 'decide') return decidePage_(q);
-  if (q.action === 'do') return doDecision_(q);
+  if (q.action === 'info') return json_(info_(q.t));       // 1.1: strona decyzji na a10darkroom.com
+  if (q.action === 'do') return json_(decide_(q));
+  if (q.action === 'decide') return redirect_(q);           // stare linki z maili
   return json_({ ok: true, service: 'A10 booking' });
 }
 
@@ -76,7 +77,8 @@ function createRequest_(b) {
   const s = k => String(b[k] || '').trim().slice(0, 120);
   const r = { first: s('first'), last: s('last'), email: s('email').toLowerCase(), phone: s('phone'),
               space: s('space'), date: s('date'), start: s('start'), hours: Number(b.hours) || 0,
-              lang: b.lang === 'pl' ? 'pl' : 'en' };
+              lang: b.lang === 'pl' ? 'pl' : 'en',
+              base: decideBase_(b.base) };
   if (!r.first || !r.last) return { ok: false, error: 'name' };
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(r.email)) return { ok: false, error: 'email' };
   if (!r.space) return { ok: false, error: 'space' };
@@ -111,67 +113,57 @@ function createRequest_(b) {
 
 /* ---------- owner decisions (links from the e-mail / event) ---------- */
 
-function decidePage_(q) {
-  const rec = load_(q.t);
-  if (!rec) return page_('Not found', '<p>This booking no longer exists.</p>');
-  const when = whenText_(rec, 'pl');
-  const who = esc_(rec.first + ' ' + rec.last);
-  const base = ScriptApp.getService().getUrl();
-  const hidden = '<input type="hidden" name="action" value="do"><input type="hidden" name="t" value="' + esc_(q.t) + '">';
-  let body;
-  if (q.d === 'accept') {
-    body = '<p><b>' + who + '</b> · ' + esc_(rec.space) + '<br>' + when + '</p>' +
-      '<form action="' + base + '" target="_top">' + hidden + '<input type="hidden" name="d" value="accept">' +
-      '<button>Akceptuj i wyślij potwierdzenie</button></form>';
-  } else if (q.d === 'reject') {
-    body = '<p><b>' + who + '</b> · ' + esc_(rec.space) + '<br>' + when + '</p>' +
-      '<form action="' + base + '" target="_top">' + hidden + '<input type="hidden" name="d" value="reject">' +
-      '<label>Wiadomość do gościa (opcjonalnie, np. inne wolne terminy)<textarea name="m" rows="4"></textarea></label>' +
-      '<button>Odrzuć i wyślij maila</button></form>';
-  } else {
-    const d = Utilities.formatDate(new Date(rec.s), CFG.TZ, 'yyyy-MM-dd'), t = Utilities.formatDate(new Date(rec.s), CFG.TZ, 'HH:mm');
-    body = '<p><b>' + who + '</b> · ' + esc_(rec.space) + '<br>teraz: ' + when + '</p>' +
-      '<form action="' + base + '" target="_top">' + hidden + '<input type="hidden" name="d" value="move">' +
-      '<label>Nowa data<input type="date" name="nd" value="' + d + '" required></label>' +
-      '<label>Godzina<input type="time" name="nt" step="1800" value="' + t + '" required></label>' +
-      '<label>Ile godzin<input type="number" name="nh" min="1" max="12" value="' + rec.hours + '" required></label>' +
-      '<label>Wiadomość do gościa (opcjonalnie)<textarea name="m" rows="3"></textarea></label>' +
-      '<button>Przesuń i wyślij maila</button></form>';
-  }
-  return page_('A10 BOOKING', body);
+// 1.1: przyciski w mailu prowadzą na stronę a10darkroom.com/decyzja.html (strona Google
+// psuła się przy kilku zalogowanych kontach). Strona pyta skrypt przez fetch (bez ciasteczek).
+function decideBase_(u) {
+  u = String(u || '');
+  return /^https:\/\/a10darkroom\.com\/(dev\/)?$/.test(u) || /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(u) ? u : CFG.SITE + '/';
 }
-
-function doDecision_(q) {
+function decideLink_(r, d) { return (r.base || CFG.SITE + '/') + 'decyzja.html?t=' + r.token + '&d=' + d; }
+function redirect_(q) {
+  const rec = load_(q.t);
+  const url = decideLink_(rec || { token: esc_(q.t || '') }, esc_(q.d || ''));
+  return HtmlService.createHtmlOutput('<p><a href="' + url + '" target="_top">A10 BOOKING →</a></p><script>window.top.location.href=' + JSON.stringify(url) + '</script>');
+}
+function info_(t) {
+  const r = load_(t);
+  if (!r) return { ok: false, error: 'gone' };
+  return { ok: true, name: r.first + ' ' + r.last, email: r.email, phone: r.phone, space: r.space, status: r.status,
+           when: whenText_(r, 'pl'), date: Utilities.formatDate(new Date(r.s), CFG.TZ, 'yyyy-MM-dd'),
+           start: Utilities.formatDate(new Date(r.s), CFG.TZ, 'HH:mm'), hours: r.hours };
+}
+function decide_(q) {
   const lock = LockService.getScriptLock(); lock.waitLock(20000);
   try {
     const rec = load_(q.t);
-    if (!rec) return page_('Not found', '<p>This booking no longer exists.</p>');
+    if (!rec) return { ok: false, error: 'gone' };
     const ev = cal_().getEventById(rec.id);
     const msg = String(q.m || '').slice(0, 1500);
     if (q.d === 'accept') {
       rec.status = 'ok';
       if (ev) { ev.setTitle(title_('ok', rec)); ev.setColor(CalendarApp.EventColor.GREEN); }
       save_(rec); mailGuest_(rec, 'accepted', msg);
-      return page_('✅ Zaakceptowano', '<p>Potwierdzenie wysłane do ' + esc_(rec.email) + '.</p>');
+      return { ok: true, done: 'accept', email: rec.email, when: whenText_(rec, 'pl') };
     }
     if (q.d === 'reject') {
       rec.status = 'rejected'; save_(rec);
       if (ev) ev.deleteEvent();
       mailGuest_(rec, 'rejected', msg); forget_(rec);
-      return page_('❌ Odrzucono', '<p>Mail wysłany do ' + esc_(rec.email) + '.</p>');
+      return { ok: true, done: 'reject', email: rec.email };
     }
     if (q.d === 'move') {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(q.nd || '') || !/^\d{2}:\d{2}$/.test(q.nt || '')) return { ok: false, error: 'time' };
       const hours = Math.max(1, Math.min(12, Number(q.nh) || rec.hours));
       const s = parseLocal_(q.nd, q.nt), e = new Date(s.getTime() + hours * 36e5);
       const clash = cal_().getEvents(s, e).filter(x => x.getId() !== rec.id);
-      if (clash.length) return page_('Zajęte', '<p>Ten termin koliduje z innym wpisem w kalendarzu. Wróć i wybierz inny.</p>');
+      if (clash.length) return { ok: false, error: 'busy' };
       rec.s = s.getTime(); rec.e = e.getTime(); rec.hours = hours; rec.status = 'ok';
       rec.date = q.nd; rec.start = q.nt;
       if (ev) { ev.setTime(s, e); ev.setTitle(title_('ok', rec)); ev.setColor(CalendarApp.EventColor.GREEN); }
       save_(rec); mailGuest_(rec, 'moved', msg);
-      return page_('🔁 Przesunięto', '<p>Nowy termin wysłany do ' + esc_(rec.email) + ':<br>' + whenText_(rec, 'pl') + '</p>');
+      return { ok: true, done: 'move', email: rec.email, when: whenText_(rec, 'pl') };
     }
-    return page_('?', '<p>Unknown action.</p>');
+    return { ok: false, error: 'action' };
   } finally { lock.releaseLock(); }
 }
 
@@ -219,8 +211,7 @@ function setup() {
 /* ---------- e-mails ---------- */
 
 function mailOwner_(r) {
-  const base = ScriptApp.getService().getUrl() + '?action=decide&t=' + r.token + '&d=';
-  const btn = (d, label, bg, fg) => '<a href="' + base + d + '" style="display:inline-block;padding:12px 22px;margin:0 8px 8px 0;border-radius:999px;background:' + bg + ';color:' + fg + ';font:700 15px Arial,sans-serif;text-decoration:none">' + label + '</a>';
+  const btn = (d, label, bg, fg) => '<a href="' + decideLink_(r, d) + '" style="display:inline-block;padding:12px 22px;margin:0 8px 8px 0;border-radius:999px;background:' + bg + ';color:' + fg + ';font:700 15px Arial,sans-serif;text-decoration:none">' + label + '</a>';
   const html = wrap_('Nowa rezerwacja', '<p style="font-size:18px"><b>' + esc_(r.first + ' ' + r.last) + '</b> chce zarezerwować <b>' + esc_(r.space) + '</b></p>' +
     '<p>' + whenText_(r, 'pl') + '</p><p>' + esc_(r.email) + (r.phone ? '<br>' + esc_(r.phone) : '') + '</p>' +
     '<p>' + btn('accept', 'AKCEPTUJ', '#E3FF01', '#1C1B1B') + btn('move', 'PRZESUŃ', '#1C1B1B', '#ECE9E2') + btn('reject', 'ODRZUĆ', '#ECE9E2', '#1C1B1B') + '</p>' +
@@ -270,10 +261,10 @@ function wrap_(h, inner) {
 
 function title_(st, r) { return (st === 'ok' ? '✅ ' : '⏳ PROŚBA · ') + r.first + ' ' + r.last + ' · ' + r.space + ' (' + r.hours + ' h)'; }
 function desc_(r, token) {
-  const base = ScriptApp.getService().getUrl() + '?action=decide&t=' + token + '&d=';
+  const link = d => decideLink_(Object.assign({}, r, { token: token }), d);
   return 'Gość: ' + r.first + ' ' + r.last + '\nE-mail: ' + r.email + (r.phone ? '\nKontakt: ' + r.phone : '') +
     '\nCo: ' + r.space + '\nJęzyk: ' + r.lang.toUpperCase() +
-    '\n\nAKCEPTUJ: ' + base + 'accept\nPRZESUŃ: ' + base + 'move\nODRZUĆ: ' + base + 'reject' +
+    '\n\nAKCEPTUJ: ' + link('accept') + '\nPRZESUŃ: ' + link('move') + '\nODRZUĆ: ' + link('reject') +
     '\n\n(Możesz też przeciągnąć lub usunąć ten wpis — gość dostanie maila.)';
 }
 function whenText_(r, lang) {

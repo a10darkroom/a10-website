@@ -147,13 +147,13 @@ form.bk .btn{justify-self:start;cursor:pointer;font-family:inherit}
 .cald button::after{content:"";position:absolute;left:10px;right:10px;bottom:9px;height:4px;border-radius:2px;background:linear-gradient(90deg,#E3FF01 var(--f,0%),#3A3838 var(--f,0%))}
 .cald button.e{visibility:hidden}
 .cald button:disabled{background:none;color:#5E5B57;cursor:default}.cald button:disabled::after{display:none}
-.cald button.full{background:none;color:#7A7772;text-decoration:line-through}.cald button.full::after{background:#5E5B57}
+/* 1.2: pełny dzień = biała karta z UI strony, wyraźnie inna niż wolny dzień */.cald button.full{background:#ECE9E2;color:#1C1B1B;text-decoration:line-through;opacity:1}.cald button.full::after{display:none}
 .cald button.td{box-shadow:inset 0 0 0 1.5px #A19E98}
 .cald button:not(:disabled):hover{background:#333131}
 .cald button[aria-pressed=true]{background:#E3FF01;color:#1C1B1B}.cald button[aria-pressed=true]::after{background:#1C1B1B;opacity:.25}
 .calk{display:flex;flex-wrap:wrap;gap:6px 20px;margin:14px 0 0;font-size:13px;color:#A19E98}
 .calk>span{display:inline-flex;align-items:center;gap:8px}.calk i{display:inline-block;width:22px;height:4px;border-radius:2px;background:#3A3838}
-.calk .k1{background:linear-gradient(90deg,#E3FF01 50%,#3A3838 50%)}.calk .k2s{color:#7A7772;font-weight:600}
+.calk .k1{background:linear-gradient(90deg,#E3FF01 50%,#3A3838 50%)}.calk .k2s{display:inline-block;background:#ECE9E2;color:#1C1B1B;border-radius:5px;padding:0 5px;font-weight:600;font-size:11px;line-height:16px}
 .calsel{margin:0;font-size:clamp(20px,2.2vw,26px);font-weight:700;min-height:1.2em}
 @media(max-width:600px){.cal{padding:16px 12px 12px;border-radius:14px}.calw,.cald{gap:4px}.cald button{padding:5px 6px;border-radius:9px}.cald button::after{left:6px;right:6px;bottom:6px;height:3px}.calw span{font-size:10px;letter-spacing:.04em}}
 
@@ -573,7 +573,7 @@ $('bk').addEventListener('submit', ev => {
   ev.preventDefault();
   const t = BKE[lang] || BKE.en, msg = $('bk-msg'), v = id => $(id).value.trim();
   const sp = D ? D.space[$('bk-space').value || 0] : null;
-  const b = {first: v('bk-first'), last: v('bk-last'), email: v('bk-email'), phone: v('bk-phone'), space: sp ? tr(sp.name) : '', date: v('bk-date'), start: slot, hours: Number($('bk-hours').value), lang, website: v('bk-web')};
+  const b = {first: v('bk-first'), last: v('bk-last'), email: v('bk-email'), phone: v('bk-phone'), space: sp ? tr(sp.name) : '', date: v('bk-date'), start: slot, hours: Number($('bk-hours').value), lang, website: v('bk-web'), base: location.origin + location.pathname.replace(/[^/]*$/, '')};
   if (!b.first || !b.last) return msg.textContent = t.name;
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(b.email)) return msg.textContent = t.email;
   if (!b.date || !b.start) return msg.textContent = t.time;
