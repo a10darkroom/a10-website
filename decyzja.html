@@ -95,6 +95,8 @@ $('f').onsubmit = async e => {
     const done = {accept: 'Zaakceptowano.', move: 'Przesunięto na: ' + r.when + '.', reject: 'Odrzucono, wpis usunięty z kalendarza.'}[r.done];
     document.querySelector('.tabs').hidden = true; $('f').querySelectorAll('input,textarea,label,#mv').forEach(x => x.hidden = true); go.hidden = true;
     $('h').textContent = done; $('out').textContent = 'Mail poszedł do ' + r.email + '.';
+    $('who').textContent = info.name + {accept: ' · ✅ potwierdzona', move: ' · ✅ przesunięta', reject: ' · ✖ odrzucona'}[r.done];
+    if (r.when) $('when').textContent = r.when;
   } catch (err) { $('out').className = 'msg err'; $('out').textContent = 'Nie udało się połączyć. Spróbuj jeszcze raz.'; go.disabled = false; }
 };
 </script>
