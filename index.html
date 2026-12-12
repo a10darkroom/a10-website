@@ -153,7 +153,7 @@ form.bk .btn{justify-self:start;cursor:pointer;font-family:inherit}
 .cald button[aria-pressed=true]{background:#E3FF01;color:#1C1B1B}.cald button[aria-pressed=true]::after{background:#1C1B1B;opacity:.25}
 .calk{display:flex;flex-wrap:wrap;gap:6px 20px;margin:14px 0 0;font-size:13px;color:#A19E98}
 .calk>span{display:inline-flex;align-items:center;gap:8px}.calk i{display:inline-block;width:22px;height:4px;border-radius:2px;background:#3A3838}
-.calk .k1{background:linear-gradient(90deg,#E3FF01 50%,#3A3838 50%)}.calk .k2{background:#5E5B57}
+.calk .k1{background:linear-gradient(90deg,#E3FF01 50%,#3A3838 50%)}.calk .k2s{color:#7A7772;font-weight:600}
 .calsel{margin:0;font-size:clamp(20px,2.2vw,26px);font-weight:700;min-height:1.2em}
 @media(max-width:600px){.cal{padding:16px 12px 12px;border-radius:14px}.calw,.cald{gap:4px}.cald button{padding:5px 6px;border-radius:9px}.cald button::after{left:6px;right:6px;bottom:6px;height:3px}.calw span{font-size:10px;letter-spacing:.04em}}
 
@@ -355,7 +355,7 @@ form.bk .btn{justify-self:start;cursor:pointer;font-family:inherit}
         <div class="calh"><button type="button" class="calp" aria-label="Previous month">‹</button><b id="bk-month"></b><button type="button" class="caln" aria-label="Next month">›</button></div>
         <div class="calw" id="bk-wd"></div>
         <div class="cald" id="bk-days" role="grid"></div>
-        <p class="calk"><span><i class="k0"></i><span data-t="k15">free</span></span><span><i class="k1"></i><span data-t="k16">partly booked</span></span><span><i class="k2"></i><span data-t="k17">full</span></span></p>
+        <p class="calk"><span><i class="k0"></i><span data-t="k15">free</span></span><span><i class="k1"></i><span data-t="k16">partly booked</span></span><span><s class="k2s">12</s><span data-t="k17">full</span></span></p>
       </div>
       <p class="w calsel" id="bk-sel"></p>
       <div class="w"><label data-t="k7">Start</label><div class="slots" id="bk-slots"></div></div>
@@ -495,7 +495,7 @@ lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') lbShow(wi - 1);
 lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
 /* ---- BOOKING ---- */
 // Google Apps Script web app URL (booking/Code.gs). Empty = not connected yet: the form then opens an e-mail instead.
-const BOOK_URL = '';
+const BOOK_URL = 'https://script.google.com/macros/s/AKfycbxqUsqekULzq2tjiEvVJg8ji5EzcAGkMjVZCBNTECjBf7uxE0rRkqh2zvexYi_KO9L3KQ/exec';
 const OPEN = 10, CLOSE = 22;
 const $ = id => document.getElementById(id);
 let busy = [], slot = '';
@@ -573,7 +573,7 @@ $('bk').addEventListener('submit', ev => {
   ev.preventDefault();
   const t = BKE[lang] || BKE.en, msg = $('bk-msg'), v = id => $(id).value.trim();
   const sp = D ? D.space[$('bk-space').value || 0] : null;
-  const b = {first: v('bk-first'), last: v('bk-last'), email: v('bk-email'), phone: v('bk-phone'), space: sp ? sp.name : '', date: v('bk-date'), start: slot, hours: Number($('bk-hours').value), lang, website: v('bk-web')};
+  const b = {first: v('bk-first'), last: v('bk-last'), email: v('bk-email'), phone: v('bk-phone'), space: sp ? tr(sp.name) : '', date: v('bk-date'), start: slot, hours: Number($('bk-hours').value), lang, website: v('bk-web')};
   if (!b.first || !b.last) return msg.textContent = t.name;
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(b.email)) return msg.textContent = t.email;
   if (!b.date || !b.start) return msg.textContent = t.time;

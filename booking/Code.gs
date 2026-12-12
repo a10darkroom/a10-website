@@ -8,8 +8,8 @@
  *  - ACCEPT → event becomes "✅", guest gets a confirmation.
  *  - REJECT → event is removed, guest gets an e-mail (with an optional message).
  *  - MOVE   → pick a new date/time; event is moved, guest gets the new time.
- *  - You can also just drag or delete the event in Google Calendar: a trigger notices
- *    it and e-mails the guest (moved → new time, deleted → rejected).
+ *  - You can also just drag or delete the event in Google Calendar: within ~5 minutes a trigger
+ *    notices it and e-mails the guest (moved → new time, deleted → rejected).
  *  - GET ?action=busy returns busy slots so the website greys them out.
  *
  * No secrets live in this file. Each booking has its own random token in the links.
@@ -177,7 +177,7 @@ function doDecision_(q) {
 
 /* ---------- changes made directly in Google Calendar ---------- */
 
-// Installable trigger (see setup()): runs whenever the A10 BOOKING calendar changes.
+// Time trigger (see setup()): every 5 minutes, compares the A10 BOOKING calendar with saved bookings.
 function onCalendarChange() {
   const lock = LockService.getScriptLock(); if (!lock.tryLock(20000)) return;
   try {
@@ -211,7 +211,8 @@ function onCalendarChange() {
 function setup() {
   const c = cal_();
   ScriptApp.getProjectTriggers().forEach(t => ScriptApp.deleteTrigger(t));
-  ScriptApp.newTrigger('onCalendarChange').forUserCalendar(c.getId()).onEventUpdated().create();
+  // Wyzwalacz kalendarza (forUserCalendar) zwracał „błąd serwera”, więc zmiany w kalendarzu sprawdzamy co 5 minut.
+  ScriptApp.newTrigger('onCalendarChange').timeBased().everyMinutes(5).create();
   Logger.log('Calendar: ' + c.getName() + ' (' + c.getId() + ')');
 }
 
