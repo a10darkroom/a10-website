@@ -135,6 +135,27 @@ form.bk .btn{justify-self:start;cursor:pointer;font-family:inherit}
 .slots button[aria-pressed=true]{background:#1C1B1B;color:#ECE9E2;border-color:#1C1B1B}
 .slots button:disabled{opacity:.3;text-decoration:line-through;cursor:not-allowed}
 .bkmsg{grid-column:1/-1;min-height:28px;font-weight:600;margin:0}
+/* booking calendar: film-edge style month grid */
+.cal{background:#1C1B1B;color:#ECE9E2;border-radius:18px;padding:22px 22px 16px;margin-top:4px}
+.calh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid #3A3838}
+.calh b{font-size:clamp(20px,2.4vw,28px);font-weight:700;letter-spacing:.02em;text-transform:uppercase}
+.calh button{width:46px;height:46px;border-radius:999px;border:1.5px solid #ECE9E2;background:none;color:#ECE9E2;font:300 26px/1 Outfit,sans-serif;cursor:pointer}
+.calh button:disabled{opacity:.25;cursor:default}
+.calw,.cald{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.calw{margin:14px 0 6px}.calw span{text-align:center;font-size:12px;font-weight:600;letter-spacing:.14em;color:#A19E98}
+.cald button{position:relative;aspect-ratio:5/4;border:0;border-radius:12px;background:#252424;color:#ECE9E2;font:600 clamp(15px,1.8vw,20px) Outfit,sans-serif;cursor:pointer;display:flex;align-items:flex-start;justify-content:flex-start;padding:8px 10px}
+.cald button::after{content:"";position:absolute;left:10px;right:10px;bottom:9px;height:4px;border-radius:2px;background:linear-gradient(90deg,#E3FF01 var(--f,0%),#3A3838 var(--f,0%))}
+.cald button.e{visibility:hidden}
+.cald button:disabled{background:none;color:#5E5B57;cursor:default}.cald button:disabled::after{display:none}
+.cald button.full{background:none;color:#7A7772;text-decoration:line-through}.cald button.full::after{background:#5E5B57}
+.cald button.td{box-shadow:inset 0 0 0 1.5px #A19E98}
+.cald button:not(:disabled):hover{background:#333131}
+.cald button[aria-pressed=true]{background:#E3FF01;color:#1C1B1B}.cald button[aria-pressed=true]::after{background:#1C1B1B;opacity:.25}
+.calk{display:flex;flex-wrap:wrap;gap:6px 20px;margin:14px 0 0;font-size:13px;color:#A19E98}
+.calk>span{display:inline-flex;align-items:center;gap:8px}.calk i{display:inline-block;width:22px;height:4px;border-radius:2px;background:#3A3838}
+.calk .k1{background:linear-gradient(90deg,#E3FF01 50%,#3A3838 50%)}.calk .k2{background:#5E5B57}
+.calsel{margin:0;font-size:clamp(20px,2.2vw,26px);font-weight:700;min-height:1.2em}
+@media(max-width:600px){.cal{padding:16px 12px 12px;border-radius:14px}.calw,.cald{gap:4px}.cald button{padding:5px 6px;border-radius:9px}.cald button::after{left:6px;right:6px;bottom:6px;height:3px}.calw span{font-size:10px;letter-spacing:.04em}}
 
 /* ===== C · PAPIER (TE, inverted): broken white, black fills, labels in a margin column ===== */
 [data-l=c] .ch .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:0 48px}
@@ -328,8 +349,15 @@ form.bk .btn{justify-self:start;cursor:pointer;font-family:inherit}
     <form class="bk" id="bk" novalidate>
       <h4 data-t="k3">1 · WHAT AND WHEN</h4>
       <label class="w"><span data-t="k4">What</span><select id="bk-space" required></select></label>
-      <label><span data-t="k5">Day</span><input id="bk-date" type="date" required></label>
-      <label><span data-t="k6">How long</span><select id="bk-hours" required></select></label>
+      <label class="w"><span data-t="k6">How long</span><select id="bk-hours" required></select></label>
+      <input id="bk-date" type="hidden">
+      <div class="w cal" id="bk-cal" aria-label="Calendar">
+        <div class="calh"><button type="button" class="calp" aria-label="Previous month">‹</button><b id="bk-month"></b><button type="button" class="caln" aria-label="Next month">›</button></div>
+        <div class="calw" id="bk-wd"></div>
+        <div class="cald" id="bk-days" role="grid"></div>
+        <p class="calk"><span><i class="k0"></i><span data-t="k15">free</span></span><span><i class="k1"></i><span data-t="k16">partly booked</span></span><span><i class="k2"></i><span data-t="k17">full</span></span></p>
+      </div>
+      <p class="w calsel" id="bk-sel"></p>
       <div class="w"><label data-t="k7">Start</label><div class="slots" id="bk-slots"></div></div>
       <h4 data-t="k8">2 · WHO YOU ARE</h4>
       <label><span data-t="k9">First name</span><input id="bk-first" autocomplete="given-name" required></label>
@@ -421,7 +449,7 @@ const PL = {
   o1:'Naucz się. Potem rób to sam.', o2:'Warsztaty dla początkujących i dla tych, którzy chcą wejść głębiej — indywidualnie lub w parach.', o3:'*Cena za osobę.', o4:'**Przechowujemy kopie Twoich plików bezterminowo — daj znać, jeśli ich potrzebujesz :)',
   sz0:'Jaki rozmiar wybrać?', sz1:'Im większy skan, tym większą odbitkę z niego zrobisz. Poniżej rozmiary w pikselach i największy ostry wydruk (300 dpi). Nie wiesz? Bierz <b>MEDIUM</b>.',
   w1:'Twoje zdjęcia. Nasze wykończenie.', w2:'Kilka odbitek i polaroidów, które przeszły przez naszą pracownię. Kliknij zdjęcie, żeby je powiększyć.', w3:'Skany: A10 DARKROOM, publikowane za zgodą autora.',
-  k1:'Zarezerwuj czas w ciemni.', k2:'Wybierz dzień i godzinę, przedstaw się. Potwierdzimy mailem, zwykle tego samego dnia.', k3:'1 · CO I KIEDY', k4:'Co', k5:'Dzień', k6:'Ile godzin', k7:'Początek', k8:'2 · KIM JESTEŚ', k9:'Imię', k10:'Nazwisko', k11:'Telefon', k12:'(opcjonalnie)', k13:'Wyślij prośbę', k14:'To prośba, nie ostateczna rezerwacja. Potwierdzimy ją albo zaproponujemy inny termin mailem.',
+  k1:'Zarezerwuj czas w ciemni.', k2:'Wybierz dzień i godzinę, przedstaw się. Potwierdzimy mailem, zwykle tego samego dnia.', k3:'1 · CO I KIEDY', k4:'Co', k5:'Dzień', k6:'Ile godzin', k7:'Początek', k8:'2 · KIM JESTEŚ', k9:'Imię', k10:'Nazwisko', k11:'Telefon', k12:'(opcjonalnie)', k13:'Wyślij prośbę', k15:'wolne', k16:'częściowo zajęte', k17:'brak miejsc', k14:'To prośba, nie ostateczna rezerwacja. Potwierdzimy ją albo zaproponujemy inny termin mailem.',
   i1:'Wpadnij do nas.', pdf:'Pobierz całą ofertę (PDF)', i2:'Jesteśmy na Chmielnej, kilka minut pieszo od Dworca Centralnego. Daj znać, zanim przyjdziesz.', i3:'Godziny otwarcia: codziennie w relacjach na Instagramie.', city:'Warszawa', ver:'Wersja testowa · projekt logo: Inka Iwańska'
 };
 const PLD = {'Epson 10000XL + Silverfast':'Epson 10000XL + Silverfast','Darkroom + scanners with assist':'Ciemnia + skanery z asystą','C-41 colour, 36 exp.':'C-41 kolor, 36 klatek','C-41 colour, 24 exp.':'C-41 kolor, 24 klatki','B&W, 36 exp.':'Cz-b, 36 klatek','35mm full perforation':'35mm pełna perforacja','No-crop scans':'Skany bez kadrowania','Whole film cut into strips':'Cały film pocięty na paski','Full perforation scan':'Skan z pełną perforacją','.tif + .jpg export':'Eksport .tif + .jpg','Handprint A4':'Odbitka ręczna A4','Handprint A4 + scan':'Odbitka ręczna A4 + skan','Handprint A3':'Odbitka ręczna A3','Handprint A3 + scan':'Odbitka ręczna A3 + skan','Contact sheet':'Stykówka','Contact sheet + scan':'Stykówka + skan','15 x 21 + scan':'15 x 21 + skan','Individual (color, basics)':'Indywidualne (kolor, podstawy)','Groups* (color, basics, 2 ppl. max)':'Grupowe* (kolor, podstawy, maks. 2 os.)','Darkroom':'Ciemnia','Darkroom + scanners':'Ciemnia + skanery','min. 2h':'min. 2 h','min. 3h':'min. 3 h','Restoring files from backup**':'Odzyskanie plików z kopii**','/ roll':'/ rolka','/ sheet':'/ arkusz','/ 1 stop +/-':'/ 1 przysłona','of service':'usługi','35mm (1 roll)':'35mm (1 rolka)','35mm (6-frame strip)':'35mm (pasek 6 klatek)','35mm (1 frame)':'35mm (1 klatka)','35mm Xpan / horizontal':'35mm Xpan / panorama','120 (1 roll)':'120 (1 rolka)','120 (1 frame)':'120 (1 klatka)','4x5" (1 sheet)':'4x5" (1 arkusz)','A4 print':'Odbitka A4','A3 print':'Odbitka A3','Digital contact sheet':'Cyfrowa stykówka','Cut negative scan':'Skan ciętego negatywu','Full perforation (35mm)':'Pełna perforacja (35mm)','Handprint A4 / +scan':'Odbitka ręczna A4 / +skan','Handprint A3 / +scan':'Odbitka ręczna A3 / +skan','Contact sheet / +scan':'Stykówka / +skan','A4 sheet':'Arkusz A4','A3 sheet':'Arkusz A3','Digital to paper + scan':'Plik na papier + skan','all formats, film & paper':'wszystkie formaty, film i papier','Darkroom*':'Ciemnia*','Darkroom + scanners*':'Ciemnia + skanery*','Darkroom + scanners with assist':'Ciemnia + skanery z asystą','Individual (color, basic)':'Indywidualne (kolor, podstawy)','Individual (color, advanced)':'Indywidualne (kolor, zaawansowane)','Groups* (color, basic, 2 ppl. max)':'Grupowe* (kolor, podstawy, maks. 2 os.)','Individual (B&W)':'Indywidualne (cz-b)','Groups* (B&W, 2 ppl. max)':'Grupowe* (cz-b, maks. 2 os.)','Assistant (darkroom / scanners)':'Asystent (ciemnia / skanery)','Quick know-how (scanners)':'Szybkie szkolenie (skanery)','Quick know-how (darkroom)':'Szybkie szkolenie (ciemnia)','.tif + .jpg scan export':'Eksport skanów .tif + .jpg','Order corrections':'Poprawki zlecenia','Backup files restoring**':'Odzyskanie plików z kopii**','B&W (35mm / 120)':'Cz-b (35mm / 120)','4x5" B&W':'4x5" cz-b',
@@ -474,7 +502,39 @@ let busy = [], slot = '';
 const pad = n => String(n).padStart(2, '0');
 const today = new Date(); const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const tmr = new Date(today.getTime() + 864e5), far = new Date(today.getTime() + 60 * 864e5);
-$('bk-date').min = iso(tmr); $('bk-date').max = iso(far); if (!$('bk-date').value) $('bk-date').value = iso(tmr);
+let calM = new Date(tmr.getFullYear(), tmr.getMonth(), 1);
+const MONTHS = {en: ['January','February','March','April','May','June','July','August','September','October','November','December'], pl: ['Styczeń','Luty','Marzec','Kwiecień','Maj','Czerwiec','Lipiec','Sierpień','Wrzesień','Październik','Listopad','Grudzień']};
+const WD = {en: ['MON','TUE','WED','THU','FRI','SAT','SUN'], pl: ['PN','WT','ŚR','CZ','PT','SO','ND']};
+const DOW = {en: ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], pl: ['niedziela','poniedziałek','wtorek','środa','czwartek','piątek','sobota']};
+// hours already taken on a day (within opening hours)
+function takenHours(d) {
+  let n = 0;
+  for (let h = OPEN; h < CLOSE; h++) if (busy.some(x => x.s < `${d}T${pad(h + 1)}:00` && x.e > `${d}T${pad(h)}:00`)) n++;
+  return n;
+}
+function freeFor(d, len) { for (let h = OPEN; h + len <= CLOSE; h++) if (!busy.some(x => x.s < `${d}T${pad(h + len)}:00` && x.e > `${d}T${pad(h)}:00`)) return true; return false; }
+function calDraw() {
+  const L = lang === 'pl' ? 'pl' : 'en', y = calM.getFullYear(), m = calM.getMonth();
+  $('bk-month').textContent = `${MONTHS[L][m]} ${y}`;
+  $('bk-wd').innerHTML = WD[L].map(w => `<span>${w}</span>`).join('');
+  const first = (new Date(y, m, 1).getDay() + 6) % 7, days = new Date(y, m + 1, 0).getDate();
+  const len = Number($('bk-hours').value) || 1, sel = $('bk-date').value, tdy = iso(today);
+  let out = '';
+  for (let i = 0; i < first; i++) out += '<button type="button" class="e" disabled tabindex="-1"></button>';
+  for (let dd = 1; dd <= days; dd++) {
+    const d = `${y}-${pad(m + 1)}-${pad(dd)}`, off = d < iso(tmr) || d > iso(far);
+    const t = off ? 0 : takenHours(d), full = !off && !freeFor(d, len);
+    const f = Math.round(t / (CLOSE - OPEN) * 100);
+    out += `<button type="button" data-d="${d}" ${off ? 'disabled' : ''} class="${full ? 'full' : ''}${d === tdy ? ' td' : ''}" style="--f:${f}%" aria-pressed="${d === sel}" aria-label="${d}${full ? ' — full' : ''}">${dd}</button>`;
+  }
+  $('bk-days').innerHTML = out;
+  $('bk-cal').querySelector('.calp').disabled = y === tmr.getFullYear() && m === tmr.getMonth();
+  $('bk-cal').querySelector('.caln').disabled = new Date(y, m + 1, 1) > far;
+  const s = $('bk-date').value; $('bk-sel').textContent = s ? `${DOW[L][new Date(s + 'T12:00').getDay()]}, ${s.slice(8)}.${s.slice(5, 7)}.${s.slice(0, 4)}` : '';
+}
+$('bk-days').addEventListener('click', e => { const b = e.target.closest('button[data-d]'); if (!b || b.disabled) return; $('bk-date').value = b.dataset.d; slot = ''; calDraw(); bkSlots(); });
+$('bk-cal').querySelector('.calp').onclick = () => { calM = new Date(calM.getFullYear(), calM.getMonth() - 1, 1); bkBusy(); };
+$('bk-cal').querySelector('.caln').onclick = () => { calM = new Date(calM.getFullYear(), calM.getMonth() + 1, 1); bkBusy(); };
 function bkFill() {
   if (!D) return;
   const s = $('bk-space'), keep = s.value;
@@ -489,6 +549,8 @@ function bkHours() {
 }
 function bkSlots() {
   const d = $('bk-date').value, n = Number($('bk-hours').value) || 1, box = $('bk-slots');
+  calDraw();
+  if (!d) { box.innerHTML = `<span class="note" style="margin:0">${lang === 'pl' ? 'Najpierw wybierz dzień w kalendarzu.' : 'Pick a day in the calendar first.'}</span>`; slot = ''; return; }
   const taken = (a, b) => busy.some(x => x.s < `${d}T${pad(b)}:00` && x.e > `${d}T${pad(a)}:00`);
   box.innerHTML = '';
   for (let h = OPEN; h + n <= CLOSE; h++) {
@@ -501,11 +563,10 @@ function bkSlots() {
 }
 function bkBusy() {
   if (!BOOK_URL) return bkSlots();
-  fetch(`${BOOK_URL}?action=busy&from=${$('bk-date').value}&days=1`).then(r => r.json()).then(j => { busy = j.busy || []; bkSlots(); }).catch(() => bkSlots());
+  fetch(`${BOOK_URL}?action=busy&from=${iso(calM)}&days=42`).then(r => r.json()).then(j => { busy = j.busy || []; bkSlots(); }).catch(() => bkSlots());
 }
 $('bk-space').addEventListener('change', () => { bkHours(); bkSlots(); });
 $('bk-hours').addEventListener('change', bkSlots);
-$('bk-date').addEventListener('change', bkBusy);
 const BKE = {en: {name: 'Please add your first and last name.', email: 'Please enter a valid e-mail address.', time: 'Please pick a day and a start time.', hours: 'That time is outside our hours.', busy: 'Sorry, that time was just taken. Pick another one.', limit: 'You’ve sent a few requests today. Write to us at a10darkroom@gmail.com.', server: 'Something went wrong. Write to us at a10darkroom@gmail.com.', ok: 'Thanks! Your request is on its way. Check your inbox for a confirmation.', sending: 'Sending…', mail: 'Your e-mail app will open with the request ready to send.'},
   pl: {name: 'Podaj imię i nazwisko.', email: 'Wpisz poprawny adres e-mail.', time: 'Wybierz dzień i godzinę rozpoczęcia.', hours: 'Ten termin jest poza naszymi godzinami.', busy: 'Ten termin właśnie się zajął. Wybierz inny.', limit: 'Wysłałeś już dziś kilka próśb. Napisz do nas: a10darkroom@gmail.com.', server: 'Coś poszło nie tak. Napisz do nas: a10darkroom@gmail.com.', ok: 'Dzięki! Prośba wysłana. Sprawdź skrzynkę, przyjdzie potwierdzenie.', sending: 'Wysyłam…', mail: 'Otworzy się Twój program pocztowy z gotową prośbą.'}};
 $('bk').addEventListener('submit', ev => {
@@ -523,7 +584,7 @@ $('bk').addEventListener('submit', ev => {
   }
   msg.textContent = t.sending;
   fetch(BOOK_URL, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(b)})
-    .then(r => r.json()).then(j => { msg.textContent = j.ok ? t.ok : (t[j.error] || t.server); if (j.ok) { $('bk').reset(); $('bk-date').value = b.date; slot = ''; bkFill(); bkBusy(); } else if (j.error === 'busy') bkBusy(); })
+    .then(r => r.json()).then(j => { msg.textContent = j.ok ? t.ok : (t[j.error] || t.server); if (j.ok) { $('bk').reset(); $('bk-date').value = ''; slot = ''; bkFill(); bkBusy(); } else if (j.error === 'busy') bkBusy(); })
     .catch(() => { msg.textContent = t.server; });
 });
 function route() {
