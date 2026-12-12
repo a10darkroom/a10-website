@@ -1,6 +1,13 @@
 {
   "source": "Google Sheets: A10 DARKROOM SYSTEM / 🛑 CENNIK (only ID, service and gross price are copied here; never costs or margins)",
   "updated": "2026-12-10",
+  "scan_sizes_note": "Not from the sheet: pixel sizes of the Epson scan templates (0_useful/0_Wzorniki); print size = largest sharp print at 300 dpi.",
+  "scan_sizes": [
+    {"name": "35mm", "std": [4600, 3050], "med": [6080, 4050], "max": [7250, 4850]},
+    {"name": "120", "std": [2072, 2543], "med": [4144, 5086], "max": [5531, 6717]},
+    {"name": "4x5\"", "std": [4550, 5797], "med": [6067, 7730], "max": [12133, 15460]},
+    {"name": "Polaroid", "std": [2058, 2400], "med": [3087, 3599], "max": [3859, 4498]}
+  ],
   "dev": [
     {"id": "DEV_C41_35", "name": "C-41 (35mm / 120)", "price": 18, "unit": "/ roll"},
     {"id": "DEV_BW_35", "name": "B&W (35mm / 120)", "price": 22, "unit": "/ roll"},
