@@ -11,13 +11,13 @@ CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 T = {
  "en": dict(title="Offer", sub="Colour film darkroom · Chmielna 10A/21B, Warsaw", intro="Everything we do, on one page. Prices are gross (VAT included) in PLN.",
    dev="Developing", devt="Colour, B&W, slide and cinema film. 35mm, 120 and 4x5\".", scan="Scanning", scant="Three sizes: STANDARD for sharing, MEDIUM for small prints, MAX for big prints. .tif or .jpg.",
-   extras="Scan extras", print="Darkroom prints (RA-4)", printt="Printed by hand from your negative, glossy or matte paper.", digi="Digital prints", digit="Sizes in cm, price per piece.",
+   extras="Scan extras", sizes="Which size do I need?", sizest="Pixels, and the largest sharp print at 300 dpi. Not sure? Take MEDIUM.", upto="print up to", print="Darkroom prints (RA-4)", printt="Printed by hand from your negative, glossy or matte paper.", digi="Digital prints", digit="Sizes in cm, price per piece.",
    rental="Rental", rentalt="Work in our darkroom, pay by the hour.", bundles="Bundles", bundlest="Packs of hours and visits. Use them at your own pace.",
    work="Workshops", workt="*Price per person.", lbnl="Last but not least", lbnlt="**We back up all your digital files indefinitely.", store="NOT 1-SHOT cameras", storet="Our own reusable “disposable” cameras, loaded with film.",
    contact="Contact", more="Need more? Bigger orders get a discount, invoices are no problem, and anything not listed we price individually.", see="See you there :))", upd="Prices valid from"),
  "pl": dict(title="Oferta", sub="Ciemnia filmowa · Chmielna 10A/21B, Warszawa", intro="Wszystko, co robimy, na jednej stronie. Ceny brutto (z VAT) w złotych.",
    dev="Wywołanie", devt="Filmy kolorowe, cz-b, slajdy i filmy kinowe. 35mm, 120 i 4x5\".", scan="Skanowanie", scant="Trzy rozmiary: STANDARD do udostępniania, MEDIUM do małych odbitek, MAX do dużych wydruków. .tif lub .jpg.",
-   extras="Dodatki do skanów", print="Odbitki z ciemni (RA-4)", printt="Robione ręcznie z Twojego negatywu, papier błyszczący lub matowy.", digi="Wydruki cyfrowe", digit="Wymiary w cm, cena za sztukę.",
+   extras="Dodatki do skanów", sizes="Jaki rozmiar wybrać?", sizest="Piksele i największy ostry wydruk (300 dpi). Nie wiesz? Bierz MEDIUM.", upto="wydruk do", print="Odbitki z ciemni (RA-4)", printt="Robione ręcznie z Twojego negatywu, papier błyszczący lub matowy.", digi="Wydruki cyfrowe", digit="Wymiary w cm, cena za sztukę.",
    rental="Wynajem", rentalt="Pracuj w naszej ciemni, płacisz za godzinę.", bundles="Pakiety", bundlest="Godziny i wejścia w pakiecie. Wykorzystujesz je we własnym tempie.",
    work="Warsztaty", workt="*Cena za osobę.", lbnl="Last but not least", lbnlt="**Przechowujemy kopie Twoich plików bezterminowo.", store="Aparaty NOT 1-SHOT", storet="Nasze aparaty wielokrotnego użytku w stylu „jednorazówek”, z filmem w środku.",
    contact="Kontakt", more="Potrzebujesz więcej? Przy większych zleceniach jest rabat, faktura to żaden problem, a usługi spoza cennika wyceniamy indywidualnie.", see="See you there :))", upd="Ceny ważne od"),
@@ -55,10 +55,13 @@ def build(lang):
         return f'<section><p class="lbl">▸ {n[0]:02d}<br><b>{e(title)}</b></p><div><h2>{e(title)}</h2><p class="tx">{e(text)}</p>{body}</div></section>'
     scan = '<div class="g h"><span></span><span>STANDARD</span><span>MEDIUM</span><span>MAX</span></div>' + "".join(
         f'<div class="g"><b>{e(tr(r["name"]))}</b><span>{e(fp(r["std"]))}</span><span>{e(fp(r["med"]))}</span><span>{e(fp(r["max"]))}</span></div>' for r in P["scan"])
+    cm = lambda px: round(px / 300 * 2.54)
+    sizes = '<div class="g h"><span></span><span>STANDARD</span><span>MEDIUM</span><span>MAX</span></div>' + "".join(
+        f'<div class="g"><b>{e(r["name"])}</b>' + "".join(f'<span>{r[k][0]}×{r[k][1]} px<small>{e(t["upto"])} {cm(r[k][0])}×{cm(r[k][1])} cm</small></span>' for k in ("std","med","max")) + '</div>' for r in P["scan_sizes"])
     bundles = rows(P["bundles"], "what")
     body = "".join([
         sec(t["dev"], t["devt"], rows(P["dev"])),
-        sec(t["scan"], t["scant"], f'<div class="grid">{scan}</div><h3>{e(t["extras"])}</h3>' + rows(P["scanx"])),
+        sec(t["scan"], t["scant"], f'<div class="grid">{scan}</div><h3>{e(t["sizes"])}</h3><p class="tx">{e(t["sizest"])}</p><div class="grid sz">{sizes}</div><h3>{e(t["extras"])}</h3>' + rows(P["scanx"])),
         sec(t["print"], t["printt"], rows(P["print1"])),
         sec(t["digi"], t["digit"], rows(P["print2"])),
         sec(t["rental"], t["rentalt"], rows(P["rental"])),
@@ -93,7 +96,7 @@ h3{{margin:8mm 0 0;font-size:20px;font-weight:700}}
 .row b{{font-weight:600}} .row small{{display:block;font-weight:300;color:#6E6B66;font-size:12.5px}}
 .row span{{white-space:nowrap;font-weight:600}} .row i{{font-style:normal;font-weight:300;color:#6E6B66;font-size:12.5px}}
 .g{{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3mm;padding:2.4mm 0;border-bottom:1px solid #CFCBC2;font-size:15px}}
-.g span{{text-align:right;font-weight:600;white-space:nowrap}} .g b{{font-weight:600}} .g.h span{{font-size:11px;letter-spacing:.12em;color:#6E6B66}}
+.g span{{text-align:right;font-weight:600;white-space:nowrap}} .sz .g span{{font-size:13px}} .sz .g small{{display:block;font-weight:300;color:#6E6B66;font-size:11px}} .g b{{font-weight:600}} .g.h span{{font-size:11px;letter-spacing:.12em;color:#6E6B66}}
 footer{{background:#1C1B1B;color:#ECE9E2;padding:14mm 16mm}}
 footer h2{{font-size:40px}} footer h2 em{{font-style:normal;color:#E3FF01}}
 footer .c{{display:grid;grid-template-columns:1fr 1fr;gap:2mm 8mm;margin-top:8mm;font-size:17px;font-weight:600}}
