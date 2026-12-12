@@ -119,7 +119,8 @@ function decideBase_(u) {
   u = String(u || '');
   return /^https:\/\/a10darkroom\.com\/(dev\/)?$/.test(u) || /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(u) ? u : CFG.SITE + '/';
 }
-function decideLink_(r, d) { return (r.base || CFG.SITE + '/') + 'decyzja.html?t=' + r.token + '&d=' + d; }
+// Rezerwacje sprzed 1.1 nie mają `base`: kierujemy je na /dev/, gdzie decyzja.html jest zawsze.
+function decideLink_(r, d) { return (r.base || CFG.SITE + '/dev/') + 'decyzja.html?t=' + r.token + '&d=' + d; }
 function redirect_(q) {
   const rec = load_(q.t);
   const url = decideLink_(rec || { token: esc_(q.t || '') }, esc_(q.d || ''));
