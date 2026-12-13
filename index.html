@@ -78,6 +78,17 @@ h3+.tx{margin-top:10px}
 .grid .g span{white-space:nowrap;text-align:right;font-weight:400}
 .grid .g em{display:block;font-style:normal;font-size:12px;color:var(--mu)}
 .note{margin:24px 0 0;max-width:62ch;color:var(--mu);font-size:16px}
+/* 1.3: RENT — wypożyczalnia sprzętu z koszykiem */
+.devedit{margin:32px 0 0}
+.gr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px 20px}
+.gr .add{font:700 13px Outfit,sans-serif;letter-spacing:.08em;border-radius:999px;padding:9px 16px;border:1.5px solid var(--ink);background:none;color:var(--ink);cursor:pointer;white-space:nowrap}
+.gr .add[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.cart{margin-top:80px;padding-top:8px;border-top:3px solid var(--ink);max-width:860px;scroll-margin-top:90px}
+.cart form.bk{margin-top:32px}
+.gsum{margin:28px 0 8px;font-size:clamp(22px,2.4vw,30px)}.gsum b{font-weight:700;margin-left:10px}.gsum small{display:block;color:var(--mu);font-size:15px}
+.gbar{position:fixed;right:16px;bottom:16px;z-index:50;display:none;align-items:center;gap:10px;background:var(--acc);color:var(--on);border-radius:999px;padding:12px 20px;font-weight:700;text-decoration:none;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.gbar.on{display:inline-flex}
+@media(max-width:600px){.gr{grid-template-columns:minmax(0,1fr) auto}.gr .add{grid-column:2;grid-row:1 / span 2;align-self:center}.gr>span{grid-column:1}}
 form.nl{display:flex;gap:10px;flex-wrap:wrap;margin-top:40px;max-width:600px}
 form.nl input{flex:1 1 260px;height:56px;border-radius:999px;border:1.5px solid var(--ln);background:var(--bg2);color:var(--ink);font:400 17px Outfit,sans-serif;padding:0 22px}
 .msg{min-height:28px;margin-top:12px;font-weight:500}
@@ -125,6 +136,7 @@ dialog.lb button{position:absolute;background:none;border:0;color:#ECE9E2;font:3
 form.bk{margin-top:48px;max-width:760px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}
 form.bk label{display:block;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 form.bk label i{font-style:normal;text-transform:none;letter-spacing:0;font-weight:300;color:var(--mu)}
+form.bk textarea{display:block;width:100%;margin-top:8px;border-radius:14px;border:1.5px solid var(--ln);background:#F4F2ED;color:var(--ink);font:400 18px Outfit,sans-serif;padding:14px 16px;resize:vertical}
 form.bk input,form.bk select{display:block;width:100%;margin-top:8px;height:56px;border-radius:14px;border:1.5px solid var(--ln);background:#F4F2ED;color:var(--ink);font:400 18px Outfit,sans-serif;padding:0 16px}
 form.bk .w{grid-column:1/-1}
 form.bk .hp{position:absolute;left:-9999px}
@@ -207,7 +219,7 @@ form.bk .btn{justify-self:start;cursor:pointer;font-family:inherit}
   <div class="wrap bar">
     <a class="logo" href="#home" aria-label="A10 DARKROOM — home"><img src="assets/a10-wordmark-white.svg" alt="A10 DARKROOM"></a>
     <nav class="main" id="nav" aria-label="Main">
-      <a href="#dev" data-v="pricelist">PRICELIST</a><a href="#community" data-v="community">COMMUNITY</a><a href="#works" data-v="works">WORKS</a><a href="#store" data-v="store">STORE</a><a href="#booking" data-v="booking">BOOKING</a><a href="#rental" data-v="rental">RENTAL</a><a href="#bundles" data-v="bundles">BUNDLES</a><a href="#others" data-v="others">OTHERS</a><a href="#info" data-v="info">INFO</a>
+      <a href="#dev" data-v="pricelist">PRICELIST</a><a href="#community" data-v="community">COMMUNITY</a><a href="#works" data-v="works">WORKS</a><a href="#store" data-v="store">STORE</a><a href="#booking" data-v="booking">BOOKING</a><a href="#rent" data-v="rent">RENT</a><a href="#bundles" data-v="bundles">BUNDLES</a><a href="#info" data-v="info">INFO</a>
     </nav>
     <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pl" aria-pressed="false">PL</button></div>
     <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
@@ -252,7 +264,7 @@ form.bk .btn{justify-self:start;cursor:pointer;font-family:inherit}
     <p class="lbl">Pricelist</p>
     <h2 data-t="p1">What does it cost?</h2>
     <p class="ld" data-t="p2">Pick a service. Prices are per roll or sheet, VAT included.</p>
-    <nav class="sub" aria-label="Pricelist"><a href="#dev" data-s="dev">DEV</a><a href="#scan" data-s="scan">SCAN</a><a href="#print" data-s="print">PRINT</a></nav>
+    <nav class="sub" aria-label="Pricelist"><a href="#dev" data-s="dev">DEV</a><a href="#scan" data-s="scan">SCAN</a><a href="#print" data-s="print">PRINT</a><a href="#rental" data-s="rental">RENTAL</a><a href="#others" data-s="others">OTHERS</a></nav>
     <div data-p="dev">
       <h3 data-t="pd">Developing</h3><p class="tx" data-t="pdt">Every format we develop, and what it costs.</p>
       <div class="list" id="l-dev"></div>
@@ -277,6 +289,20 @@ form.bk .btn{justify-self:start;cursor:pointer;font-family:inherit}
       <div class="list" id="l-print1"></div>
       <h3 data-t="pp2">Digital prints</h3><p class="tx" data-t="pp2t">Sizes in cm, price per piece. Our tip: 15x21 with a scan.</p>
       <div class="list" id="l-print2"></div>
+    </div>
+    <div data-p="rental">
+      <h3 data-t="r1">Work in our darkroom.</h3><p class="tx" data-t="r2">Everything is set up. Bring your film and your ideas, pay by the hour.</p>
+      <div class="list" id="l-rental"></div>
+      <div class="cta"><a class="btn" href="#booking" data-t="r3">Book the darkroom</a></div>
+    </div>
+    <div data-p="others">
+      <h3 data-t="o1">Learn it. Then do it alone.</h3><p class="tx" data-t="o2">Workshops for beginners and for people who want to go deeper — alone or in pairs.</p>
+      <h3>Workshops</h3>
+      <div class="list" id="l-work"></div>
+      <p class="note" data-t="o3">*Price per person.</p>
+      <h3>Last but not least</h3>
+      <div class="list" id="l-lbnl"></div>
+      <p class="note" data-t="o4">**We back up all your digital files indefinitely — hit us up if you need them back :)</p>
     </div>
     <div class="cta"><a class="btn p pdf" href="offer/A10_DARKROOM_offer_EN.pdf" download data-t="pdf">Download the full offer (PDF)</a></div>
     <p class="note" data-t="vat">Need more? Bigger orders get a discount, invoices are no problem, and anything not listed we price individually.</p>
@@ -373,28 +399,32 @@ form.bk .btn{justify-self:start;cursor:pointer;font-family:inherit}
 </section>
 
 <!-- RENTAL -->
-<section class="view" id="v-rental">
+<section class="view" id="v-rent">
   <div class="ch"><div class="wrap">
-    <p class="lbl">Rental</p>
-    <h2 data-t="r1">Work in our darkroom.</h2>
-    <p class="ld" data-t="r2">Everything is set up. Bring your film and your ideas, pay by the hour.</p>
-    <div class="list" id="l-rental"></div>
-    
-  </div></div>
-</section>
-
-<!-- OTHERS -->
-<section class="view" id="v-others">
-  <div class="ch"><div class="wrap">
-    <p class="lbl">Others</p>
-    <h2 data-t="o1">Learn it. Then do it alone.</h2>
-    <p class="ld" data-t="o2">Workshops for beginners and for people who want to go deeper — alone or in pairs.</p>
-    <h3>Workshops</h3>
-    <div class="list" id="l-work"></div>
-    <p class="note" data-t="o3">*Price per person.</p>
-    <h3>Last but not least</h3>
-    <div class="list" id="l-lbnl"></div>
-    <p class="note" data-t="o4">**We back up all your digital files indefinitely — hit us up if you need them back :)</p>
+    <p class="lbl">Rent</p>
+    <h2 data-t="g1">Rent our gear.</h2>
+    <p class="ld" data-t="g2">Cameras, lenses, laptops and light. Add what you need, pick the days, send us the request.</p>
+    <p class="devedit" hidden><a class="btn" id="g-edit" target="_blank" rel="noopener">✎ Edytuj listę sprzętu (tylko DEV)</a></p>
+    <div id="l-rent"></div>
+    <p class="note" id="g-note"></p>
+    <div class="cart" id="cart">
+      <h3 data-t="g3">Your rental</h3>
+      <p class="tx" id="g-empty" data-t="g4">Nothing here yet. Tap <b>+ ADD</b> next to the gear you want.</p>
+      <div class="list" id="g-items"></div>
+      <form class="bk" id="g-form" novalidate>
+        <label><span data-t="g5">From</span><input type="date" id="g-from" required></label>
+        <label><span data-t="g6">Days</span><input type="number" id="g-days" min="1" max="30" value="1" required></label>
+        <p class="w gsum"><span data-t="g7">Total</span> <b id="g-total">0 pln</b><small id="g-calc"></small></p>
+        <label><span data-t="k9">First name</span><input id="g-first" autocomplete="given-name" required></label>
+        <label><span data-t="k10">Last name</span><input id="g-last" autocomplete="family-name" required></label>
+        <label><span>E-mail</span><input type="email" id="g-email" autocomplete="email" required></label>
+        <label><span data-t="k11">Phone</span> <i data-t="k12">(optional)</i><input type="tel" id="g-phone" autocomplete="tel"></label>
+        <label class="w"><span data-t="g8">Anything else?</span> <i data-t="k12">(optional)</i><textarea id="g-msg" rows="3"></textarea></label>
+        <button class="btn p" type="submit" data-t="g9">Send the request by e-mail</button>
+        <p class="bkmsg w" id="g-out" role="status"></p>
+      </form>
+      <p class="note" data-t="g10">This opens your e-mail app with a ready message. We confirm availability and the deposit by e-mail.</p>
+    </div>
   </div></div>
 </section>
 
@@ -423,6 +453,7 @@ form.bk .btn{justify-self:start;cursor:pointer;font-family:inherit}
 </footer>
 
 
+<a class="gbar" id="gbar" href="#rent"></a>
 <script>
 {
 let D = null;
@@ -446,6 +477,7 @@ const PL = {
   b1:'Chcesz spróbować czegoś nowego?', b2:'Pakiet to godziny i wejścia do naszej ciemni. Wykorzystujesz je we własnym tempie — czas gra na Twoją korzyść.', b3:'Zostań dłużej albo wróć kiedy chcesz i dokończ resztę. <b>Zawsze jesteś naszym gościem.</b>',
   t0:'WKRÓTCE', t1:'Rzeczy, które robimy dla ludzi od filmu.', t2:'Przygotowujemy mały sklep. Oto, co się w nim pojawi.', t3:'Nasze aparaty wielokrotnego użytku w stylu „jednorazówek”. C-41 na 36 lub 24 klatki, cz-b na 36.', t4:'Film 35mm', t5:'Ręcznie nawijane kasetki z filmem kinowym i cz-b: Kodak Vision3 i Fomapan.', t6:'Pakiety filmów na wynos, do kawy.', t7:'Wersja testowa: kolejne produkty wkrótce. Pytaj o nie na Instagramie @a10_darkroom.',
   r1:'Pracuj w naszej ciemni.', r2:'Wszystko jest przygotowane. Przynieś film i pomysły, płacisz za godzinę.', 
+  r3:'Zarezerwuj ciemnię', g1:'Wypożycz nasz sprzęt.', g2:'Aparaty, obiektywy, laptopy i światło. Dodaj, czego potrzebujesz, wybierz dni i wyślij nam prośbę.', g3:'Twoje wypożyczenie', g4:'Na razie pusto. Kliknij <b>+ DODAJ</b> przy sprzęcie, który chcesz.', g5:'Od', g6:'Ile dni', g7:'Razem', g8:'Coś jeszcze?', g9:'Wyślij prośbę mailem', g10:'Otworzy się Twoja poczta z gotową wiadomością. Dostępność i kaucję potwierdzimy mailem.',
   o1:'Naucz się. Potem rób to sam.', o2:'Warsztaty dla początkujących i dla tych, którzy chcą wejść głębiej — indywidualnie lub w parach.', o3:'*Cena za osobę.', o4:'**Przechowujemy kopie Twoich plików bezterminowo — daj znać, jeśli ich potrzebujesz :)',
   sz0:'Jaki rozmiar wybrać?', sz1:'Im większy skan, tym większą odbitkę z niego zrobisz. Poniżej rozmiary w pikselach i największy ostry wydruk (300 dpi). Nie wiesz? Bierz <b>MEDIUM</b>.',
   w1:'Twoje zdjęcia. Nasze wykończenie.', w2:'Kilka odbitek i polaroidów, które przeszły przez naszą pracownię. Kliknij zdjęcie, żeby je powiększyć.', w3:'Skany: A10 DARKROOM, publikowane za zgodą autora.',
@@ -454,7 +486,7 @@ const PL = {
 };
 const PLD = {'Epson 10000XL + Silverfast':'Epson 10000XL + Silverfast','Darkroom + scanners with assist':'Ciemnia + skanery z asystą','C-41 colour, 36 exp.':'C-41 kolor, 36 klatek','C-41 colour, 24 exp.':'C-41 kolor, 24 klatki','B&W, 36 exp.':'Cz-b, 36 klatek','35mm full perforation':'35mm pełna perforacja','No-crop scans':'Skany bez kadrowania','Whole film cut into strips':'Cały film pocięty na paski','Full perforation scan':'Skan z pełną perforacją','.tif + .jpg export':'Eksport .tif + .jpg','Handprint A4':'Odbitka ręczna A4','Handprint A4 + scan':'Odbitka ręczna A4 + skan','Handprint A3':'Odbitka ręczna A3','Handprint A3 + scan':'Odbitka ręczna A3 + skan','Contact sheet':'Stykówka','Contact sheet + scan':'Stykówka + skan','15 x 21 + scan':'15 x 21 + skan','Individual (color, basics)':'Indywidualne (kolor, podstawy)','Groups* (color, basics, 2 ppl. max)':'Grupowe* (kolor, podstawy, maks. 2 os.)','Darkroom':'Ciemnia','Darkroom + scanners':'Ciemnia + skanery','min. 2h':'min. 2 h','min. 3h':'min. 3 h','Restoring files from backup**':'Odzyskanie plików z kopii**','/ roll':'/ rolka','/ sheet':'/ arkusz','/ 1 stop +/-':'/ 1 przysłona','of service':'usługi','35mm (1 roll)':'35mm (1 rolka)','35mm (6-frame strip)':'35mm (pasek 6 klatek)','35mm (1 frame)':'35mm (1 klatka)','35mm Xpan / horizontal':'35mm Xpan / panorama','120 (1 roll)':'120 (1 rolka)','120 (1 frame)':'120 (1 klatka)','4x5" (1 sheet)':'4x5" (1 arkusz)','A4 print':'Odbitka A4','A3 print':'Odbitka A3','Digital contact sheet':'Cyfrowa stykówka','Cut negative scan':'Skan ciętego negatywu','Full perforation (35mm)':'Pełna perforacja (35mm)','Handprint A4 / +scan':'Odbitka ręczna A4 / +skan','Handprint A3 / +scan':'Odbitka ręczna A3 / +skan','Contact sheet / +scan':'Stykówka / +skan','A4 sheet':'Arkusz A4','A3 sheet':'Arkusz A3','Digital to paper + scan':'Plik na papier + skan','all formats, film & paper':'wszystkie formaty, film i papier','Darkroom*':'Ciemnia*','Darkroom + scanners*':'Ciemnia + skanery*','Darkroom + scanners with assist':'Ciemnia + skanery z asystą','Individual (color, basic)':'Indywidualne (kolor, podstawy)','Individual (color, advanced)':'Indywidualne (kolor, zaawansowane)','Groups* (color, basic, 2 ppl. max)':'Grupowe* (kolor, podstawy, maks. 2 os.)','Individual (B&W)':'Indywidualne (cz-b)','Groups* (B&W, 2 ppl. max)':'Grupowe* (cz-b, maks. 2 os.)','Assistant (darkroom / scanners)':'Asystent (ciemnia / skanery)','Quick know-how (scanners)':'Szybkie szkolenie (skanery)','Quick know-how (darkroom)':'Szybkie szkolenie (ciemnia)','.tif + .jpg scan export':'Eksport skanów .tif + .jpg','Order corrections':'Poprawki zlecenia','Backup files restoring**':'Odzyskanie plików z kopii**','B&W (35mm / 120)':'Cz-b (35mm / 120)','4x5" B&W':'4x5" cz-b',
   '5h · 1 visit · darkroom / scanners':'5 h · 1 wejście · ciemnia / skanery','15h · 3 visits · darkroom / scanners':'15 h · 3 wejścia · ciemnia / skanery','25h · 5 visits · darkroom & scanners':'25 h · 5 wejść · ciemnia i skanery','40h · 10 visits · darkroom & scanners + 1h of assistant’s work':'40 h · 10 wejść · ciemnia i skanery + 1 h pracy asystenta','111h · 15 visits · whole darkroom for you + 5h of assistant’s work':'111 h · 15 wejść · cała ciemnia dla Ciebie + 5 h pracy asystenta'};
-const NEXT = {home:['pricelist','#dev','Next: what it costs','Dalej: ile to kosztuje'],pricelist:['community','#community','Next: community','Dalej: społeczność'],community:['works','#works','Next: our works','Dalej: nasze prace'],works:['store','#store','Next: store','Dalej: sklep'],store:['booking','#booking','Next: book the darkroom','Dalej: zarezerwuj ciemnię'],booking:['rental','#rental','Next: rental prices','Dalej: ceny wynajmu'],rental:['bundles','#bundles','Next: bundles','Dalej: pakiety'],bundles:['others','#others','Next: workshops & more','Dalej: warsztaty i reszta'],others:['info','#info','Next: how to find us','Dalej: jak nas znaleźć'],info:['home','#home','Back to start','Wróć na początek']};
+const NEXT = {home:['pricelist','#dev','Next: what it costs','Dalej: ile to kosztuje'],pricelist:['community','#community','Next: community','Dalej: społeczność'],community:['works','#works','Next: our works','Dalej: nasze prace'],works:['store','#store','Next: store','Dalej: sklep'],store:['booking','#booking','Next: book the darkroom','Dalej: zarezerwuj ciemnię'],booking:['rent','#rent','Next: rent our gear','Dalej: wypożycz sprzęt'],rent:['bundles','#bundles','Next: bundles','Dalej: pakiety'],bundles:['info','#info','Next: how to find us','Dalej: jak nas znaleźć'],info:['home','#home','Back to start','Wróć na początek']};
 const EN = {};
 document.querySelectorAll('[data-t]').forEach(e => { EN[e.dataset.t] = e.innerHTML; });
 let lang = 'en', cur = 'home';
@@ -478,10 +510,11 @@ function render() {
     D.sz.map(r => `<div class="g"><b>${esc(r.name)}</b>${['std','med','max'].map(k => `<span>${r[k][0]}×${r[k][1]} px<em>${lang === 'pl' ? 'wydruk do' : 'print up to'} ${cm(r[k][0])}×${cm(r[k][1])} cm</em></span>`).join('')}</div>`).join('');
   bkFill();
   }
+  rentDraw();
   const n = NEXT[cur]; const nx = document.getElementById('next');
   nx.innerHTML = `<a href="${n[1]}" style="text-decoration:none">${esc(lang === 'pl' ? n[3] : n[2])} →</a>`;
 }
-const VIEWS = ['home','pricelist','community','works','store','booking','rental','bundles','others','info'];
+const VIEWS = ['home','pricelist','community','works','store','booking','rent','bundles','info'];
 VIEWS.forEach((v, i) => document.querySelectorAll(`#v-${v} .ch .lbl`).forEach((l, j) => { l.dataset.no = String(i).padStart(2, '0') + 'ABCDEFG'[j]; }));
 const nav = document.getElementById('nav'), menu = document.querySelector('.menu');
 /* ---- WORKS lightbox ---- */
@@ -587,10 +620,68 @@ $('bk').addEventListener('submit', ev => {
     .then(r => r.json()).then(j => { msg.textContent = j.ok ? t.ok : (t[j.error] || t.server); if (j.ok) { $('bk').reset(); $('bk-date').value = ''; slot = ''; bkFill(); bkBusy(); } else if (j.error === 'busy') bkBusy(); })
     .catch(() => { msg.textContent = t.server; });
 });
+// 1.3: RENT — lista sprzętu z data/rent.json, koszyk w localStorage, prośba wysyłana gotowym mailem
+let G = null, cart = [];
+try { cart = JSON.parse(localStorage.getItem('a10cart') || '[]'); } catch (e) {}
+const gid = id => document.getElementById(id);
+const IS_DEV = /^\/dev\//.test(location.pathname) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+const gSave = () => { try { localStorage.setItem('a10cart', JSON.stringify(cart)); } catch (e) {} };
+const gDays = () => Math.max(1, Math.min(30, Math.round(Number(gid('g-days').value) || 1)));
+const gAll = () => G ? G.cats.flatMap(c => c.items) : [];
+function gSum() { const m = new Map(gAll().map(i => [i.name, i])); return cart.reduce((s, n) => s + (m.get(n) ? m.get(n).price : 0), 0); }
+function rentDraw() {
+  const pl = lang === 'pl', bar = gid('gbar');
+  if (!G) return;
+  const names = new Set(gAll().map(i => i.name)); cart = cart.filter(n => names.has(n));
+  const per = pl ? '/ dzień' : '/ day';
+  gid('l-rent').innerHTML = G.cats.map(c => `<h3>${esc(c.cat)}</h3><div class="list">` + c.items.map(it => {
+    const on = cart.includes(it.name);
+    return `<div class="row gr"><b>${esc(it.name)}<small>${esc(it.set)}</small></b><span>${esc(pz(fp(it.price)))} <i>${per}</i></span><button type="button" class="add" data-g="${esc(it.name)}" aria-pressed="${on}">${on ? (pl ? '✓ W KOSZYKU' : '✓ ADDED') : (pl ? '+ DODAJ' : '+ ADD')}</button></div>`;
+  }).join('') + '</div>').join('');
+  gid('g-note').textContent = pl ? G.note_pl : G.note;
+  const m = new Map(gAll().map(i => [i.name, i]));
+  gid('g-items').innerHTML = cart.map(n => `<div class="row gr"><b>${esc(n)}</b><span>${esc(pz(fp(m.get(n).price)))} <i>${per}</i></span><button type="button" class="add" data-g="${esc(n)}" aria-label="${pl ? 'Usuń' : 'Remove'}">✕</button></div>`).join('');
+  gid('g-empty').hidden = cart.length > 0; gid('g-form').hidden = !cart.length;
+  const s = gSum(), d = gDays();
+  gid('g-total').textContent = pz(fp(s * d));
+  gid('g-calc').textContent = `${pz(fp(s))} ${per} × ${d} ${pl ? (d === 1 ? 'dzień' : 'dni') : (d === 1 ? 'day' : 'days')}`;
+  bar.classList.toggle('on', cart.length > 0 && cur !== 'rent');
+  bar.textContent = `${pl ? 'Koszyk' : 'Cart'} · ${cart.length} · ${pz(fp(s))} ${per} →`;
+}
+['l-rent', 'g-items'].forEach(id => gid(id).addEventListener('click', e => {
+  const b = e.target.closest('.add'); if (!b) return;
+  const n = b.dataset.g; cart = cart.includes(n) ? cart.filter(x => x !== n) : cart.concat(n); gSave(); rentDraw();
+}));
+gid('g-days').addEventListener('input', rentDraw);
+gid('g-from').min = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+gid('gbar').addEventListener('click', e => { e.preventDefault(); location.hash = '#rent'; setTimeout(() => gid('cart').scrollIntoView({behavior: 'smooth'}), 60); });
+if (IS_DEV) { document.querySelector('.devedit').hidden = false; gid('g-edit').href = 'https://github.com/a10darkroom/a10-website/edit/development/data/rent.json'; }
+gid('g-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const pl = lang === 'pl', v = id => gid(id).value.trim(), out = gid('g-out');
+  if (!v('g-from')) { out.textContent = pl ? 'Wybierz datę odbioru.' : 'Pick the pick-up date.'; return; }
+  if (!v('g-first') || !v('g-last')) { out.textContent = pl ? 'Podaj imię i nazwisko.' : 'Please give your name.'; return; }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('g-email'))) { out.textContent = pl ? 'Wpisz poprawny adres e-mail.' : 'Please enter a valid e-mail address.'; return; }
+  const d = gDays(), s = gSum(), m = new Map(gAll().map(i => [i.name, i]));
+  const to = new Date(v('g-from') + 'T12:00'); to.setDate(to.getDate() + d - 1);
+  const end = to.toISOString().slice(0, 10), per = pl ? 'zł / dzień' : 'pln / day', P = n => fp(n).replace(' pln', '');
+  const L = pl
+    ? ['Cześć A10!', '', 'Chcę wypożyczyć sprzęt:', ...cart.map(n => `- ${n} — ${P(m.get(n).price)} ${per}`), '',
+       `Termin: ${v('g-from')} – ${end} (${d} ${d === 1 ? 'dzień' : 'dni'})`, `Razem: ${P(s * d)} zł (${P(s)} zł × ${d})`, '',
+       `${v('g-first')} ${v('g-last')}`, v('g-email'), v('g-phone')]
+    : ['Hi A10!', '', 'I would like to rent:', ...cart.map(n => `- ${n} — ${P(m.get(n).price)} ${per}`), '',
+       `Dates: ${v('g-from')} – ${end} (${d} ${d === 1 ? 'day' : 'days'})`, `Total: ${P(s * d)} pln (${P(s)} pln × ${d})`, '',
+       `${v('g-first')} ${v('g-last')}`, v('g-email'), v('g-phone')];
+  if (v('g-msg')) L.push('', v('g-msg'));
+  const subj = (pl ? 'Wypożyczenie sprzętu' : 'Gear rental') + ` · ${v('g-from')} · ${v('g-first')} ${v('g-last')}`;
+  location.href = 'mailto:a10darkroom@gmail.com?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(L.filter(x => x != null).join('\n'));
+  out.textContent = pl ? 'Otwieramy Twoją pocztę z gotową wiadomością. Jeśli nic się nie stało, napisz na a10darkroom@gmail.com.' : 'Opening your e-mail app with the message ready. If nothing happens, write to a10darkroom@gmail.com.';
+});
+fetch('data/rent.json').then(r => r.json()).then(j => { G = j; rentDraw(); }).catch(() => { gid('l-rent').textContent = lang === 'pl' ? 'Nie udało się wczytać listy sprzętu.' : 'Could not load the gear list.'; });
 function route() {
   const h = (location.hash || '#home').slice(1);
   let v = h, s = null;
-  if (h === 'pricelist' || ['dev','scan','print'].includes(h)) { v = 'pricelist'; s = h === 'pricelist' ? 'dev' : h; }
+  if (h === 'pricelist' || ['dev','scan','print','rental','others'].includes(h)) { v = 'pricelist'; s = h === 'pricelist' ? 'dev' : h; }
   if (!VIEWS.includes(v)) v = 'home';
   cur = v;
   document.querySelectorAll('.view').forEach(x => x.classList.toggle('on', x.id === 'v-' + v));
