@@ -445,7 +445,7 @@ form.bk .btn{justify-self:start;cursor:pointer;font-family:inherit}
     <p class="gdone" id="g-done" role="status" hidden></p>
     <div class="terms" id="terms">
       <h3 data-t="g11">Rules and agreement</h3>
-      <p class="tx" data-t="g12">Deposit: <b>10% of the gear value</b>, paid at pick-up and returned when the gear comes back complete. You sign a rental agreement at pick-up.</p>
+      <p class="tx" data-t="g12">Deposit: <b>10% of the rental price</b>, paid at pick-up and returned when the gear comes back complete. You sign a rental agreement at pick-up.</p>
       <details class="doc" id="d-terms"><summary data-t="g13">Rental terms</summary><div class="md" id="md-terms"></div></details>
       <details class="doc" id="d-deal"><summary data-t="g14">Rental agreement (specimen)</summary>
         <div class="deal"><div class="dealh"><b>A10</b><span>DARKROOM</span></div><div class="md" id="md-deal"></div></div>
@@ -525,7 +525,7 @@ const PL = {
   b1:'Chcesz spróbować czegoś nowego?', b2:'Pakiet to godziny i wejścia do naszej ciemni. Wykorzystujesz je we własnym tempie — czas gra na Twoją korzyść.', b3:'Zostań dłużej albo wróć kiedy chcesz i dokończ resztę. <b>Zawsze jesteś naszym gościem.</b>',
   t0:'WKRÓTCE', t1:'Rzeczy, które robimy dla ludzi od filmu.', t2:'Przygotowujemy mały sklep. Oto, co się w nim pojawi.', t3:'Nasze aparaty wielokrotnego użytku w stylu „jednorazówek”. C-41 na 36 lub 24 klatki, cz-b na 36.', t4:'Film 35mm', t5:'Ręcznie nawijane kasetki z filmem kinowym i cz-b: Kodak Vision3 i Fomapan.', t6:'Pakiety filmów na wynos, do kawy.', t7:'Wersja testowa: kolejne produkty wkrótce. Pytaj o nie na Instagramie @a10_darkroom.',
   r1:'Pracuj w naszej ciemni.', r2:'Wszystko jest przygotowane. Przynieś film i pomysły, płacisz za godzinę.', 
-  r3:'Zarezerwuj ciemnię', g1:'Wypożycz nasz sprzęt.', g2:'Aparaty, obiektywy, laptopy i światło. Dodaj, czego potrzebujesz, wybierz dni i wyślij nam prośbę.', g3:'Twoje wypożyczenie', g4:'Na razie pusto. Kliknij <b>+ DODAJ</b> przy sprzęcie, który chcesz.', g5:'Od', g6:'Ile dni', g7:'Razem', g8:'Coś jeszcze?', g9:'Wyślij prośbę', g10:'Prośba trafi od razu do nas. Dostępność i kaucję potwierdzimy mailem.', g11:'Regulamin i umowa', g12:'Kaucja: <b>10% wartości sprzętu</b>, płatna przy odbiorze i zwracana, gdy sprzęt wróci kompletny. Przy odbiorze podpisujesz umowę najmu.', g13:'Regulamin wypożyczania', g14:'Umowa najmu (wzór)', g15:'Drukuj / zapisz jako PDF', g16:'Akceptuję <a href="#terms">regulamin wypożyczania</a>, w tym kaucję 10%.',
+  r3:'Zarezerwuj ciemnię', g1:'Wypożycz nasz sprzęt.', g2:'Aparaty, obiektywy, laptopy i światło. Dodaj, czego potrzebujesz, wybierz dni i wyślij nam prośbę.', g3:'Twoje wypożyczenie', g4:'Na razie pusto. Kliknij <b>+ DODAJ</b> przy sprzęcie, który chcesz.', g5:'Od', g6:'Ile dni', g7:'Razem', g8:'Coś jeszcze?', g9:'Wyślij prośbę', g10:'Prośba trafi od razu do nas. Dostępność i kaucję potwierdzimy mailem.', g11:'Regulamin i umowa', g12:'Kaucja: <b>10% ceny najmu</b>, płatna przy odbiorze i zwracana, gdy sprzęt wróci kompletny. Przy odbiorze podpisujesz umowę najmu.', g13:'Regulamin wypożyczania', g14:'Umowa najmu (wzór)', g15:'Drukuj / zapisz jako PDF', g16:'Akceptuję <a href="#terms">regulamin wypożyczania</a>, w tym kaucję 10%.',
   o1:'Naucz się. Potem rób to sam.', o2:'Warsztaty dla początkujących i dla tych, którzy chcą wejść głębiej — indywidualnie lub w parach.', o3:'*Cena za osobę.', o4:'**Przechowujemy kopie Twoich plików bezterminowo — daj znać, jeśli ich potrzebujesz :)',
   sz0:'Jaki rozmiar wybrać?', sz1:'Im większy skan, tym większą odbitkę z niego zrobisz. Poniżej rozmiary w pikselach i największy ostry wydruk (300 dpi). Nie wiesz? Bierz <b>MEDIUM</b>.',
   w1:'Twoje zdjęcia. Nasze wykończenie.', w2:'Kilka odbitek i polaroidów, które przeszły przez naszą pracownię. Kliknij zdjęcie, żeby je powiększyć.', w3:'Skany: A10 DARKROOM, publikowane za zgodą autora.',
@@ -693,7 +693,7 @@ function rentDraw() {
   gid('rentg').classList.toggle('has', cart.length > 0);
   const s = gSum(), d = gDays();
   gid('g-total').textContent = pz(fp(s * d));
-  gid('g-calc').textContent = `${pz(fp(s))} ${per} × ${d} ${pl ? (d === 1 ? 'dzień' : 'dni') : (d === 1 ? 'day' : 'days')}`;
+  gid('g-calc').textContent = `${pz(fp(s))} ${per} × ${d} ${pl ? (d === 1 ? 'dzień' : 'dni') : (d === 1 ? 'day' : 'days')} · ${pl ? 'kaucja 10%' : '10% deposit'}: ${pz(fp(Math.round(s * d * 0.1)))}`;
   bar.classList.toggle('on', cart.length > 0 && (cur !== 'rent' || innerWidth < 1100));
   bar.textContent = `${pl ? 'Koszyk' : 'Cart'} · ${cart.length} · ${pz(fp(s))} ${per} →`;
 }

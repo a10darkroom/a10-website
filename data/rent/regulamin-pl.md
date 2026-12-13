@@ -1,7 +1,7 @@
 # Regulamin wypożyczania sprzętu A10 DARKROOM
 
 ## 1. Kto i co
-1. Wypożyczalnię prowadzi A10 DARKROOM, ul. Chmielna 10A/21B, Warszawa (dalej: **A10**).
+1. Wypożyczalnię A10 DARKROOM (ul. Chmielna 10A/21B, Warszawa) prowadzi firma **Sobie świecisz czy mi? Krystian Strupieniuk**, Miętkie-Kolonia 2, 22-530 Miętkie-Kolonia, NIP 9191840306, e-mail a10darkroom@gmail.com (dalej: **A10**).
 2. Wypożyczającym jest osoba pełnoletnia albo firma, która podpisuje z A10 **umowę najmu sprzętu** (dalej: **Gość**).
 3. Lista sprzętu, zestawów i cen jest w zakładce RENT. Ceny są brutto, za jeden dzień zdjęciowy.
 
@@ -23,7 +23,7 @@
 4. Sprzęt spoza listy wyceniamy indywidualnie.
 
 ## 5. Kaucja
-1. Przy odbiorze Gość wpłaca **kaucję w wysokości 10% wartości wypożyczanego sprzętu**. Wartość sprzętu jest wpisana w umowie.
+1. Przy odbiorze Gość wpłaca **kaucję w wysokości 10% ceny najmu** (np. przy najmie za 1000 zł kaucja wynosi 100 zł).
 2. Kaucja zabezpiecza koszty naprawy uszkodzeń, brakujących elementów i opóźnień w zwrocie.
 3. Gdy sprzęt wraca kompletny i sprawny, A10 oddaje całą kaucję w dniu zwrotu, tą samą drogą, którą została wpłacona.
 4. Gdy sprzęt jest uszkodzony albo niekompletny, A10 potrąca z kaucji koszt naprawy lub zakupu brakujących elementów i oddaje resztę w ciągu 14 dni, z rozliczeniem kosztów.

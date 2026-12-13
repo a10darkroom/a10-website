@@ -4,7 +4,7 @@
 
 Made in Warsaw on ____________ between:
 
-**Owner:** A10 DARKROOM, Chmielna 10A/21B, Warsaw, tax ID ____________, represented by ____________ (**A10**)
+**Owner:** Sobie świecisz czy mi? Krystian Strupieniuk, Miętkie-Kolonia 2, 22-530 Miętkie-Kolonia, Poland, tax ID (NIP) 9191840306, phone +48 781 452 842, e-mail a10darkroom@gmail.com, running A10 DARKROOM, Chmielna 10A/21B, Warsaw (**A10**)
 
 **Renter:** ____________________, ID document no. ____________, address ____________________, phone ____________, e-mail ____________, tax ID (companies) ____________ (**Guest**)
 
@@ -25,7 +25,7 @@ Made in Warsaw on ____________ between:
 
 ## §3. Rent and deposit
 1. Rent: ______ PLN incl. VAT, paid at pick-up.
-2. Deposit: ______ PLN (10% of the gear value in §1), paid at pick-up.
+2. Deposit: ______ PLN (10% of the rent in point 1), paid at pick-up.
 3. The deposit is returned on the day of return if the gear is complete and working. In case of damage A10 deducts the repair cost and settles the rest within 14 days.
 
 ## §4. Guest's duties
