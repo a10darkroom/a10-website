@@ -90,6 +90,7 @@ h3+.tx{margin-top:10px}
 .cart h3{margin-top:24px;font-size:clamp(24px,2.4vw,30px)}
 .cart .list{margin-top:16px}
 .cart .row{font-size:17px;padding:12px 0}
+.cart .gr{grid-template-columns:minmax(0,1fr) auto auto;gap:4px 12px}.cart .gr b{font-size:16px}.cart .gr .add{padding:6px 10px;grid-column:auto;grid-row:auto}.cart .gr>span{grid-column:auto;font-size:15px}
 .cart form.bk{margin-top:24px}
 /* 1.4: koszyk otwiera się z prawej po dodaniu pierwszego sprzętu */
 @media(min-width:1100px){
@@ -97,7 +98,7 @@ h3+.tx{margin-top:10px}
   .rentg.has .cart{position:sticky;top:96px;margin-top:72px;max-height:calc(100vh - 120px);overflow:auto;background:var(--bg2);border:0;border-radius:18px;padding:4px 22px 22px}
   .rentg.has .cart form.bk{grid-template-columns:minmax(0,1fr)}
   .rentg.has .cart form.bk>*{grid-column:1}
-  .rentg.has .gr{grid-template-columns:minmax(0,1fr) auto}.rentg.has #l-rent .gr .add{grid-column:2;grid-row:1 / span 2}.rentg.has #l-rent .gr>span{grid-column:1}
+  .rentg.has #l-rent .gr{grid-template-columns:minmax(0,1fr) auto}.rentg.has #l-rent .gr .add{grid-column:2;grid-row:1 / span 2}.rentg.has #l-rent .gr>span{grid-column:1}
 }
 .gsum{margin:28px 0 8px;font-size:clamp(22px,2.4vw,30px)}.gsum b{font-weight:700;margin-left:10px}.gsum small{display:block;color:var(--mu);font-size:15px}
 .gbar{position:fixed;right:16px;bottom:16px;z-index:50;display:none;align-items:center;gap:10px;background:var(--acc);color:var(--on);border-radius:999px;padding:12px 20px;font-weight:700;text-decoration:none;box-shadow:0 6px 24px rgba(0,0,0,.25)}
@@ -689,7 +690,7 @@ gid('g-form').addEventListener('submit', e => {
     .then(r => r.json()).then(j => {
       btn.disabled = false;
       if (!j.ok) { out.textContent = ERR[j.error] || ERR.server; return; }
-      cart = []; gSave(); gid('g-form').reset(); rentDraw();
+      cart = []; gSave(); gid('g-form').reset(); out.textContent = ''; rentDraw();
       gid('g-done').hidden = false; gid('g-done').textContent = pl ? `Dzięki! Prośba wysłana. Potwierdzenie przyszło na ${body.email}, odezwiemy się wkrótce.` : `Thanks! Request sent. A confirmation went to ${body.email}, we’ll get back to you soon.`;
       gid('g-done').scrollIntoView({block: 'center', behavior: 'smooth'});
     }).catch(() => { btn.disabled = false; out.textContent = ERR.server; });
