@@ -2,7 +2,7 @@
 
 Zawarta w Warszawie dnia ____________ między:
 
-**Wynajmujący:** Sobie świecisz czy mi? Krystian Strupieniuk, Miętkie-Kolonia 2, 22-530 Miętkie-Kolonia, NIP 9191840306, tel. +48 781 452 842, e-mail a10darkroom@gmail.com, prowadzący A10 DARKROOM, ul. Chmielna 10A/21B, Warszawa (dalej: **A10**)
+**Wynajmujący:** Sobie świecisz czy mi? Krystian Strupieniuk, Miętkie-Kolonia 2, 22-530 Miętkie-Kolonia, NIP 9191840306, tel. +48 698 791 455, e-mail a10darkroom@gmail.com, prowadzący A10 DARKROOM, ul. Chmielna 10A/21B, Warszawa (dalej: **A10**)
 
 **Najemca:** ____________________, dokument tożsamości nr ____________, adres ____________________, telefon ____________, e-mail ____________, NIP (dla firm) ____________ (dalej: **Gość**)
 

@@ -4,7 +4,7 @@
 
 Made in Warsaw on ____________ between:
 
-**Owner:** Sobie świecisz czy mi? Krystian Strupieniuk, Miętkie-Kolonia 2, 22-530 Miętkie-Kolonia, Poland, tax ID (NIP) 9191840306, phone +48 781 452 842, e-mail a10darkroom@gmail.com, running A10 DARKROOM, Chmielna 10A/21B, Warsaw (**A10**)
+**Owner:** Sobie świecisz czy mi? Krystian Strupieniuk, Miętkie-Kolonia 2, 22-530 Miętkie-Kolonia, Poland, tax ID (NIP) 9191840306, phone +48 698 791 455, e-mail a10darkroom@gmail.com, running A10 DARKROOM, Chmielna 10A/21B, Warsaw (**A10**)
 
 **Renter:** ____________________, ID document no. ____________, address ____________________, phone ____________, e-mail ____________, tax ID (companies) ____________ (**Guest**)
 
