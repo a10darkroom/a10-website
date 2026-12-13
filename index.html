@@ -84,6 +84,25 @@ h3+.tx{margin-top:10px}
 .gr .add{font:700 13px Outfit,sans-serif;letter-spacing:.08em;border-radius:999px;padding:9px 16px;border:1.5px solid var(--ink);background:none;color:var(--ink);cursor:pointer;white-space:nowrap}
 .gr .add[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}
 .rentg{display:block}
+.terms{margin-top:96px;max-width:860px}
+details.doc{margin-top:20px;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+details.doc+details.doc{margin-top:-1px}
+details.doc summary{cursor:pointer;padding:20px 0;font-size:clamp(19px,2vw,24px);font-weight:600;list-style:none}
+details.doc summary::after{content:"+";float:right;font-weight:300}details.doc[open] summary::after{content:"–"}
+.md{padding:0 0 28px;font-size:16px;line-height:1.6}
+[data-l] .md h1,.md h1{font-size:clamp(22px,2.4vw,30px)!important;margin:8px 0 16px;line-height:1.15;letter-spacing:0}
+.md h2{font-size:18px;margin:26px 0 8px;letter-spacing:.02em}
+.md ol{margin:0;padding-left:22px}.md li{margin:4px 0}
+.md blockquote{margin:0 0 16px;padding:10px 14px;border-left:3px solid var(--acc);color:var(--mu)}
+.md table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+.md td,.md th{border:1px solid var(--ln);padding:8px 10px;text-align:left;vertical-align:top;height:22px}
+.deal{background:#fff;color:#1C1B1B;border-radius:14px;padding:0 28px 8px;margin-bottom:8px}
+.deal .md td,.deal .md th{border-color:#CFCBC2}
+.dealh{display:flex;align-items:baseline;gap:10px;padding:22px 0 14px;border-bottom:3px solid #1C1B1B;margin-bottom:14px}
+.dealh b{font-size:34px;font-weight:800;line-height:1}.dealh span{font-weight:700;letter-spacing:.14em;font-size:13px}
+.gok{display:flex!important;gap:10px;align-items:flex-start;text-transform:none!important;letter-spacing:0!important;font-weight:400!important;font-size:16px!important}
+.gok input{width:20px!important;height:20px!important;margin:2px 0 0!important;flex:none;accent-color:#1C1B1B}
+@media print{body.pd *{visibility:hidden}body.pd .deal,body.pd .deal *{visibility:visible}body.pd .deal{position:absolute;left:0;top:0;width:100%;border-radius:0;padding:0}}
 .gdone{margin:40px 0 0;padding:18px 22px;border-radius:14px;background:var(--acc);color:var(--on);font-weight:600;max-width:62ch}
 .cart{display:none;margin-top:80px;padding-top:8px;border-top:3px solid var(--ink);scroll-margin-top:90px}
 .rentg.has .cart{display:block}
@@ -423,7 +442,17 @@ form.bk .btn{justify-self:start;cursor:pointer;font-family:inherit}
     <div class="rentg" id="rentg">
     <div><div id="l-rent"></div>
     <p class="note" id="g-note"></p>
-    <p class="gdone" id="g-done" role="status" hidden></p></div>
+    <p class="gdone" id="g-done" role="status" hidden></p>
+    <div class="terms" id="terms">
+      <h3 data-t="g11">Rules and agreement</h3>
+      <p class="tx" data-t="g12">Deposit: <b>10% of the gear value</b>, paid at pick-up and returned when the gear comes back complete. You sign a rental agreement at pick-up.</p>
+      <details class="doc" id="d-terms"><summary data-t="g13">Rental terms</summary><div class="md" id="md-terms"></div></details>
+      <details class="doc" id="d-deal"><summary data-t="g14">Rental agreement (specimen)</summary>
+        <div class="deal"><div class="dealh"><b>A10</b><span>DARKROOM</span></div><div class="md" id="md-deal"></div></div>
+        <p class="cta"><button type="button" class="btn" id="g-print" data-t="g15">Print / save as PDF</button></p>
+      </details>
+      <p class="devedit" hidden><a class="btn" id="g-edit2" target="_blank" rel="noopener">✎ Edytuj regulamin</a> <a class="btn" id="g-edit3" target="_blank" rel="noopener">✎ Edytuj wzór umowy</a></p>
+    </div></div>
     <aside class="cart" id="cart" aria-label="Cart">
       <h3 data-t="g3">Your rental</h3>
             <div class="list" id="g-items"></div>
@@ -437,6 +466,7 @@ form.bk .btn{justify-self:start;cursor:pointer;font-family:inherit}
         <label><span data-t="k11">Phone</span> <i data-t="k12">(optional)</i><input type="tel" id="g-phone" autocomplete="tel"></label>
         <label class="w"><span data-t="g8">Anything else?</span> <i data-t="k12">(optional)</i><textarea id="g-msg" rows="3"></textarea></label>
         <label class="hp" aria-hidden="true">Website<input id="g-web" tabindex="-1" autocomplete="off"></label>
+        <label class="w gok"><input type="checkbox" id="g-ok"> <span data-t="g16">I accept the <a href="#terms">rental terms</a>, including the 10% deposit.</span></label>
         <button class="btn p" type="submit" data-t="g9">Send request</button>
         <p class="bkmsg w" id="g-out" role="status"></p>
       </form>
@@ -495,7 +525,7 @@ const PL = {
   b1:'Chcesz spróbować czegoś nowego?', b2:'Pakiet to godziny i wejścia do naszej ciemni. Wykorzystujesz je we własnym tempie — czas gra na Twoją korzyść.', b3:'Zostań dłużej albo wróć kiedy chcesz i dokończ resztę. <b>Zawsze jesteś naszym gościem.</b>',
   t0:'WKRÓTCE', t1:'Rzeczy, które robimy dla ludzi od filmu.', t2:'Przygotowujemy mały sklep. Oto, co się w nim pojawi.', t3:'Nasze aparaty wielokrotnego użytku w stylu „jednorazówek”. C-41 na 36 lub 24 klatki, cz-b na 36.', t4:'Film 35mm', t5:'Ręcznie nawijane kasetki z filmem kinowym i cz-b: Kodak Vision3 i Fomapan.', t6:'Pakiety filmów na wynos, do kawy.', t7:'Wersja testowa: kolejne produkty wkrótce. Pytaj o nie na Instagramie @a10_darkroom.',
   r1:'Pracuj w naszej ciemni.', r2:'Wszystko jest przygotowane. Przynieś film i pomysły, płacisz za godzinę.', 
-  r3:'Zarezerwuj ciemnię', g1:'Wypożycz nasz sprzęt.', g2:'Aparaty, obiektywy, laptopy i światło. Dodaj, czego potrzebujesz, wybierz dni i wyślij nam prośbę.', g3:'Twoje wypożyczenie', g4:'Na razie pusto. Kliknij <b>+ DODAJ</b> przy sprzęcie, który chcesz.', g5:'Od', g6:'Ile dni', g7:'Razem', g8:'Coś jeszcze?', g9:'Wyślij prośbę', g10:'Prośba trafi od razu do nas. Dostępność i kaucję potwierdzimy mailem.',
+  r3:'Zarezerwuj ciemnię', g1:'Wypożycz nasz sprzęt.', g2:'Aparaty, obiektywy, laptopy i światło. Dodaj, czego potrzebujesz, wybierz dni i wyślij nam prośbę.', g3:'Twoje wypożyczenie', g4:'Na razie pusto. Kliknij <b>+ DODAJ</b> przy sprzęcie, który chcesz.', g5:'Od', g6:'Ile dni', g7:'Razem', g8:'Coś jeszcze?', g9:'Wyślij prośbę', g10:'Prośba trafi od razu do nas. Dostępność i kaucję potwierdzimy mailem.', g11:'Regulamin i umowa', g12:'Kaucja: <b>10% wartości sprzętu</b>, płatna przy odbiorze i zwracana, gdy sprzęt wróci kompletny. Przy odbiorze podpisujesz umowę najmu.', g13:'Regulamin wypożyczania', g14:'Umowa najmu (wzór)', g15:'Drukuj / zapisz jako PDF', g16:'Akceptuję <a href="#terms">regulamin wypożyczania</a>, w tym kaucję 10%.',
   o1:'Naucz się. Potem rób to sam.', o2:'Warsztaty dla początkujących i dla tych, którzy chcą wejść głębiej — indywidualnie lub w parach.', o3:'*Cena za osobę.', o4:'**Przechowujemy kopie Twoich plików bezterminowo — daj znać, jeśli ich potrzebujesz :)',
   sz0:'Jaki rozmiar wybrać?', sz1:'Im większy skan, tym większą odbitkę z niego zrobisz. Poniżej rozmiary w pikselach i największy ostry wydruk (300 dpi). Nie wiesz? Bierz <b>MEDIUM</b>.',
   w1:'Twoje zdjęcia. Nasze wykończenie.', w2:'Kilka odbitek i polaroidów, które przeszły przez naszą pracownię. Kliknij zdjęcie, żeby je powiększyć.', w3:'Skany: A10 DARKROOM, publikowane za zgodą autora.',
@@ -657,6 +687,7 @@ function rentDraw() {
     return `<div class="row gr"><b>${esc(it.name)}<small>${esc(it.set)}</small></b><span>${esc(pz(fp(it.price)))} <i>${per}</i></span><button type="button" class="add" data-g="${esc(it.name)}" aria-pressed="${on}">${on ? (pl ? '✓ W KOSZYKU' : '✓ ADDED') : (pl ? '+ DODAJ' : '+ ADD')}</button></div>`;
   }).join('') + '</div>').join('');
   gid('g-note').textContent = pl ? G.note_pl : G.note;
+  docsDraw();
   const m = new Map(gAll().map(i => [i.name, i]));
   gid('g-items').innerHTML = cart.map(n => `<div class="row gr"><b>${esc(n)}</b><span>${esc(pz(fp(m.get(n).price)))} <i>${per}</i></span><button type="button" class="add" data-g="${esc(n)}" aria-label="${pl ? 'Usuń' : 'Remove'}">✕</button></div>`).join('');
   gid('rentg').classList.toggle('has', cart.length > 0);
@@ -680,9 +711,10 @@ gid('g-form').addEventListener('submit', e => {
   if (!v('g-from')) { out.textContent = pl ? 'Wybierz datę odbioru.' : 'Pick the pick-up date.'; return; }
   if (!v('g-first') || !v('g-last')) { out.textContent = pl ? 'Podaj imię i nazwisko.' : 'Please give your name.'; return; }
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('g-email'))) { out.textContent = pl ? 'Wpisz poprawny adres e-mail.' : 'Please enter a valid e-mail address.'; return; }
+  if (!gid('g-ok').checked) { out.textContent = pl ? 'Zaakceptuj regulamin wypożyczania.' : 'Please accept the rental terms.'; return; }
   const m = new Map(gAll().map(i => [i.name, i]));
   const body = {type: 'rent', items: cart.map(n => ({name: n, price: m.get(n).price})), from: v('g-from'), days: gDays(),
-    first: v('g-first'), last: v('g-last'), email: v('g-email'), phone: v('g-phone'), msg: v('g-msg'), lang, website: v('g-web')};
+    first: v('g-first'), last: v('g-last'), email: v('g-email'), phone: v('g-phone'), msg: v('g-msg'), lang, website: v('g-web'), terms: true};
   const ERR = pl ? {time: 'Wybierz datę od dziś.', days: 'Od 1 do 30 dni.', limit: 'Za dużo próśb z tego adresu. Napisz do nas.', server: 'Nie udało się wysłać. Napisz na a10darkroom@gmail.com.'}
                  : {time: 'Pick a date from today on.', days: '1 to 30 days.', limit: 'Too many requests from this address. Write to us.', server: 'Could not send. Write to a10darkroom@gmail.com.'};
   btn.disabled = true; out.textContent = pl ? 'Wysyłam…' : 'Sending…';
@@ -695,6 +727,28 @@ gid('g-form').addEventListener('submit', e => {
       gid('g-done').scrollIntoView({block: 'center', behavior: 'smooth'});
     }).catch(() => { btn.disabled = false; out.textContent = ERR.server; });
 });
+// 1.5: regulamin i wzór umowy z plików data/rent/*.md (prosty markdown)
+function md(t) {
+  const L = esc(t).split('\n'), out = []; let i = 0;
+  const inl = s => s.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/&amp;nbsp;/g, '&nbsp;');
+  while (i < L.length) {
+    const l = L[i];
+    if (/^\s*$/.test(l)) { i++; continue; }
+    if (/^# /.test(l)) { out.push('<h1>' + inl(l.slice(2)) + '</h1>'); i++; continue; }
+    if (/^## /.test(l)) { out.push('<h2>' + inl(l.slice(3)) + '</h2>'); i++; continue; }
+    if (/^&gt; /.test(l)) { out.push('<blockquote>' + inl(l.slice(5)) + '</blockquote>'); i++; continue; }
+    if (/^\d+\. /.test(l)) { const it = []; while (i < L.length && /^\d+\. /.test(L[i])) it.push('<li>' + inl(L[i++].replace(/^\d+\. /, '')) + '</li>'); out.push('<ol>' + it.join('') + '</ol>'); continue; }
+    if (/^\|/.test(l)) { const r = []; while (i < L.length && /^\|/.test(L[i])) { const c = L[i++].split('|').slice(1, -1); if (!c.every(x => /^-+$/.test(x.trim()))) r.push('<tr>' + c.map(x => '<td>' + inl(x.trim()) + '</td>').join('') + '</tr>'); } out.push('<table>' + r.join('') + '</table>'); continue; }
+    out.push('<p>' + inl(l) + '</p>'); i++;
+  }
+  return out.join('');
+}
+let DOCS = {};
+function docsDraw() { const k = lang === 'pl' ? 'pl' : 'en'; if (DOCS['regulamin-' + k]) gid('md-terms').innerHTML = md(DOCS['regulamin-' + k]); if (DOCS['umowa-' + k]) gid('md-deal').innerHTML = md(DOCS['umowa-' + k]); }
+['regulamin-pl', 'regulamin-en', 'umowa-pl', 'umowa-en'].forEach(f => fetch('data/rent/' + f + '.md').then(r => r.ok ? r.text() : '').then(t => { DOCS[f] = t; docsDraw(); }));
+gid('g-print').addEventListener('click', () => { document.body.classList.add('pd'); window.print(); setTimeout(() => document.body.classList.remove('pd'), 500); });
+document.addEventListener('click', e => { const a = e.target.closest('a[href="#terms"]'); if (!a) return; e.preventDefault(); gid('d-terms').open = true; gid('terms').scrollIntoView({behavior: 'smooth'}); });
+if (IS_DEV) { const gh = 'https://github.com/a10darkroom/a10-website/edit/development/data/rent/'; document.querySelectorAll('.devedit').forEach(p => p.hidden = false); gid('g-edit2').href = gh + 'regulamin-pl.md'; gid('g-edit3').href = gh + 'umowa-pl.md'; }
 fetch('data/rent.json').then(r => r.json()).then(j => { G = j; rentDraw(); }).catch(() => { gid('l-rent').textContent = lang === 'pl' ? 'Nie udało się wczytać listy sprzętu.' : 'Could not load the gear list.'; });
 function route() {
   const h = (location.hash || '#home').slice(1);

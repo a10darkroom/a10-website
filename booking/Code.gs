@@ -139,7 +139,7 @@ function rentRequest_(b) {
     '<table style="width:100%;border-collapse:collapse;font-size:15px">' + rows + '</table>' +
     '<p><b>Termin:</b> ' + r.from + ' – ' + end + ' (' + r.days + (r.days === 1 ? ' dzień' : ' dni') + ')<br>' +
     '<b>Razem:</b> ' + zl(total) + ' <span style="color:#6E6B66">(' + zl(perDay) + ' × ' + r.days + ')</span></p>' +
-    '<p>' + esc_(r.email) + (r.phone ? '<br>' + esc_(r.phone) : '') + '<br>Język: ' + r.lang.toUpperCase() + '</p>' +
+    '<p>' + esc_(r.email) + (r.phone ? '<br>' + esc_(r.phone) : '') + '<br>Język: ' + r.lang.toUpperCase() + '<br>Regulamin i kaucja 10%: ' + (b.terms ? 'zaakceptowane ✅' : 'BRAK zgody') + '</p>' +
     (r.msg ? '<p><b>Wiadomość:</b><br>' + esc_(r.msg).replace(/\n/g, '<br>') + '</p>' : '') +
     '<p style="color:#6E6B66;font-size:13px">Kliknij „Odpowiedz”, żeby napisać do gościa (dostępność, kaucja, odbiór).</p>';
   MailApp.sendEmail({ to: Session.getEffectiveUser().getEmail(), replyTo: r.email, name: CFG.BRAND + ' rent',
