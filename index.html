@@ -83,8 +83,23 @@ h3+.tx{margin-top:10px}
 .gr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px 20px}
 .gr .add{font:700 13px Outfit,sans-serif;letter-spacing:.08em;border-radius:999px;padding:9px 16px;border:1.5px solid var(--ink);background:none;color:var(--ink);cursor:pointer;white-space:nowrap}
 .gr .add[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}
-.cart{margin-top:80px;padding-top:8px;border-top:3px solid var(--ink);max-width:860px;scroll-margin-top:90px}
-.cart form.bk{margin-top:32px}
+.rentg{display:block}
+.gdone{margin:40px 0 0;padding:18px 22px;border-radius:14px;background:var(--acc);color:var(--on);font-weight:600;max-width:62ch}
+.cart{display:none;margin-top:80px;padding-top:8px;border-top:3px solid var(--ink);scroll-margin-top:90px}
+.rentg.has .cart{display:block}
+.cart h3{margin-top:24px;font-size:clamp(24px,2.4vw,30px)}
+.cart .list{margin-top:16px}
+.cart .row{font-size:17px;padding:12px 0}
+.cart .gr{grid-template-columns:minmax(0,1fr) auto auto;gap:4px 12px}.cart .gr b{font-size:16px}.cart .gr .add{padding:6px 10px;grid-column:auto;grid-row:auto}.cart .gr>span{grid-column:auto;font-size:15px}
+.cart form.bk{margin-top:24px}
+/* 1.4: koszyk otwiera się z prawej po dodaniu pierwszego sprzętu */
+@media(min-width:1100px){
+  .rentg.has{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0 40px;align-items:start}
+  .rentg.has .cart{position:sticky;top:96px;margin-top:72px;max-height:calc(100vh - 120px);overflow:auto;background:var(--bg2);border:0;border-radius:18px;padding:4px 22px 22px}
+  .rentg.has .cart form.bk{grid-template-columns:minmax(0,1fr)}
+  .rentg.has .cart form.bk>*{grid-column:1}
+  .rentg.has #l-rent .gr{grid-template-columns:minmax(0,1fr) auto}.rentg.has #l-rent .gr .add{grid-column:2;grid-row:1 / span 2}.rentg.has #l-rent .gr>span{grid-column:1}
+}
 .gsum{margin:28px 0 8px;font-size:clamp(22px,2.4vw,30px)}.gsum b{font-weight:700;margin-left:10px}.gsum small{display:block;color:var(--mu);font-size:15px}
 .gbar{position:fixed;right:16px;bottom:16px;z-index:50;display:none;align-items:center;gap:10px;background:var(--acc);color:var(--on);border-radius:999px;padding:12px 20px;font-weight:700;text-decoration:none;box-shadow:0 6px 24px rgba(0,0,0,.25)}
 .gbar.on{display:inline-flex}
@@ -405,12 +420,13 @@ form.bk .btn{justify-self:start;cursor:pointer;font-family:inherit}
     <h2 data-t="g1">Rent our gear.</h2>
     <p class="ld" data-t="g2">Cameras, lenses, laptops and light. Add what you need, pick the days, send us the request.</p>
     <p class="devedit" hidden><a class="btn" id="g-edit" target="_blank" rel="noopener">✎ Edytuj listę sprzętu (tylko DEV)</a></p>
-    <div id="l-rent"></div>
+    <div class="rentg" id="rentg">
+    <div><div id="l-rent"></div>
     <p class="note" id="g-note"></p>
-    <div class="cart" id="cart">
+    <p class="gdone" id="g-done" role="status" hidden></p></div>
+    <aside class="cart" id="cart" aria-label="Cart">
       <h3 data-t="g3">Your rental</h3>
-      <p class="tx" id="g-empty" data-t="g4">Nothing here yet. Tap <b>+ ADD</b> next to the gear you want.</p>
-      <div class="list" id="g-items"></div>
+            <div class="list" id="g-items"></div>
       <form class="bk" id="g-form" novalidate>
         <label><span data-t="g5">From</span><input type="date" id="g-from" required></label>
         <label><span data-t="g6">Days</span><input type="number" id="g-days" min="1" max="30" value="1" required></label>
@@ -420,10 +436,12 @@ form.bk .btn{justify-self:start;cursor:pointer;font-family:inherit}
         <label><span>E-mail</span><input type="email" id="g-email" autocomplete="email" required></label>
         <label><span data-t="k11">Phone</span> <i data-t="k12">(optional)</i><input type="tel" id="g-phone" autocomplete="tel"></label>
         <label class="w"><span data-t="g8">Anything else?</span> <i data-t="k12">(optional)</i><textarea id="g-msg" rows="3"></textarea></label>
-        <button class="btn p" type="submit" data-t="g9">Send the request by e-mail</button>
+        <label class="hp" aria-hidden="true">Website<input id="g-web" tabindex="-1" autocomplete="off"></label>
+        <button class="btn p" type="submit" data-t="g9">Send request</button>
         <p class="bkmsg w" id="g-out" role="status"></p>
       </form>
-      <p class="note" data-t="g10">This opens your e-mail app with a ready message. We confirm availability and the deposit by e-mail.</p>
+      <p class="note" data-t="g10">We get your request right away and confirm availability and the deposit by e-mail.</p>
+    </aside>
     </div>
   </div></div>
 </section>
@@ -477,7 +495,7 @@ const PL = {
   b1:'Chcesz spróbować czegoś nowego?', b2:'Pakiet to godziny i wejścia do naszej ciemni. Wykorzystujesz je we własnym tempie — czas gra na Twoją korzyść.', b3:'Zostań dłużej albo wróć kiedy chcesz i dokończ resztę. <b>Zawsze jesteś naszym gościem.</b>',
   t0:'WKRÓTCE', t1:'Rzeczy, które robimy dla ludzi od filmu.', t2:'Przygotowujemy mały sklep. Oto, co się w nim pojawi.', t3:'Nasze aparaty wielokrotnego użytku w stylu „jednorazówek”. C-41 na 36 lub 24 klatki, cz-b na 36.', t4:'Film 35mm', t5:'Ręcznie nawijane kasetki z filmem kinowym i cz-b: Kodak Vision3 i Fomapan.', t6:'Pakiety filmów na wynos, do kawy.', t7:'Wersja testowa: kolejne produkty wkrótce. Pytaj o nie na Instagramie @a10_darkroom.',
   r1:'Pracuj w naszej ciemni.', r2:'Wszystko jest przygotowane. Przynieś film i pomysły, płacisz za godzinę.', 
-  r3:'Zarezerwuj ciemnię', g1:'Wypożycz nasz sprzęt.', g2:'Aparaty, obiektywy, laptopy i światło. Dodaj, czego potrzebujesz, wybierz dni i wyślij nam prośbę.', g3:'Twoje wypożyczenie', g4:'Na razie pusto. Kliknij <b>+ DODAJ</b> przy sprzęcie, który chcesz.', g5:'Od', g6:'Ile dni', g7:'Razem', g8:'Coś jeszcze?', g9:'Wyślij prośbę mailem', g10:'Otworzy się Twoja poczta z gotową wiadomością. Dostępność i kaucję potwierdzimy mailem.',
+  r3:'Zarezerwuj ciemnię', g1:'Wypożycz nasz sprzęt.', g2:'Aparaty, obiektywy, laptopy i światło. Dodaj, czego potrzebujesz, wybierz dni i wyślij nam prośbę.', g3:'Twoje wypożyczenie', g4:'Na razie pusto. Kliknij <b>+ DODAJ</b> przy sprzęcie, który chcesz.', g5:'Od', g6:'Ile dni', g7:'Razem', g8:'Coś jeszcze?', g9:'Wyślij prośbę', g10:'Prośba trafi od razu do nas. Dostępność i kaucję potwierdzimy mailem.',
   o1:'Naucz się. Potem rób to sam.', o2:'Warsztaty dla początkujących i dla tych, którzy chcą wejść głębiej — indywidualnie lub w parach.', o3:'*Cena za osobę.', o4:'**Przechowujemy kopie Twoich plików bezterminowo — daj znać, jeśli ich potrzebujesz :)',
   sz0:'Jaki rozmiar wybrać?', sz1:'Im większy skan, tym większą odbitkę z niego zrobisz. Poniżej rozmiary w pikselach i największy ostry wydruk (300 dpi). Nie wiesz? Bierz <b>MEDIUM</b>.',
   w1:'Twoje zdjęcia. Nasze wykończenie.', w2:'Kilka odbitek i polaroidów, które przeszły przez naszą pracownię. Kliknij zdjęcie, żeby je powiększyć.', w3:'Skany: A10 DARKROOM, publikowane za zgodą autora.',
@@ -641,15 +659,15 @@ function rentDraw() {
   gid('g-note').textContent = pl ? G.note_pl : G.note;
   const m = new Map(gAll().map(i => [i.name, i]));
   gid('g-items').innerHTML = cart.map(n => `<div class="row gr"><b>${esc(n)}</b><span>${esc(pz(fp(m.get(n).price)))} <i>${per}</i></span><button type="button" class="add" data-g="${esc(n)}" aria-label="${pl ? 'Usuń' : 'Remove'}">✕</button></div>`).join('');
-  gid('g-empty').hidden = cart.length > 0; gid('g-form').hidden = !cart.length;
+  gid('rentg').classList.toggle('has', cart.length > 0);
   const s = gSum(), d = gDays();
   gid('g-total').textContent = pz(fp(s * d));
   gid('g-calc').textContent = `${pz(fp(s))} ${per} × ${d} ${pl ? (d === 1 ? 'dzień' : 'dni') : (d === 1 ? 'day' : 'days')}`;
-  bar.classList.toggle('on', cart.length > 0 && cur !== 'rent');
+  bar.classList.toggle('on', cart.length > 0 && (cur !== 'rent' || innerWidth < 1100));
   bar.textContent = `${pl ? 'Koszyk' : 'Cart'} · ${cart.length} · ${pz(fp(s))} ${per} →`;
 }
 ['l-rent', 'g-items'].forEach(id => gid(id).addEventListener('click', e => {
-  const b = e.target.closest('.add'); if (!b) return;
+  const b = e.target.closest('.add'); if (!b) return; gid('g-done').hidden = true;
   const n = b.dataset.g; cart = cart.includes(n) ? cart.filter(x => x !== n) : cart.concat(n); gSave(); rentDraw();
 }));
 gid('g-days').addEventListener('input', rentDraw);
@@ -658,24 +676,24 @@ gid('gbar').addEventListener('click', e => { e.preventDefault(); location.hash =
 if (IS_DEV) { document.querySelector('.devedit').hidden = false; gid('g-edit').href = 'https://github.com/a10darkroom/a10-website/edit/development/data/rent.json'; }
 gid('g-form').addEventListener('submit', e => {
   e.preventDefault();
-  const pl = lang === 'pl', v = id => gid(id).value.trim(), out = gid('g-out');
+  const pl = lang === 'pl', v = id => gid(id).value.trim(), out = gid('g-out'), btn = gid('g-form').querySelector('button[type=submit]');
   if (!v('g-from')) { out.textContent = pl ? 'Wybierz datę odbioru.' : 'Pick the pick-up date.'; return; }
   if (!v('g-first') || !v('g-last')) { out.textContent = pl ? 'Podaj imię i nazwisko.' : 'Please give your name.'; return; }
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('g-email'))) { out.textContent = pl ? 'Wpisz poprawny adres e-mail.' : 'Please enter a valid e-mail address.'; return; }
-  const d = gDays(), s = gSum(), m = new Map(gAll().map(i => [i.name, i]));
-  const to = new Date(v('g-from') + 'T12:00'); to.setDate(to.getDate() + d - 1);
-  const end = to.toISOString().slice(0, 10), per = pl ? 'zł / dzień' : 'pln / day', P = n => fp(n).replace(' pln', '');
-  const L = pl
-    ? ['Cześć A10!', '', 'Chcę wypożyczyć sprzęt:', ...cart.map(n => `- ${n} — ${P(m.get(n).price)} ${per}`), '',
-       `Termin: ${v('g-from')} – ${end} (${d} ${d === 1 ? 'dzień' : 'dni'})`, `Razem: ${P(s * d)} zł (${P(s)} zł × ${d})`, '',
-       `${v('g-first')} ${v('g-last')}`, v('g-email'), v('g-phone')]
-    : ['Hi A10!', '', 'I would like to rent:', ...cart.map(n => `- ${n} — ${P(m.get(n).price)} ${per}`), '',
-       `Dates: ${v('g-from')} – ${end} (${d} ${d === 1 ? 'day' : 'days'})`, `Total: ${P(s * d)} pln (${P(s)} pln × ${d})`, '',
-       `${v('g-first')} ${v('g-last')}`, v('g-email'), v('g-phone')];
-  if (v('g-msg')) L.push('', v('g-msg'));
-  const subj = (pl ? 'Wypożyczenie sprzętu' : 'Gear rental') + ` · ${v('g-from')} · ${v('g-first')} ${v('g-last')}`;
-  location.href = 'mailto:a10darkroom@gmail.com?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(L.filter(x => x != null).join('\n'));
-  out.textContent = pl ? 'Otwieramy Twoją pocztę z gotową wiadomością. Jeśli nic się nie stało, napisz na a10darkroom@gmail.com.' : 'Opening your e-mail app with the message ready. If nothing happens, write to a10darkroom@gmail.com.';
+  const m = new Map(gAll().map(i => [i.name, i]));
+  const body = {type: 'rent', items: cart.map(n => ({name: n, price: m.get(n).price})), from: v('g-from'), days: gDays(),
+    first: v('g-first'), last: v('g-last'), email: v('g-email'), phone: v('g-phone'), msg: v('g-msg'), lang, website: v('g-web')};
+  const ERR = pl ? {time: 'Wybierz datę od dziś.', days: 'Od 1 do 30 dni.', limit: 'Za dużo próśb z tego adresu. Napisz do nas.', server: 'Nie udało się wysłać. Napisz na a10darkroom@gmail.com.'}
+                 : {time: 'Pick a date from today on.', days: '1 to 30 days.', limit: 'Too many requests from this address. Write to us.', server: 'Could not send. Write to a10darkroom@gmail.com.'};
+  btn.disabled = true; out.textContent = pl ? 'Wysyłam…' : 'Sending…';
+  fetch(BOOK_URL, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(body)})
+    .then(r => r.json()).then(j => {
+      btn.disabled = false;
+      if (!j.ok) { out.textContent = ERR[j.error] || ERR.server; return; }
+      cart = []; gSave(); gid('g-form').reset(); out.textContent = ''; rentDraw();
+      gid('g-done').hidden = false; gid('g-done').textContent = pl ? `Dzięki! Prośba wysłana. Potwierdzenie przyszło na ${body.email}, odezwiemy się wkrótce.` : `Thanks! Request sent. A confirmation went to ${body.email}, we’ll get back to you soon.`;
+      gid('g-done').scrollIntoView({block: 'center', behavior: 'smooth'});
+    }).catch(() => { btn.disabled = false; out.textContent = ERR.server; });
 });
 fetch('data/rent.json').then(r => r.json()).then(j => { G = j; rentDraw(); }).catch(() => { gid('l-rent').textContent = lang === 'pl' ? 'Nie udało się wczytać listy sprzętu.' : 'Could not load the gear list.'; });
 function route() {
