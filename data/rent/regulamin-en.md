@@ -3,7 +3,7 @@
 > The Polish version of these terms is the binding one. This is a translation for convenience.
 
 ## 1. Who and what
-1. The rental is run by A10 DARKROOM, Chmielna 10A/21B, Warsaw (**A10**).
+1. The A10 DARKROOM rental (Chmielna 10A/21B, Warsaw) is run by **Sobie świecisz czy mi? Krystian Strupieniuk**, Miętkie-Kolonia 2, 22-530 Miętkie-Kolonia, Poland, tax ID (NIP) 9191840306, e-mail a10darkroom@gmail.com (**A10**).
 2. The renter is an adult or a company that signs a **gear rental agreement** with A10 (**Guest**).
 3. Gear, sets and prices are listed in the RENT tab. Prices include VAT and are per shooting day.
 
@@ -25,7 +25,7 @@
 4. Gear outside the list is priced individually.
 
 ## 5. Deposit
-1. At pick-up the Guest pays a **deposit of 10% of the value of the rented gear**. The value is written in the agreement.
+1. At pick-up the Guest pays a **deposit of 10% of the rental price** (e.g. 100 PLN for a 1000 PLN rental).
 2. The deposit covers repair costs, missing items and late returns.
 3. If the gear comes back complete and working, A10 returns the full deposit on the day of return, the same way it was paid.
 4. If the gear is damaged or incomplete, A10 deducts the cost of repair or replacement and returns the rest within 14 days, with the costs explained.

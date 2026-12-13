@@ -2,7 +2,7 @@
 
 Zawarta w Warszawie dnia ____________ między:
 
-**Wynajmujący:** A10 DARKROOM, ul. Chmielna 10A/21B, Warszawa, NIP ____________, reprezentowany przez ____________ (dalej: **A10**)
+**Wynajmujący:** Sobie świecisz czy mi? Krystian Strupieniuk, Miętkie-Kolonia 2, 22-530 Miętkie-Kolonia, NIP 9191840306, tel. +48 781 452 842, e-mail a10darkroom@gmail.com, prowadzący A10 DARKROOM, ul. Chmielna 10A/21B, Warszawa (dalej: **A10**)
 
 **Najemca:** ____________________, dokument tożsamości nr ____________, adres ____________________, telefon ____________, e-mail ____________, NIP (dla firm) ____________ (dalej: **Gość**)
 
@@ -23,7 +23,7 @@ Zawarta w Warszawie dnia ____________ między:
 
 ## §3. Czynsz i kaucja
 1. Czynsz: ______ zł brutto, płatny przy odbiorze.
-2. Kaucja: ______ zł (10% wartości sprzętu z §1), płatna przy odbiorze.
+2. Kaucja: ______ zł (10% czynszu z pkt 1), płatna przy odbiorze.
 3. Kaucja wraca do Gościa w dniu zwrotu, gdy sprzęt jest kompletny i sprawny. W razie uszkodzeń A10 potrąca koszt naprawy i rozlicza resztę w ciągu 14 dni.
 
 ## §4. Obowiązki Gościa
