@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>A10 COMMUNITY · potwierdzenie zapisu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+/* 1.7: potwierdzenie zapisu do newslettera (link z maila „Potwierdź zapis do A10 COMMUNITY”). Baza zapisów: skrypt arkusza A10 LAB. */
+*{box-sizing:border-box}
+body{margin:0;background:#ECE9E2;color:#1C1B1B;font:300 19px/1.55 Outfit,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+header{background:#1C1B1B;padding:20px 24px}
+header img{display:block;height:33px}
+main{max-width:600px;margin:0 auto;padding:44px 24px 72px}
+.k{border-top:3px solid #1C1B1B;padding-top:12px;font:600 13px Outfit,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#6E6B66}.k b{color:#1C1B1B;font-weight:700}
+h1{font-size:44px;line-height:1.04;letter-spacing:-1px;margin:28px 0 18px;font-weight:800}
+.btn{display:inline-block;background:#1C1B1B;color:#fff;border-radius:999px;padding:17px 32px;font:700 16px Outfit,sans-serif;text-decoration:none;margin-top:18px}
+.mu{color:#6E6B66;font-size:16px}
+@media (max-width:620px){h1{font-size:36px}}
+</style>
+</head>
+<body>
+<header><a href="./"><img src="assets/a10-wordmark-white.svg" alt="A10 DARKROOM" onerror="this.replaceWith(document.createTextNode('A10 DARKROOM'))"></a></header>
+<main>
+  <div class="k">&#9656; A10&nbsp;&nbsp;<b>COMMUNITY</b></div>
+  <h1 id="h">Potwierdzam zapis…</h1>
+  <p id="t" class="mu">Chwila, zapisuję Twój adres.</p>
+  <a class="btn" id="b" href="./#community" hidden>Zobacz newsletter</a>
+</main>
+<script>
+const LAB_URL = 'https://script.google.com/macros/s/AKfycbwxNG8Vitq_ST4gI6g9PGuR_fpLlnZUcrEENRHXtcxGnoLgJVN9w98kjxcKQZVO-vpE5Q/exec';
+const q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
+const done = (h, t) => { $('h').textContent = h; $('t').textContent = t; $('b').hidden = false; };
+if (!q.get('e') || !q.get('t')) done('Nieprawidłowy link', 'Ten link jest niepełny. Zapisz się jeszcze raz na stronie albo napisz do nas na a10darkroom@gmail.com.');
+else fetch(LAB_URL + '?' + new URLSearchParams({p: 'web-potwierdz', e: q.get('e'), t: q.get('t')})).then(r => r.json()).then(j => {
+  if (j.ok) done('Witamy w A10 COMMUNITY', 'Zapis potwierdzony: ' + j.email + ' jest na liście. Nowe wydania przyjdą mailem i pojawią się w zakładce COMMUNITY. Wypisać się możesz w każdej chwili linkiem w stopce każdego newslettera. Do zobaczenia w ciemni!');
+  else done('Nieprawidłowy link', 'Ten link potwierdzający nie działa. Zapisz się jeszcze raz na stronie albo napisz do nas na a10darkroom@gmail.com.');
+}).catch(() => done('Coś poszło nie tak', 'Nie udało się połączyć. Odśwież stronę za chwilę albo napisz do nas na a10darkroom@gmail.com.'));
+</script>
+</body>
+</html>
