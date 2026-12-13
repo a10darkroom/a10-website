@@ -797,7 +797,7 @@ menu.addEventListener('click', () => { const o = nav.classList.toggle('open'); m
 document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { lang = b.dataset.lang; try { localStorage.setItem('a10lang', lang); } catch (e) {} render(); }));
 /* ---- COMMUNITY: zapis do newslettera i ostatnie wydanie (1.7) ----
    Baza zapisów i newsletter: skrypt arkusza A10 LAB (Community.gs 2.14). Zapis = double opt-in: mail z linkiem → newsletter.html.
-   Zakładka pokazuje ostatnie WYSŁANE wydanie tym samym szablonem co mail; na DEV, gdy nic nie wysłano, ostatni szkic. */
+   Zakładka pokazuje ostatnie WYSŁANE wydanie tym samym szablonem co mail (szkice nie są publiczne). */
 const LAB_URL = 'https://script.google.com/macros/s/AKfycbwxNG8Vitq_ST4gI6g9PGuR_fpLlnZUcrEENRHXtcxGnoLgJVN9w98kjxcKQZVO-vpE5Q/exec';
 const SITE_BASE = location.origin + location.pathname.replace(/[^/]*$/, '');
 document.getElementById('nl').addEventListener('submit', ev => {
@@ -824,7 +824,7 @@ function nlDraw() {
   const i = nlData.issue;
   if (!i) { w.hidden = false; w.textContent = pl ? 'Pierwsze wydanie już niedługo. Zapisz się, żeby dostać je mailem.' : 'The first issue is coming soon. Sign up to get it by e-mail.'; nlFrame.hidden = true; meta.textContent = ''; return; }
   w.hidden = true;
-  meta.textContent = nlData.draft ? (pl ? 'DEV · podgląd szkicu (niewysłany)' : 'DEV · draft preview (not sent)') : [i.issue, nlDate(i.date)].filter(Boolean).join(' · ');
+  meta.textContent = [i.issue, nlDate(i.date)].filter(Boolean).join(' · ');
   if (nlFrame.dataset.id !== i.id) { nlFrame.dataset.id = i.id; nlFrame.srcdoc = i.html; }
   nlFrame.hidden = false;
   const list = nlData.archive || [];
@@ -832,7 +832,7 @@ function nlDraw() {
   arch.innerHTML = list.map(a => `<button type="button" data-id="${a.id}"${a.id === i.id ? ' aria-current="true"' : ''}>${(a.issue || a.subject).replace(/[<>&]/g, '')} · ${nlDate(a.date)}</button>`).join('');
 }
 function nlLoad(id) {
-  const q = new URLSearchParams({p: 'web'}); if (id) q.set('id', id); if (IS_DEV) q.set('draft', '1');
+  const q = new URLSearchParams({p: 'web'}); if (id) q.set('id', id);
   fetch(LAB_URL + '?' + q).then(r => r.json()).then(j => { if (j.ok) { nlData = j; nlDraw(); } else throw 0; })
     .catch(() => { const w = document.getElementById('nlwait'); w.hidden = false; w.textContent = lang === 'pl' ? 'Nie udało się wczytać newslettera. Zobacz nasz Instagram @a10_darkroom.' : 'Could not load the newsletter. See our Instagram @a10_darkroom.'; });
 }
