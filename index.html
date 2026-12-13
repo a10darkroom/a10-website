@@ -124,6 +124,15 @@ details.doc summary::after{content:"+";float:right;font-weight:300}details.doc[o
 .gbar.on{display:inline-flex}
 @media(max-width:600px){.gr{grid-template-columns:minmax(0,1fr) auto}.gr .add{grid-column:2;grid-row:1 / span 2;align-self:center}.gr>span{grid-column:1}}
 form.nl{display:flex;gap:10px;flex-wrap:wrap;margin-top:40px;max-width:600px}
+.nlok{flex:1 1 100%;display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.5;color:var(--mu);cursor:pointer}
+form.nl .nlok input{flex:none;width:20px;height:20px;margin:2px 0 0;padding:0;accent-color:var(--ink)}
+.nlissue{margin-top:72px;border-top:3px solid var(--ink);padding-top:14px}
+.nlhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.nlhead .lbl{margin:0}.nlmeta{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
+#nlframe{display:block;width:100%;max-width:600px;border:0;margin:28px 0 0;min-height:400px;background:#ECE9E2}
+.nlarch{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.nlarch button{font:600 13px Outfit,sans-serif;letter-spacing:.08em;border:1.5px solid var(--ln);border-radius:999px;background:none;color:var(--ink);padding:10px 16px;cursor:pointer}
+.nlarch button[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 form.nl input{flex:1 1 260px;height:56px;border-radius:999px;border:1.5px solid var(--ln);background:var(--bg2);color:var(--ink);font:400 17px Outfit,sans-serif;padding:0 22px}
 .msg{min-height:28px;margin-top:12px;font-weight:500}
 .tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.1em;padding:6px 12px;border-radius:999px;border:1.5px solid currentColor;margin-bottom:18px}
@@ -354,10 +363,19 @@ form.bk .btn{justify-self:start;cursor:pointer;font-family:inherit}
     <form class="nl" id="nl" novalidate>
       <label for="nlm" style="position:absolute;left:-9999px">E-mail</label>
       <input id="nlm" type="email" autocomplete="email" placeholder="your@email.com" required>
+      <input id="nln" type="text" autocomplete="name" data-p="m5" placeholder="Name (optional)">
+      <input id="nlw" type="text" name="www" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      <label class="nlok"><input type="checkbox" id="nlc"> <span data-t="m6">I want to join A10 COMMUNITY and agree to receive the A10 DARKROOM newsletter (events, workshops, offers, news) from Sobie świecisz czy mi? Krystian Strupieniuk at this e-mail address. I can unsubscribe any time with the link in every e-mail.</span></label>
       <button class="btn p" type="submit" data-t="m3">Join</button>
     </form>
     <div class="msg" id="nlmsg" role="status"></div>
-    <p class="note" data-t="m4">Test version: sign-up isn’t connected yet. Until then, write to a10darkroom@gmail.com or DM @a10_darkroom.</p>
+    <p class="note" data-t="m4">After signing up you’ll get an e-mail with a confirmation link. Each new issue lands in your inbox and appears below.</p>
+    <div class="nlissue" id="nlissue">
+      <div class="nlhead"><p class="lbl" data-t="m7">Latest issue</p><span class="nlmeta" id="nlmeta"></span></div>
+      <p class="ld nlwait" id="nlwait" data-t="m8">Loading the newsletter…</p>
+      <iframe id="nlframe" title="A10 COMMUNITY newsletter" hidden loading="lazy"></iframe>
+      <div class="nlarch" id="nlarch" hidden></div>
+    </div>
   </div></div>
 </section>
 
@@ -524,7 +542,7 @@ const PL = {
   c0:'Społeczność', c1:'Fotografuj z nami na filmie.', c2:'Warsztaty, wieczory w ciemni i nowe filmy. Dowiedz się o nich pierwszy.', c3:'Dołącz do społeczności',
   p1:'Ile to kosztuje?', p2:'Wybierz usługę. Ceny za rolkę lub arkusz, z VAT.', pd:'Wywołanie', pdt:'Wszystkie formaty, które wywołujemy, i ich ceny.', ps:'Skanowanie', pst:'Trzy rozmiary. <b>STANDARD</b> do udostępniania, <b>MEDIUM</b> do małych odbitek, <b>MAX</b> do dużych wydruków.', px:'Dodatki', pxn:'Skany w .tif lub .jpg.',
   pp1:'Odbitki z ciemni (RA-4)', pp1t:'Robione ręcznie z Twojego negatywu. Papier błyszczący lub matowy.', pp2:'Wydruki cyfrowe', pp2t:'Wymiary w cm, cena za sztukę. Nasza rada: 15x21 ze skanem.', vat:'Potrzebujesz więcej? Przy większych zleceniach jest rabat, faktura to żaden problem, a usługi spoza cennika wyceniamy indywidualnie.',
-  m1:'Z filmem raźniej.', m2:'A10 COMMUNITY to wszyscy, którzy fotografują z nami na filmie. Zostaw e-mail, a pierwszy dowiesz się o warsztatach, wieczorach w ciemni i nowych pakietach.', m3:'Dołącz', m4:'Wersja testowa: zapisy nie są jeszcze podłączone. Do tego czasu napisz na a10darkroom@gmail.com albo na @a10_darkroom.',
+  m1:'Z filmem raźniej.', m2:'A10 COMMUNITY to wszyscy, którzy fotografują z nami na filmie. Zostaw e-mail, a pierwszy dowiesz się o warsztatach, wieczorach w ciemni i nowych pakietach.', m3:'Dołącz', m4:'Po zapisie dostaniesz mail z linkiem potwierdzającym. Każde nowe wydanie trafi do Twojej skrzynki i pojawi się poniżej.', m5:'Imię (opcjonalnie)', m6:'Chcę dołączyć do A10 COMMUNITY i zgadzam się na otrzymywanie od Sobie świecisz czy mi? Krystian Strupieniuk (A10 DARKROOM) newslettera z informacjami handlowymi i marketingowymi (wydarzenia, warsztaty, oferta, nowości) na podany adres e-mail. Zgodę mogę wycofać w każdej chwili linkiem „Wypisz się” w stopce maila.', m7:'Ostatnie wydanie', m8:'Wczytuję newsletter…',
   b1:'Chcesz spróbować czegoś nowego?', b2:'Pakiet to godziny i wejścia do naszej ciemni. Wykorzystujesz je we własnym tempie — czas gra na Twoją korzyść.', b3:'Zostań dłużej albo wróć kiedy chcesz i dokończ resztę. <b>Zawsze jesteś naszym gościem.</b>',
   t0:'WKRÓTCE', t1:'Rzeczy, które robimy dla ludzi od filmu.', t2:'Przygotowujemy mały sklep. Oto, co się w nim pojawi.', t3:'Nasze aparaty wielokrotnego użytku w stylu „jednorazówek”. C-41 na 36 lub 24 klatki, cz-b na 36.', t4:'Film 35mm', t5:'Ręcznie nawijane kasetki z filmem kinowym i cz-b: Kodak Vision3 i Fomapan.', t6:'Pakiety filmów na wynos, do kawy.', t7:'Wersja testowa: kolejne produkty wkrótce. Pytaj o nie na Instagramie @a10_darkroom.',
   r1:'Pracuj w naszej ciemni.', r2:'Wszystko jest przygotowane. Przynieś film i pomysły, płacisz za godzinę.', 
@@ -550,6 +568,8 @@ function render() {
   document.documentElement.lang = lang === 'pl' ? 'pl' : 'en-US';
   document.querySelectorAll('[data-t]').forEach(e => { const v = lang === 'pl' ? PL[e.dataset.t] : EN[e.dataset.t]; if (v != null) e.innerHTML = v; });
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  document.querySelectorAll('[data-p]').forEach(e => { e.placeholder = lang === 'pl' ? PL[e.dataset.p] : 'Name (optional)'; });
+  try { nlDraw(); } catch (e) {}
   document.querySelectorAll('a.pdf').forEach(a => a.href = 'offer/A10_DARKROOM_offer_' + (lang === 'pl' ? 'PL' : 'EN') + '.pdf');
   if (D) {
   ['dev','scanx','print1','print2','rental','work','lbnl','store'].forEach(k => rows('l-' + k, D[k]));
@@ -775,11 +795,49 @@ function route() {
 }
 menu.addEventListener('click', () => { const o = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', String(o)); });
 document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { lang = b.dataset.lang; try { localStorage.setItem('a10lang', lang); } catch (e) {} render(); }));
+/* ---- COMMUNITY: zapis do newslettera i ostatnie wydanie (1.7) ----
+   Baza zapisów i newsletter: skrypt arkusza A10 LAB (Community.gs 2.14). Zapis = double opt-in: mail z linkiem → newsletter.html.
+   Zakładka pokazuje ostatnie WYSŁANE wydanie tym samym szablonem co mail; na DEV, gdy nic nie wysłano, ostatni szkic. */
+const LAB_URL = 'https://script.google.com/macros/s/AKfycbwxNG8Vitq_ST4gI6g9PGuR_fpLlnZUcrEENRHXtcxGnoLgJVN9w98kjxcKQZVO-vpE5Q/exec';
+const SITE_BASE = location.origin + location.pathname.replace(/[^/]*$/, '');
 document.getElementById('nl').addEventListener('submit', ev => {
   ev.preventDefault();
-  const ok = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(document.getElementById('nlm').value);
-  document.getElementById('nlmsg').textContent = ok ? (lang === 'pl' ? 'Dzięki! W wersji testowej zapis nie jest jeszcze wysyłany.' : 'Thanks! In the test version the sign-up isn’t sent yet.') : (lang === 'pl' ? 'Wpisz poprawny adres e-mail.' : 'Please enter a valid e-mail address.');
+  const pl = lang === 'pl', out = document.getElementById('nlmsg'), em = document.getElementById('nlm').value.trim();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { out.textContent = pl ? 'Wpisz poprawny adres e-mail.' : 'Please enter a valid e-mail address.'; return; }
+  if (!document.getElementById('nlc').checked) { out.textContent = pl ? 'Zaznacz zgodę na newsletter.' : 'Please tick the consent box.'; return; }
+  const btn = ev.target.querySelector('button'); btn.disabled = true; out.textContent = pl ? 'Wysyłam…' : 'Sending…';
+  const q = new URLSearchParams({p: 'web-zapisz', email: em, imie: document.getElementById('nln').value.trim(), zgoda: 'tak', www: document.getElementById('nlw').value, base: SITE_BASE});
+  fetch(LAB_URL + '?' + q).then(r => r.json()).then(j => {
+    if (j.ok) { out.textContent = pl ? `Sprawdź skrzynkę ${em}: kliknij „Potwierdzam zapis” w mailu od nas. Nie widzisz go? Zajrzyj do Ofert / Spamu.` : `Check your inbox at ${em} and click “Potwierdzam zapis” (confirm) in our e-mail. Can’t see it? Check Promotions / Spam.`; ev.target.reset(); }
+    else out.textContent = j.error === 'limit' ? (pl ? 'Mail potwierdzający już wysłaliśmy na ten adres. Sprawdź skrzynkę albo spróbuj jutro.' : 'We already sent a confirmation e-mail to this address. Check your inbox or try again tomorrow.') : (pl ? 'Coś poszło nie tak. Napisz do nas na a10darkroom@gmail.com.' : 'Something went wrong. Write to us at a10darkroom@gmail.com.');
+  }).catch(() => { out.textContent = pl ? 'Brak połączenia. Spróbuj za chwilę.' : 'Connection problem. Please try again.'; }).finally(() => { btn.disabled = false; });
 });
+const nlFrame = document.getElementById('nlframe');
+let nlData = null;
+const nlDate = d => { const t = new Date(d); return isNaN(t) ? '' : t.toLocaleDateString(lang === 'pl' ? 'pl-PL' : 'en-US', {day: 'numeric', month: 'long', year: 'numeric'}); };
+const nlFit = () => { try { nlFrame.style.height = nlFrame.contentDocument.documentElement.scrollHeight + 'px'; } catch (e) {} };
+nlFrame.addEventListener('load', () => { nlFit(); setTimeout(nlFit, 400); try { nlFrame.contentDocument.querySelectorAll('a').forEach(a => a.target = '_blank'); } catch (e) {} });
+window.addEventListener('resize', nlFit);
+function nlDraw() {
+  const pl = lang === 'pl', w = document.getElementById('nlwait'), meta = document.getElementById('nlmeta'), arch = document.getElementById('nlarch');
+  if (!nlData) return;
+  const i = nlData.issue;
+  if (!i) { w.hidden = false; w.textContent = pl ? 'Pierwsze wydanie już niedługo. Zapisz się, żeby dostać je mailem.' : 'The first issue is coming soon. Sign up to get it by e-mail.'; nlFrame.hidden = true; meta.textContent = ''; return; }
+  w.hidden = true;
+  meta.textContent = nlData.draft ? (pl ? 'DEV · podgląd szkicu (niewysłany)' : 'DEV · draft preview (not sent)') : [i.issue, nlDate(i.date)].filter(Boolean).join(' · ');
+  if (nlFrame.dataset.id !== i.id) { nlFrame.dataset.id = i.id; nlFrame.srcdoc = i.html; }
+  nlFrame.hidden = false;
+  const list = nlData.archive || [];
+  arch.hidden = list.length < 2;
+  arch.innerHTML = list.map(a => `<button type="button" data-id="${a.id}"${a.id === i.id ? ' aria-current="true"' : ''}>${(a.issue || a.subject).replace(/[<>&]/g, '')} · ${nlDate(a.date)}</button>`).join('');
+}
+function nlLoad(id) {
+  const q = new URLSearchParams({p: 'web'}); if (id) q.set('id', id); if (IS_DEV) q.set('draft', '1');
+  fetch(LAB_URL + '?' + q).then(r => r.json()).then(j => { if (j.ok) { nlData = j; nlDraw(); } else throw 0; })
+    .catch(() => { const w = document.getElementById('nlwait'); w.hidden = false; w.textContent = lang === 'pl' ? 'Nie udało się wczytać newslettera. Zobacz nasz Instagram @a10_darkroom.' : 'Could not load the newsletter. See our Instagram @a10_darkroom.'; });
+}
+document.getElementById('nlarch').addEventListener('click', e => { const b = e.target.closest('button'); if (b) nlLoad(b.dataset.id); });
+nlLoad();
 window.addEventListener('hashchange', route);
 route();
 fetch('data/prices.json').then(r => r.json()).then(j => { D = adapt(j); render(); bkBusy(); }).catch(() => { document.querySelectorAll('.list,.grid').forEach(e => { e.textContent = lang === 'pl' ? 'Nie udało się wczytać cennika. Zobacz nasz Instagram @a10_darkroom.' : 'Could not load the price list. See our Instagram @a10_darkroom.'; }); });
