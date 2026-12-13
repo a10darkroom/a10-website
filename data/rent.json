@@ -1,0 +1,40 @@
+{
+  "_help": "Lista sprzętu do wypożyczenia (zakładka RENT). Ceny w zł brutto za dzień zdjęciowy. Nowy sprzęt: skopiuj jeden wiersz {\"name\", \"set\", \"price\"} do właściwej kategorii. Nowa kategoria: skopiuj cały blok {\"cat\", \"items\"}. Pilnuj przecinków między wierszami.",
+  "note": "Every piece of gear that isn't listed beyond the sets is priced individually, prices including VAT and are per shooting day",
+  "note_pl": "Każdy sprzęt spoza zestawów wyceniamy indywidualnie. Ceny brutto, za dzień zdjęciowy.",
+  "cats": [
+    {"cat": "POLAROID", "items": [
+      {"name": "Polaroid SLR 680 / 690", "set": "2x body / 2x lens attachment / lenses: fisheye, wide angle, telephoto, macro / prisms / 2x selftimer / 1x tripod mount / type 600 film on demand", "price": 300},
+      {"name": "Polaroid Studio Express", "set": "1x body / 16x rechargable batteries / battery charger / type 600 film adapter / type 600 film on demand", "price": 150},
+      {"name": "Polaroid Big Shot", "set": "1x body / magicubes & Fuji FP100C on demand", "price": 300}
+    ]},
+    {"cat": "35mm", "items": [
+      {"name": "Olympus Mju 2", "set": "2x body / 4x CR123 rechargable battery / battery charger / any film on demand", "price": 200},
+      {"name": "Contax G2", "set": "1x body / 1x TLA 200 / 1x Biogon 28mm / 8x CR2 rechargable battery / battery charger / 1x 28mm", "price": 500},
+      {"name": "Horizon S3 Pro", "set": "1x body / 6x AA rechargable batteries", "price": 100}
+    ]},
+    {"cat": "120", "items": [
+      {"name": "Mamiya AFD2 [645]", "set": "1x body / 1x Sekor 80mm 2.8 / 8x AA rechargable battery / battery charger / 2x film back / any film on demand", "price": 550}
+    ]},
+    {"cat": "DIGI", "items": [
+      {"name": "Macbook Pro 16\"", "set": "M4 MAX / 64GB RAM / 4TB SSD / 2TB Portable SSD / charger / Adobe / Capture One / Chronosync", "price": 400},
+      {"name": "Macbook Pro 14\"", "set": "M3 Pro / 18GB RAM / 2TB SSD / 2TB Portable SSD / charger / Adobe / Capture One / Chronosync", "price": 200}
+    ]},
+    {"cat": "DIGITAL CAMERAS", "items": [
+      {"name": "Sony A7IV full spectrum IR camera", "set": "1x body / 2x batteries / charger", "price": 450},
+      {"name": "Canon 5D MkIII", "set": "1x body / 4x battery / 1x battery charger / grip / EF 50mm f1.4 L / EF 85mm f1.8 L / EF 24-70mm f2.8 L", "price": 500}
+    ]},
+    {"cat": "LENSES", "items": [
+      {"name": "Canon EF 24-70mm f2.8 L", "set": "lens, front & back cap, hood", "price": 150},
+      {"name": "Canon EF 50mm f1.4 L", "set": "lens, front & back cap, hood", "price": 125},
+      {"name": "Canon EF 85mm f1.8 L", "set": "lens, front & back cap, hood", "price": 125},
+      {"name": "Contax Carl Zeiss Biogon 2,8/28 T*", "set": "lens, front & back cap", "price": 150},
+      {"name": "Mamiya 645 AFD Sekor 2,8/80 LS", "set": "lens, front & back cap", "price": 150}
+    ]},
+    {"cat": "LIGHT", "items": [
+      {"name": "Profoto A10 (Canon)", "set": "flash head / 2x battery / charger / Air Remote", "price": 150},
+      {"name": "Profoto B2", "set": "Power pack / 2x battery / charger / 2x lamp / Air Remote / 2x extension cord", "price": 300},
+      {"name": "Air Remote (Canon)", "set": "radio / 4x AAA rechargable battery", "price": 50}
+    ]}
+  ]
+}
