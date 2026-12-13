@@ -43,6 +43,7 @@ function doGet(e) {
 function doPost(e) {
   try {
     const b = JSON.parse((e.postData && e.postData.contents) || '{}');
+    if (b.type === 'rent') return json_(rentRequest_(b));   // 1.3: prośba o wypożyczenie sprzętu (zakładka RENT)
     return json_(createRequest_(b));
   } catch (err) {
     return json_({ ok: false, error: 'server', detail: String(err) });
@@ -109,6 +110,50 @@ function createRequest_(b) {
     mailGuest_(rec, 'received');
     return { ok: true };
   } finally { lock.releaseLock(); }
+}
+
+/* ---------- RENT: prośba o wypożyczenie sprzętu (1.3) ---------- */
+// Mail idzie na skrzynkę A10 (odpowiedz = do gościa), gość dostaje potwierdzenie przyjęcia prośby.
+// Ceny przychodzą ze strony (data/rent.json); właściciel i tak potwierdza wycenę mailem.
+function rentRequest_(b) {
+  if (b.website) return { ok: true };
+  const s = (v, n) => String(v || '').trim().slice(0, n || 120);
+  const r = { first: s(b.first), last: s(b.last), email: s(b.email).toLowerCase(), phone: s(b.phone),
+              from: s(b.from, 10), days: Math.round(Number(b.days) || 0), msg: s(b.msg, 1500), lang: b.lang === 'pl' ? 'pl' : 'en' };
+  const items = (Array.isArray(b.items) ? b.items : []).slice(0, 40)
+    .map(i => ({ name: s(i && i.name), price: Math.max(0, Number(i && i.price) || 0) })).filter(i => i.name);
+  if (!r.first || !r.last) return { ok: false, error: 'name' };
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(r.email)) return { ok: false, error: 'email' };
+  if (!items.length) return { ok: false, error: 'items' };
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(r.from) || parseLocal_(r.from, '23:59') < new Date()) return { ok: false, error: 'time' };
+  if (r.days < 1 || r.days > 30) return { ok: false, error: 'days' };
+  const cache = CacheService.getScriptCache(), ck = 'r_' + r.email, n = Number(cache.get(ck) || 0);
+  if (n >= CFG.MAX_PER_EMAIL_PER_DAY) return { ok: false, error: 'limit' };
+  const to = parseLocal_(r.from, '12:00'); to.setDate(to.getDate() + r.days - 1);
+  const end = Utilities.formatDate(to, CFG.TZ, 'yyyy-MM-dd');
+  const perDay = items.reduce((a, i) => a + i.price, 0), total = perDay * r.days;
+  const zl = v => v.toLocaleString('pl-PL') + ' zł';
+  const rows = items.map(i => '<tr><td style="padding:6px 0;border-bottom:1px solid #ECE9E2">' + esc_(i.name) +
+    '</td><td style="padding:6px 0;border-bottom:1px solid #ECE9E2;text-align:right;white-space:nowrap">' + zl(i.price) + ' / dzień</td></tr>').join('');
+  const body = '<p style="font-size:18px"><b>' + esc_(r.first + ' ' + r.last) + '</b> chce wypożyczyć sprzęt</p>' +
+    '<table style="width:100%;border-collapse:collapse;font-size:15px">' + rows + '</table>' +
+    '<p><b>Termin:</b> ' + r.from + ' – ' + end + ' (' + r.days + (r.days === 1 ? ' dzień' : ' dni') + ')<br>' +
+    '<b>Razem:</b> ' + zl(total) + ' <span style="color:#6E6B66">(' + zl(perDay) + ' × ' + r.days + ')</span></p>' +
+    '<p>' + esc_(r.email) + (r.phone ? '<br>' + esc_(r.phone) : '') + '<br>Język: ' + r.lang.toUpperCase() + '</p>' +
+    (r.msg ? '<p><b>Wiadomość:</b><br>' + esc_(r.msg).replace(/\n/g, '<br>') + '</p>' : '') +
+    '<p style="color:#6E6B66;font-size:13px">Kliknij „Odpowiedz”, żeby napisać do gościa (dostępność, kaucja, odbiór).</p>';
+  MailApp.sendEmail({ to: Session.getEffectiveUser().getEmail(), replyTo: r.email, name: CFG.BRAND + ' rent',
+    subject: '📷 RENT: ' + r.first + ' ' + r.last + ' · ' + r.from + ' · ' + r.days + (r.days === 1 ? ' dzień' : ' dni') + ' · ' + zl(total),
+    htmlBody: wrap_('Prośba o wypożyczenie', body) });
+  const pl = r.lang === 'pl';
+  const g = '<p style="font-size:18px">' + (pl ? 'Dzięki, ' : 'Thanks, ') + esc_(r.first) + (pl ? '! Dostaliśmy Twoją prośbę. Potwierdzimy dostępność i kaucję mailem.' : '! We got your request. We will confirm availability and the deposit by e-mail.') + '</p>' +
+    '<table style="width:100%;border-collapse:collapse;font-size:15px">' + rows.replace(/ \/ dzień/g, pl ? ' / dzień' : ' / day').replace(/ zł/g, pl ? ' zł' : ' pln') + '</table>' +
+    '<p><b>' + (pl ? 'Termin' : 'Dates') + ':</b> ' + r.from + ' – ' + end + '<br><b>' + (pl ? 'Razem' : 'Total') + ':</b> ' + (pl ? zl(total) : total + ' pln') + '</p>' +
+    '<p style="color:#6E6B66">' + (pl ? 'Pytania? Po prostu odpowiedz na tego maila.' : 'Questions? Just reply to this e-mail.') + '<br>Chmielna 10A/21B, Warszawa · +48 698-791-455 · @a10_darkroom</p>';
+  MailApp.sendEmail({ to: r.email, name: CFG.BRAND, replyTo: Session.getEffectiveUser().getEmail(),
+    subject: CFG.BRAND + ' · ' + (pl ? 'Mamy Twoją prośbę o wypożyczenie' : 'We got your rental request'), htmlBody: wrap_(pl ? 'Prośba o wypożyczenie' : 'Rental request', g) });
+  cache.put(ck, String(n + 1), 21600);
+  return { ok: true };
 }
 
 /* ---------- owner decisions (links from the e-mail / event) ---------- */
