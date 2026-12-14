@@ -260,6 +260,40 @@ form.bk .btn{justify-self:start;cursor:pointer;font-family:inherit}
 </style>
 </head>
 <body>
+<!-- 1.8: zasłona „strona w budowie” na publicznej wersji (main). Treść zostaje pod spodem, nic nie da się kliknąć.
+     Nie pokazuje się na a10darkroom.com/dev/. Zdjąć = usunąć ten blok (div#wip + style + script). -->
+<style id="wip-css">
+#wip{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(236,233,226,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-family:Outfit,system-ui,sans-serif;color:#1C1B1B}
+#wip .b{max-width:560px;width:100%;background:#1C1B1B;color:#ECE9E2;padding:36px 32px 32px}
+#wip .k{border-top:3px solid #ECE9E2;padding-top:12px;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+#wip .k span{color:#E3FF01}
+#wip h1{font-size:44px;line-height:1.04;letter-spacing:-1px;font-weight:800;margin:26px 0 14px;color:#fff}
+#wip p{font-size:18px;line-height:1.55;margin:0 0 12px;font-weight:300}
+#wip p.pl{opacity:.75;font-size:16px}
+#wip .c span{white-space:nowrap}
+#wip .c{margin-top:22px;font-size:15px;line-height:1.7;font-weight:600;letter-spacing:.02em}
+html.wip,html.wip body{overflow:hidden!important}
+@media (max-width:620px){#wip h1{font-size:36px}#wip .b{padding:28px 22px 24px}}
+</style>
+<div id="wip" role="dialog" aria-modal="true" aria-labelledby="wip-h">
+  <div class="b">
+    <div class="k">&#9656; A10 DARKROOM &middot; <span>WORK IN PROGRESS</span></div>
+    <h1 id="wip-h">New website coming soon.</h1>
+    <p>We’re building the new a10darkroom.com. Booking, rentals and the shop aren’t live yet.</p>
+    <p class="pl">Strona jest w budowie. Rezerwacje, wypożyczalnia i sklep jeszcze nie działają.</p>
+    <div class="c"><span>@a10_darkroom</span> &middot; <span>a10darkroom@gmail.com</span> &middot; <span>+48 698-791-455</span><br>Chmielna 10A/21B, Warszawa</div>
+  </div>
+</div>
+<script>
+(function () {
+  var w = document.getElementById('wip');
+  if (/^\/dev\//.test(location.pathname)) { w.remove(); document.getElementById('wip-css').remove(); return; }
+  document.documentElement.classList.add('wip');
+  var lock = function () { Array.prototype.forEach.call(document.body.children, function (e) { if (e !== w && e.tagName !== 'SCRIPT' && e.tagName !== 'STYLE') { e.setAttribute('inert', ''); e.setAttribute('aria-hidden', 'true'); } }); };
+  lock(); document.addEventListener('DOMContentLoaded', lock);
+})();
+</script>
+
 <header>
   <div class="wrap bar">
     <a class="logo" href="#home" aria-label="A10 DARKROOM — home"><img src="assets/a10-wordmark-white.svg" alt="A10 DARKROOM"></a>
